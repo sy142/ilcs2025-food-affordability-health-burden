@@ -1,10 +1,12 @@
-# Food affordability and the household burden of health spending in Türkiye
+# Food affordability, chronic illness and the household-reported burden of medicine and medical care costs in Türkiye
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23653714.svg)](https://doi.org/10.5281/zenodo.23653714)
 
 Analysis code, written analysis plan and aggregated outputs for the manuscript
 
-> Yılmaz S, Günal AM. *Food affordability and the household burden of health spending in Türkiye.* Submitted to **Foods** (MDPI), Special Issue "Food Security, Nutrition, and Sustainability in Low- and Middle-Income Countries", 2026.
+> Yılmaz S, Günal AM. *Food affordability, chronic illness and the household-reported burden of medicine and medical care costs in Türkiye.* Manuscript under peer review, 2026.
+>
+> Release v1.0.0 corresponds to an earlier version of the manuscript, titled "Food affordability and the household burden of health spending in Türkiye". Release v1.1.0 updates only the title, the documentation and the mapping to the Supplementary Material; the analyses, code and aggregated outputs are the same as in v1.0.0.
 
 The study uses the 2023, 2024 and 2025 cross-sections of the Income and Living Conditions Survey (ILCS; the Turkish implementation of EU-SILC) of the Turkish Statistical Institute (TurkStat). The 2025 cross-section (25,835 households; 57,899 adults aged 18 years and older) carries the EU-SILC health module (financial burden of medical care, medicines and dental care; fruit and vegetable frequency) and a TurkStat item on meat, chicken or fish frequency.
 
@@ -17,8 +19,8 @@ The study uses the 2023, 2024 and 2025 cross-sections of the Income and Living C
 | `Codes/` | `analiz.R` (data preparation, validation checks, all models, bootstrap, tables), `simulasyon.R` (plasmode simulation), `lca.py` (latent class analysis with StepMix, BCH three-step), `figurler.py` and `figur_stili.py` (all figures), `xlsx_simge.py` (table export helper) |
 | `AnalysisPlan/` | `analysis_plan.md`: the analysis plan written before model fitting (hypotheses, estimands, variable definitions, covariate tiers and selection rule, twelve-step model-building protocol, analysis stages, pre-specified sensitivity analyses, simulation design), translated into English for deposit, with the departures from the plan listed in its last section |
 | `Results/` | Aggregated outputs: main tables (`Table1` to `Table3`), machine-readable results (`*.csv`, `sayilar.json`, `tablolar_tumu.xlsx`), covariate selection and protocol records, validation checks against published TurkStat and Eurostat figures, the data behind every figure (`figur_verileri/`), `sessionInfo.txt`, `python_ortam.txt`, `paket_atiflari.txt` |
-| `Results/Supplementary/` | Supplementary tables as exported by the pipeline (`TableS1` to `TableS17`; numbering of the pipeline files differs from the numbering in the published Supplementary Material, see the mapping below) |
-| `Figures/` | Main figures (`Figure1` to `Figure5`) and `Figures/Supplementary/` (`FigureS1` to `FigureS5`) with captions (`figur_altyazilari.md`) |
+| `Results/Supplementary/` | Supplementary tables as exported by the pipeline (`TableS1` to `TableS17`; numbering of the pipeline files differs from the numbering in the Supplementary Material of the manuscript, see the mapping below) |
+| `Figures/` | Main figures (`Figure1` to `Figure5`) and `Figures/Supplementary/` (`FigureS1` to `FigureS5`) with captions (`figur_altyazilari.md`); `Figures/Manuscript/` holds the main figures as formatted and numbered in the manuscript (see the mapping below) |
 
 **Not included**
 
@@ -30,26 +32,30 @@ The ILCS microdata are owned by TurkStat and are released to researchers under a
 2. R 4.6.1 with the packages listed in `Results/sessionInfo.txt`; Python 3.13 with the packages in `Results/python_ortam.txt` (StepMix 3.0.0, NumPy, SciPy, pandas, Matplotlib, pyarrow, python-docx, Pillow). `Codes/analiz.R` calls Python through the environment variable `PYTHON` (default `python3`); set it to the Python 3.13 interpreter that has these packages, for example `export PYTHON=/path/to/python3`.
 3. Run `Rscript Codes/analiz.R` from the project root. The script reads the source workbook once (then a Parquet copy), runs the validation checks, builds the analytic data sets, fits all models with the household bootstrap (replicates are cached in `R_Data ve Python Data/onbellek/`, which is not part of this repository), calls `Codes/lca.py` and `Codes/simulasyon.R` when their outputs are absent, writes all tables and `Results/sayilar.json`, and calls `Codes/xlsx_simge.py` for the workbook. Then run `python Codes/figurler.py`; the figures are drawn from `R_Data ve Python Data/figur_verileri/*.csv` (a copy is in `Results/figur_verileri/`) and recompute nothing. Parallel processing uses `future::plan(multisession, workers = 16)`. Seeds: bootstrap multiplier matrices 20251025, 20251026 (NUTS-2 pseudo-strata) and 20251027 (additional 2,000 replicates); simulation scenario seeds 20251101 + 1000 × scenario index. A clean run on an 18-core machine took about 51 minutes (latent class analysis 16 minutes, simulation 12 minutes).
 
-## Mapping between pipeline file names and the published Supplementary Material
+## Mapping between pipeline file names and the Supplementary Material
 
-| Published | Pipeline file | Published | Pipeline file |
+This mapping applies to the version of the manuscript archived as release v1.1.0. The mapping for v1.0.0 is in the README of that release.
+
+| Supplementary | Pipeline file | Supplementary | Pipeline file |
 |---|---|---|---|
-| Table S1 | TableS8 | Table S12 | TableS14 |
-| Table S2 | TableS12 | Table S13 | TableS3 |
-| Table S3 | TableS2 | Table S14 | (built from `lca_madde_olasiliklari.csv`, `lca_siniflama.csv`) |
-| Table S4 | TableS7 | Table S15 | TableS4b |
-| Table S5 | (software table) | Table S16 | TableS11 |
-| Table S6 | TableS15 | Table S17 | TableS6 (Hypothesis 1 rows) |
-| Table S7 | TableS1 | Table S18 | TableS17 |
-| Table S8 | Table2 (main folder) | Table S19 | TableS4 |
-| Table S9 | TableS6 (Hypothesis 2 rows) | Table S20 | TableS5 |
-| Table S10 | TableS13 | Table S21 | TableS10 |
-| Table S11 | TableS16 | Table S22 | TableS9 |
+| Table S1 | TableS8 | Table S12 | TableS10 |
+| Table S2 | TableS12 | Table S13 | TableS9 |
+| Table S3 | TableS2 | Table S14 | Table2 (main folder) |
+| Table S4 | TableS7 | Table S15 | TableS6 (Hypothesis 2 rows) |
+| Table S5 | (software table) | Table S16 | TableS13 |
+| Table S6 | TableS15 | Table S17 | TableS16 |
+| Table S7 | TableS1 | Table S18 | TableS14 |
+| Table S8 | TableS11 | Table S19 | TableS3 |
+| Table S9 | TableS6 (Hypothesis 1 rows) and `duyarlilik_H1.csv`, `H1_hane_gcomp_sonuclari.csv` | Table S20 | (built from `lca_madde_olasiliklari.csv`, `lca_siniflama.csv`) |
+| Table S10 | TableS17 | Table S21 | TableS4b |
+| Table S11 | TableS5 | Table S22 | TableS4 |
 | Figure S1 | FigureS4 | Figure S4 | Figure5 (main folder) |
 | Figure S2 | FigureS5 | Figure S5 | FigureS1 |
 | Figure S3 | FigureS2 | Figure S6 | FigureS3 |
 
-Main text: Table 1 = `Table1`, Table 2 = `Table3`; Figures 1 to 4 = `Figure1` to `Figure4`.
+Main text: Table 1 = `Table1`, Table 2 = `Table3`; Figure 1 = `Figure1`, Figure 2 = `Figure2`, Figure 3 = `Figure4`, Figure 4 = `Figure3`.
+
+Table S9 also reports the two components of the outcome (rows `15_tibbi_bilesen` and `16_ilac_bilesen` of `Results/duyarlilik_H1.csv`) and the within-stratum affordability differences of the main model (model `cekirdek_ihtiyac` in `Results/H1_hane_gcomp_sonuclari.csv`).
 
 ## Source acknowledgement
 
@@ -61,8 +67,8 @@ Code (`Codes/`) is released under the MIT License (see `LICENSE`). Text, tables,
 
 ## Authors
 
-- Salim Yılmaz (corresponding author), Department of Healthcare Management, Faculty of Health Sciences, and Graduate School of Health Sciences, Acıbadem Mehmet Ali Aydınlar University, Istanbul, Türkiye. ORCID: 0000-0003-2405-5084. Email: salim.yilmaz@acibadem.edu.tr
-- Ahmet Murat Günal, Department of Nutrition and Dietetics, Faculty of Health Sciences, Haliç University, Istanbul, Türkiye. ORCID: 0000-0001-9109-1080
+- Salim Yılmaz, Department of Healthcare Management, Faculty of Health Sciences, and Graduate School of Health Sciences, Acıbadem Mehmet Ali Aydınlar University, Istanbul, Türkiye. ORCID: 0000-0003-2405-5084. Email: salim.yilmaz@acibadem.edu.tr
+- Ahmet Murat Günal, Department of Nutrition and Dietetics, Faculty of Health Sciences, Haliç University, Istanbul, Türkiye. ORCID: 0000-0001-9109-1080. Email: ahmetmuratgunal@halic.edu.tr
 
 ## How to cite this repository
 
