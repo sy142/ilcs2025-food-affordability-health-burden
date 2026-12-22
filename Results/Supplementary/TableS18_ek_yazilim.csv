@@ -1,0 +1,29 @@
+﻿Software,Version,Use
+R,4.6.1,Analyses
+survey,4.5,Survey-weighted estimation
+data.table,1.18.4,Data management
+splines,4.6.1,Natural splines
+car,3.1.5,Model checks
+logistf,1.26.1,Firth logistic regression
+poLCA,1.6.0.2,Latent class cross-check
+future,1.70.0,Parallel bootstrap
+furrr,0.4.0,Parallel bootstrap
+digest,0.6.39,Cache keys
+arrow,25.0.0,Data storage
+readxl,1.5.0,Data import
+jsonlite,2.0.0,Number file
+flextable,0.10.0,Tables
+officer,0.7.6,Word documents
+openxlsx,4.2.8.1,Workbook
+Python,3.13.7,Latent class analysis and figures
+numpy,2.5.4,Numerical computing
+pandas,3.0.6,Data handling
+scipy,1.18.1,Statistics
+matplotlib,3.11.2,Figures
+stepmix,3.0.0,Latent class models (three-step BCH)
+scikit-learn,1.9.1,Required by StepMix
+pyarrow,26.0.0,Data storage
+pillow,12.3.0,Image files
+fonttools,4.67.0,Figure typeface preparation
+"Seeds: 20251025, bootstrap replicate weights (2000 replicates); 20251026, replicates with NUTS-2 regions as pseudo-strata; 20251027, the additional 2000 replicates of the 4000-replicate intervals; simulation scenarios 20251101 + 1000 × scenario number (replicate seeds in the code); 20261213, replicates drawn within the households of the severity analysis (uncertainty check)."
+"Abbreviations: BCH, Bolck–Croon–Hagenaars; NUTS, Nomenclature of Territorial Units for Statistics."

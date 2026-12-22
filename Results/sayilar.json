@@ -969,11 +969,11 @@
     {
       "analiz": "odeme_tibbi_AxC",
       "olcu": "p00",
-      "tahmin": 0.0773,
-      "alt": 0.0389,
-      "ust": 0.1233,
+      "tahmin": null,
+      "alt": null,
+      "ust": null,
       "n": 53434,
-      "olay": 329
+      "olay": null
     },
     {
       "analiz": "odeme_tibbi_AxC",
@@ -982,7 +982,7 @@
       "alt": 0.1625,
       "ust": 0.4255,
       "n": 53434,
-      "olay": 329
+      "olay": null
     },
     {
       "analiz": "odeme_tibbi_AxC",
@@ -991,7 +991,7 @@
       "alt": 0.3981,
       "ust": 0.7285,
       "n": 53434,
-      "olay": 329
+      "olay": null
     },
     {
       "analiz": "odeme_tibbi_AxC",
@@ -1000,16 +1000,16 @@
       "alt": 0.9881,
       "ust": 1.6586,
       "n": 53434,
-      "olay": 329
+      "olay": null
     },
     {
       "analiz": "odeme_tibbi_AxC",
       "olcu": "Delta",
-      "tahmin": 0.532,
-      "alt": 0.1915,
-      "ust": 0.9047,
+      "tahmin": null,
+      "alt": null,
+      "ust": null,
       "n": 53434,
-      "olay": 329
+      "olay": null
     },
     {
       "analiz": "odeme_tibbi_AxC",
@@ -1018,7 +1018,7 @@
       "alt": 0.5232,
       "ust": 0.8708,
       "n": 53434,
-      "olay": 329
+      "olay": null
     },
     {
       "analiz": "odeme_tibbi_AxC",
@@ -1027,7 +1027,7 @@
       "alt": 3.6627,
       "ust": 8.5379,
       "n": 53434,
-      "olay": 329
+      "olay": null
     },
     {
       "analiz": "odeme_herhangi_AxC",
@@ -1491,11 +1491,11 @@
     {
       "analiz": "eski_hipotez_AxB",
       "olcu": "p00",
-      "tahmin": 0.1027,
-      "alt": 0.0369,
-      "ust": 0.1821,
+      "tahmin": null,
+      "alt": null,
+      "ust": null,
       "n": 53434,
-      "olay": 329
+      "olay": null
     },
     {
       "analiz": "eski_hipotez_AxB",
@@ -1504,7 +1504,7 @@
       "alt": 0.1118,
       "ust": 0.2474,
       "n": 53434,
-      "olay": 329
+      "olay": null
     },
     {
       "analiz": "eski_hipotez_AxB",
@@ -1513,7 +1513,7 @@
       "alt": 0.35,
       "ust": 0.8681,
       "n": 53434,
-      "olay": 329
+      "olay": null
     },
     {
       "analiz": "eski_hipotez_AxB",
@@ -1522,16 +1522,16 @@
       "alt": 0.7941,
       "ust": 1.2028,
       "n": 53434,
-      "olay": 329
+      "olay": null
     },
     {
       "analiz": "eski_hipotez_AxB",
       "olcu": "Delta",
-      "tahmin": 0.3145,
-      "alt": -0.0152,
-      "ust": 0.6253,
+      "tahmin": null,
+      "alt": null,
+      "ust": null,
       "n": 53434,
-      "olay": 329
+      "olay": null
     },
     {
       "analiz": "eski_hipotez_AxB",
@@ -1540,7 +1540,7 @@
       "alt": 0.5397,
       "ust": 0.8951,
       "n": 53434,
-      "olay": 329
+      "olay": null
     },
     {
       "analiz": "eski_hipotez_AxB",
@@ -1549,7 +1549,7 @@
       "alt": 3.8758,
       "ust": 8.8844,
       "n": 53434,
-      "olay": 329
+      "olay": null
     }
   ],
   "duyarlilik_H1": [
@@ -2364,7 +2364,7 @@
         "npar": 71,
         "AIC": 395613.461297688,
         "BIC": 396250.079630538,
-        "aBIC": 396024.440261087,
+        "aBIC": 396024.440261088,
         "CAIC": 396321.079630538,
         "L2": 81.5895021816462,
         "df_L2": 24,
@@ -4318,5 +4318,5407 @@
       "red_iki_yonlu": 0.485,
       "red_carpim": null
     }
-  ]
+  ],
+  "simulasyon_ana_metin": {
+    "mde_80_guc_puan": 3.11,
+    "carpim_terimi_red_toplamsal_sifir": 0.415,
+    "tahminci": "lojistik_ana_etki",
+    "duzey": "hane",
+    "yanit_yanliligi": "yok",
+    "not": "mde: iki yonlu %5 testte %80 guce ulasilan gercek Delta, dogrusal ara deger; red: toplamsal sifirda (Delta = 0) lojistik carpim terimi testinin ret orani"
+  },
+  "kesif": {
+    "etiket": "exploratory",
+    "not": "Sonuc sonrasi, kesifsel (analysis_plan.md eki, Aralik 2026). Bootstrap: M_boot ilk 2000 sutun, tohum 20251025; farklar eslestirilmis; percentil araliklar.",
+    "E0": {
+      "gruplar": [
+        {
+          "bolum": "E0_toplam",
+          "grup": "All persons (FK050)",
+          "n": 80206,
+          "temsil_milyon": 84.138,
+          "pay_yuzde": null,
+          "A1_yuzde": 35.072,
+          "A1_alt": 34.282,
+          "A1_ust": 35.87,
+          "A1_milyon": 29.509
+        },
+        {
+          "bolum": "E0_toplam",
+          "grup": "Persons aged 18 or older (FK050)",
+          "n": 58002,
+          "temsil_milyon": 62.528,
+          "pay_yuzde": null,
+          "A1_yuzde": 33.637,
+          "A1_alt": null,
+          "A1_ust": null,
+          "A1_milyon": 21.033
+        },
+        {
+          "bolum": "E0_toplam",
+          "grup": "Persons aged 65 or older (FK050)",
+          "n": 9018,
+          "temsil_milyon": 9.283,
+          "pay_yuzde": null,
+          "A1_yuzde": 44.907,
+          "A1_alt": null,
+          "A1_ust": null,
+          "A1_milyon": 4.169
+        },
+        {
+          "bolum": "E0_toplam",
+          "grup": "Persons aged 15 or older with individual questionnaire (FB030)",
+          "n": 61812,
+          "temsil_milyon": 66.395,
+          "pay_yuzde": null,
+          "A1_yuzde": 33.849,
+          "A1_alt": null,
+          "A1_ust": null,
+          "A1_milyon": 22.474
+        },
+        {
+          "bolum": "E0_toplam",
+          "grup": "Adult analytic sample (FB030)",
+          "n": 57899,
+          "temsil_milyon": 62.528,
+          "pay_yuzde": null,
+          "A1_yuzde": 33.596,
+          "A1_alt": null,
+          "A1_ust": null,
+          "A1_milyon": 21.007
+        },
+        {
+          "bolum": "E0_toplam",
+          "grup": "Households (HB040)",
+          "n": 25836,
+          "temsil_milyon": 27.196,
+          "pay_yuzde": null,
+          "A1_yuzde": 36.964,
+          "A1_alt": 36.277,
+          "A1_ust": 37.655,
+          "A1_milyon": 10.053
+        },
+        {
+          "bolum": "E0_toplam",
+          "grup": "Household analytic sample (HB040)",
+          "n": 25835,
+          "temsil_milyon": 27.195,
+          "pay_yuzde": null,
+          "A1_yuzde": 36.965,
+          "A1_alt": null,
+          "A1_ust": null,
+          "A1_milyon": 10.053
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "All adults",
+          "n": 57899,
+          "temsil_milyon": 62.528,
+          "pay_yuzde": 100,
+          "A1_yuzde": 33.596,
+          "A1_alt": 32.835,
+          "A1_ust": 34.365,
+          "A1_milyon": 21.007
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "Adults aged 18–39 years",
+          "n": 23341,
+          "temsil_milyon": 26.482,
+          "pay_yuzde": 42.352,
+          "A1_yuzde": 30.406,
+          "A1_alt": 29.442,
+          "A1_ust": 31.388,
+          "A1_milyon": 8.052
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "Adults aged 40–64 years",
+          "n": 25560,
+          "temsil_milyon": 26.763,
+          "pay_yuzde": 42.801,
+          "A1_yuzde": 32.835,
+          "A1_alt": 31.962,
+          "A1_ust": 33.721,
+          "A1_milyon": 8.788
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "Adults aged ≥65 years",
+          "n": 8998,
+          "temsil_milyon": 9.283,
+          "pay_yuzde": 14.847,
+          "A1_yuzde": 44.887,
+          "A1_alt": 43.44,
+          "A1_ust": 46.343,
+          "A1_milyon": 4.167
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "Adults with chronic illness",
+          "n": 24315,
+          "temsil_milyon": 25.335,
+          "pay_yuzde": 40.518,
+          "A1_yuzde": 41.527,
+          "A1_alt": 40.55,
+          "A1_ust": 42.511,
+          "A1_milyon": 10.521
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "Adults with activity limitation",
+          "n": 16138,
+          "temsil_milyon": 16.2,
+          "pay_yuzde": 25.909,
+          "A1_yuzde": 45.55,
+          "A1_alt": 44.372,
+          "A1_ust": 46.733,
+          "A1_milyon": 7.379
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "Vulnerability markers: 0",
+          "n": 32029,
+          "temsil_milyon": 35.53,
+          "pay_yuzde": 56.823,
+          "A1_yuzde": 27.897,
+          "A1_alt": 27.045,
+          "A1_ust": 28.765,
+          "A1_milyon": 9.912
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "Vulnerability markers: 1",
+          "n": 7969,
+          "temsil_milyon": 8.827,
+          "pay_yuzde": 14.117,
+          "A1_yuzde": 32.915,
+          "A1_alt": 31.503,
+          "A1_ust": 34.359,
+          "A1_milyon": 2.905
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "Vulnerability markers: 2",
+          "n": 12221,
+          "temsil_milyon": 12.522,
+          "pay_yuzde": 20.025,
+          "A1_yuzde": 43.18,
+          "A1_alt": 41.889,
+          "A1_ust": 44.48,
+          "A1_milyon": 5.407
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "Vulnerability markers: 3",
+          "n": 5680,
+          "temsil_milyon": 5.65,
+          "pay_yuzde": 9.035,
+          "A1_yuzde": 49.256,
+          "A1_alt": 47.467,
+          "A1_ust": 51.047,
+          "A1_milyon": 2.783
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "Income quintile Q1 (lowest)",
+          "n": 11809,
+          "temsil_milyon": 10.27,
+          "pay_yuzde": 16.424,
+          "A1_yuzde": 71.772,
+          "A1_alt": 69.9,
+          "A1_ust": 73.572,
+          "A1_milyon": 7.371
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "Income quintile Q2",
+          "n": 11766,
+          "temsil_milyon": 12.013,
+          "pay_yuzde": 19.212,
+          "A1_yuzde": 52.55,
+          "A1_alt": 50.606,
+          "A1_ust": 54.487,
+          "A1_milyon": 6.313
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "Income quintile Q3",
+          "n": 11467,
+          "temsil_milyon": 12.898,
+          "pay_yuzde": 20.627,
+          "A1_yuzde": 34.857,
+          "A1_alt": 33.133,
+          "A1_ust": 36.621,
+          "A1_milyon": 4.496
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "Income quintile Q4",
+          "n": 11594,
+          "temsil_milyon": 13.638,
+          "pay_yuzde": 21.811,
+          "A1_yuzde": 17.528,
+          "A1_alt": 16.326,
+          "A1_ust": 18.798,
+          "A1_milyon": 2.391
+        },
+        {
+          "bolum": "E0_grup",
+          "grup": "Income quintile Q5 (highest)",
+          "n": 11263,
+          "temsil_milyon": 13.709,
+          "pay_yuzde": 21.925,
+          "A1_yuzde": 3.186,
+          "A1_alt": 2.686,
+          "A1_ust": 3.774,
+          "A1_milyon": 0.437
+        }
+      ],
+      "tuketim": [
+        {
+          "grup": "All adults",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 36680,
+          "olay": 8301,
+          "yuzde": 23.513,
+          "alt": 22.632,
+          "ust": 24.417
+        },
+        {
+          "grup": "All adults",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 21024,
+          "olay": 11263,
+          "yuzde": 54.734,
+          "alt": 53.465,
+          "ust": 55.997
+        },
+        {
+          "grup": "All adults",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 36765,
+          "olay": 21169,
+          "yuzde": 58.195,
+          "alt": 57.267,
+          "ust": 59.116
+        },
+        {
+          "grup": "All adults",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 21134,
+          "olay": 15556,
+          "yuzde": 73.068,
+          "alt": 72.008,
+          "ust": 74.102
+        },
+        {
+          "grup": "All adults",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 36765,
+          "olay": 18405,
+          "yuzde": 49.616,
+          "alt": 48.641,
+          "ust": 50.591
+        },
+        {
+          "grup": "All adults",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 21134,
+          "olay": 13921,
+          "yuzde": 64.449,
+          "alt": 63.256,
+          "ust": 65.625
+        },
+        {
+          "grup": "Adults aged 18–39 years",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 15483,
+          "olay": 3236,
+          "yuzde": 21.676,
+          "alt": 20.595,
+          "ust": 22.797
+        },
+        {
+          "grup": "Adults aged 18–39 years",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 7772,
+          "olay": 4040,
+          "yuzde": 52.78,
+          "alt": 50.976,
+          "ust": 54.577
+        },
+        {
+          "grup": "Adults aged 18–39 years",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 15526,
+          "olay": 9418,
+          "yuzde": 61.103,
+          "alt": 59.911,
+          "ust": 62.283
+        },
+        {
+          "grup": "Adults aged 18–39 years",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 7815,
+          "olay": 6021,
+          "yuzde": 76.352,
+          "alt": 74.865,
+          "ust": 77.778
+        },
+        {
+          "grup": "Adults aged 18–39 years",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 15526,
+          "olay": 8141,
+          "yuzde": 51.593,
+          "alt": 50.345,
+          "ust": 52.84
+        },
+        {
+          "grup": "Adults aged 18–39 years",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 7815,
+          "olay": 5390,
+          "yuzde": 67.073,
+          "alt": 65.394,
+          "ust": 68.71
+        },
+        {
+          "grup": "Adults aged 40–64 years",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 16409,
+          "olay": 3795,
+          "yuzde": 24.067,
+          "alt": 23.049,
+          "ust": 25.114
+        },
+        {
+          "grup": "Adults aged 40–64 years",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 9076,
+          "olay": 4905,
+          "yuzde": 55.331,
+          "alt": 53.776,
+          "ust": 56.876
+        },
+        {
+          "grup": "Adults aged 40–64 years",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 16437,
+          "olay": 9194,
+          "yuzde": 56.7,
+          "alt": 55.578,
+          "ust": 57.816
+        },
+        {
+          "grup": "Adults aged 40–64 years",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 9123,
+          "olay": 6690,
+          "yuzde": 73.063,
+          "alt": 71.725,
+          "ust": 74.36
+        },
+        {
+          "grup": "Adults aged 40–64 years",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 16437,
+          "olay": 7893,
+          "yuzde": 47.609,
+          "alt": 46.464,
+          "ust": 48.758
+        },
+        {
+          "grup": "Adults aged 40–64 years",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 9123,
+          "olay": 5921,
+          "yuzde": 64.095,
+          "alt": 62.629,
+          "ust": 65.536
+        },
+        {
+          "grup": "Adults aged ≥65 years",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 4788,
+          "olay": 1270,
+          "yuzde": 28.184,
+          "alt": 26.406,
+          "ust": 30.032
+        },
+        {
+          "grup": "Adults aged ≥65 years",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 4176,
+          "olay": 2318,
+          "yuzde": 57.249,
+          "alt": 55.152,
+          "ust": 59.32
+        },
+        {
+          "grup": "Adults aged ≥65 years",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 4802,
+          "olay": 2557,
+          "yuzde": 52.968,
+          "alt": 51.019,
+          "ust": 54.907
+        },
+        {
+          "grup": "Adults aged ≥65 years",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 4196,
+          "olay": 2845,
+          "yuzde": 66.732,
+          "alt": 64.766,
+          "ust": 68.643
+        },
+        {
+          "grup": "Adults aged ≥65 years",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 4802,
+          "olay": 2371,
+          "yuzde": 49.543,
+          "alt": 47.578,
+          "ust": 51.51
+        },
+        {
+          "grup": "Adults aged ≥65 years",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 4196,
+          "olay": 2610,
+          "yuzde": 60.125,
+          "alt": 58.04,
+          "ust": 62.173
+        },
+        {
+          "grup": "Adults with chronic illness",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 13574,
+          "olay": 3317,
+          "yuzde": 25.546,
+          "alt": 24.395,
+          "ust": 26.731
+        },
+        {
+          "grup": "Adults with chronic illness",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 10643,
+          "olay": 5941,
+          "yuzde": 57.119,
+          "alt": 55.657,
+          "ust": 58.569
+        },
+        {
+          "grup": "Adults with chronic illness",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 13609,
+          "olay": 7698,
+          "yuzde": 56.858,
+          "alt": 55.643,
+          "ust": 58.064
+        },
+        {
+          "grup": "Adults with chronic illness",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 10706,
+          "olay": 7804,
+          "yuzde": 72.127,
+          "alt": 70.86,
+          "ust": 73.36
+        },
+        {
+          "grup": "Adults with chronic illness",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 13609,
+          "olay": 6636,
+          "yuzde": 47.932,
+          "alt": 46.678,
+          "ust": 49.189
+        },
+        {
+          "grup": "Adults with chronic illness",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 10706,
+          "olay": 6946,
+          "yuzde": 63.445,
+          "alt": 62.046,
+          "ust": 64.823
+        },
+        {
+          "grup": "Adults with activity limitation",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 8361,
+          "olay": 2261,
+          "yuzde": 28.92,
+          "alt": 27.438,
+          "ust": 30.448
+        },
+        {
+          "grup": "Adults with activity limitation",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 7707,
+          "olay": 4519,
+          "yuzde": 60.308,
+          "alt": 58.655,
+          "ust": 61.938
+        },
+        {
+          "grup": "Adults with activity limitation",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 8383,
+          "olay": 4868,
+          "yuzde": 58.547,
+          "alt": 57.061,
+          "ust": 60.017
+        },
+        {
+          "grup": "Adults with activity limitation",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 7755,
+          "olay": 5819,
+          "yuzde": 74.571,
+          "alt": 73.182,
+          "ust": 75.912
+        },
+        {
+          "grup": "Adults with activity limitation",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 8383,
+          "olay": 4250,
+          "yuzde": 49.623,
+          "alt": 48.076,
+          "ust": 51.171
+        },
+        {
+          "grup": "Adults with activity limitation",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 7755,
+          "olay": 5191,
+          "yuzde": 65.759,
+          "alt": 64.184,
+          "ust": 67.3
+        },
+        {
+          "grup": "Vulnerability markers: 0",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 22115,
+          "olay": 4750,
+          "yuzde": 22.32,
+          "alt": 21.323,
+          "ust": 23.351
+        },
+        {
+          "grup": "Vulnerability markers: 0",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 9820,
+          "olay": 5019,
+          "yuzde": 52.106,
+          "alt": 50.416,
+          "ust": 53.793
+        },
+        {
+          "grup": "Vulnerability markers: 0",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 22162,
+          "olay": 12966,
+          "yuzde": 59.212,
+          "alt": 58.12,
+          "ust": 60.295
+        },
+        {
+          "grup": "Vulnerability markers: 0",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 9867,
+          "olay": 7364,
+          "yuzde": 74.188,
+          "alt": 72.752,
+          "ust": 75.573
+        },
+        {
+          "grup": "Vulnerability markers: 0",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 22162,
+          "olay": 11303,
+          "yuzde": 50.658,
+          "alt": 49.524,
+          "ust": 51.792
+        },
+        {
+          "grup": "Vulnerability markers: 0",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 9867,
+          "olay": 6627,
+          "yuzde": 65.712,
+          "alt": 64.132,
+          "ust": 67.257
+        },
+        {
+          "grup": "Vulnerability markers: 1",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 5188,
+          "olay": 1059,
+          "yuzde": 20.598,
+          "alt": 19.158,
+          "ust": 22.118
+        },
+        {
+          "grup": "Vulnerability markers: 1",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 2754,
+          "olay": 1378,
+          "yuzde": 51.089,
+          "alt": 48.504,
+          "ust": 53.668
+        },
+        {
+          "grup": "Vulnerability markers: 1",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 5203,
+          "olay": 2839,
+          "yuzde": 55.439,
+          "alt": 53.633,
+          "ust": 57.232
+        },
+        {
+          "grup": "Vulnerability markers: 1",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 2766,
+          "olay": 1937,
+          "yuzde": 69.724,
+          "alt": 67.314,
+          "ust": 72.031
+        },
+        {
+          "grup": "Vulnerability markers: 1",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 5203,
+          "olay": 2391,
+          "yuzde": 45.876,
+          "alt": 44.054,
+          "ust": 47.708
+        },
+        {
+          "grup": "Vulnerability markers: 1",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 2766,
+          "olay": 1701,
+          "yuzde": 60.316,
+          "alt": 57.768,
+          "ust": 62.81
+        },
+        {
+          "grup": "Vulnerability markers: 2",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 6596,
+          "olay": 1687,
+          "yuzde": 26.952,
+          "alt": 25.379,
+          "ust": 28.584
+        },
+        {
+          "grup": "Vulnerability markers: 2",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 5578,
+          "olay": 3198,
+          "yuzde": 58.947,
+          "alt": 57.065,
+          "ust": 60.803
+        },
+        {
+          "grup": "Vulnerability markers: 2",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 6609,
+          "olay": 3808,
+          "yuzde": 57.898,
+          "alt": 56.271,
+          "ust": 59.509
+        },
+        {
+          "grup": "Vulnerability markers: 2",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 5612,
+          "olay": 4234,
+          "yuzde": 75.167,
+          "alt": 73.633,
+          "ust": 76.639
+        },
+        {
+          "grup": "Vulnerability markers: 2",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 6609,
+          "olay": 3267,
+          "yuzde": 48.13,
+          "alt": 46.447,
+          "ust": 49.818
+        },
+        {
+          "grup": "Vulnerability markers: 2",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 5612,
+          "olay": 3733,
+          "yuzde": 65.448,
+          "alt": 63.663,
+          "ust": 67.191
+        },
+        {
+          "grup": "Vulnerability markers: 3",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 2781,
+          "olay": 805,
+          "yuzde": 31.658,
+          "alt": 29.298,
+          "ust": 34.117
+        },
+        {
+          "grup": "Vulnerability markers: 3",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 2872,
+          "olay": 1668,
+          "yuzde": 59.737,
+          "alt": 57.273,
+          "ust": 62.154
+        },
+        {
+          "grup": "Vulnerability markers: 3",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 2791,
+          "olay": 1556,
+          "yuzde": 55.531,
+          "alt": 53.045,
+          "ust": 57.989
+        },
+        {
+          "grup": "Vulnerability markers: 3",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 2889,
+          "olay": 2021,
+          "yuzde": 68.494,
+          "alt": 66.163,
+          "ust": 70.735
+        },
+        {
+          "grup": "Vulnerability markers: 3",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 2791,
+          "olay": 1444,
+          "yuzde": 51.713,
+          "alt": 49.224,
+          "ust": 54.193
+        },
+        {
+          "grup": "Vulnerability markers: 3",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 2889,
+          "olay": 1860,
+          "yuzde": 62.328,
+          "alt": 59.869,
+          "ust": 64.725
+        },
+        {
+          "grup": "Income quintile Q1 (lowest)",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 3265,
+          "olay": 928,
+          "yuzde": 29.538,
+          "alt": 26.277,
+          "ust": 33.022
+        },
+        {
+          "grup": "Income quintile Q1 (lowest)",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 8503,
+          "olay": 4896,
+          "yuzde": 58.609,
+          "alt": 56.39,
+          "ust": 60.794
+        },
+        {
+          "grup": "Income quintile Q1 (lowest)",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 3269,
+          "olay": 2193,
+          "yuzde": 64.979,
+          "alt": 61.468,
+          "ust": 68.335
+        },
+        {
+          "grup": "Income quintile Q1 (lowest)",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 8540,
+          "olay": 6761,
+          "yuzde": 76.348,
+          "alt": 74.429,
+          "ust": 78.165
+        },
+        {
+          "grup": "Income quintile Q1 (lowest)",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 3269,
+          "olay": 2023,
+          "yuzde": 59.596,
+          "alt": 55.966,
+          "ust": 63.123
+        },
+        {
+          "grup": "Income quintile Q1 (lowest)",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 8540,
+          "olay": 6254,
+          "yuzde": 70.131,
+          "alt": 68.019,
+          "ust": 72.16
+        },
+        {
+          "grup": "Income quintile Q2",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 5499,
+          "olay": 1558,
+          "yuzde": 29.049,
+          "alt": 26.513,
+          "ust": 31.722
+        },
+        {
+          "grup": "Income quintile Q2",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 6219,
+          "olay": 3238,
+          "yuzde": 53.807,
+          "alt": 51.451,
+          "ust": 56.146
+        },
+        {
+          "grup": "Income quintile Q2",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 5509,
+          "olay": 3324,
+          "yuzde": 60.319,
+          "alt": 57.7,
+          "ust": 62.881
+        },
+        {
+          "grup": "Income quintile Q2",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 6257,
+          "olay": 4479,
+          "yuzde": 72.525,
+          "alt": 70.554,
+          "ust": 74.412
+        },
+        {
+          "grup": "Income quintile Q2",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 5509,
+          "olay": 2933,
+          "yuzde": 52.787,
+          "alt": 50.008,
+          "ust": 55.549
+        },
+        {
+          "grup": "Income quintile Q2",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 6257,
+          "olay": 3948,
+          "yuzde": 63.056,
+          "alt": 60.821,
+          "ust": 65.236
+        },
+        {
+          "grup": "Income quintile Q3",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 7378,
+          "olay": 1918,
+          "yuzde": 29.076,
+          "alt": 26.788,
+          "ust": 31.475
+        },
+        {
+          "grup": "Income quintile Q3",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 4050,
+          "olay": 2041,
+          "yuzde": 52.29,
+          "alt": 49.604,
+          "ust": 54.964
+        },
+        {
+          "grup": "Income quintile Q3",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 7397,
+          "olay": 4369,
+          "yuzde": 60.55,
+          "alt": 58.371,
+          "ust": 62.688
+        },
+        {
+          "grup": "Income quintile Q3",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 4070,
+          "olay": 2767,
+          "yuzde": 70.747,
+          "alt": 68.548,
+          "ust": 72.852
+        },
+        {
+          "grup": "Income quintile Q3",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 7397,
+          "olay": 3890,
+          "yuzde": 53.098,
+          "alt": 50.769,
+          "ust": 55.414
+        },
+        {
+          "grup": "Income quintile Q3",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 4070,
+          "olay": 2415,
+          "yuzde": 60.784,
+          "alt": 58.279,
+          "ust": 63.233
+        },
+        {
+          "grup": "Income quintile Q4",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 9653,
+          "olay": 2192,
+          "yuzde": 23.974,
+          "alt": 22.301,
+          "ust": 25.731
+        },
+        {
+          "grup": "Income quintile Q4",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 1906,
+          "olay": 913,
+          "yuzde": 50.118,
+          "alt": 46.602,
+          "ust": 53.632
+        },
+        {
+          "grup": "Income quintile Q4",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 9674,
+          "olay": 5439,
+          "yuzde": 57.865,
+          "alt": 56.07,
+          "ust": 59.639
+        },
+        {
+          "grup": "Income quintile Q4",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 1920,
+          "olay": 1302,
+          "yuzde": 69.116,
+          "alt": 66.122,
+          "ust": 71.958
+        },
+        {
+          "grup": "Income quintile Q4",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 9674,
+          "olay": 4705,
+          "yuzde": 49.312,
+          "alt": 47.433,
+          "ust": 51.193
+        },
+        {
+          "grup": "Income quintile Q4",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 1920,
+          "olay": 1089,
+          "yuzde": 57.93,
+          "alt": 54.557,
+          "ust": 61.23
+        },
+        {
+          "grup": "Income quintile Q5 (highest)",
+          "sonuc": "et_haftada_az",
+          "A": 0,
+          "n": 10885,
+          "olay": 1705,
+          "yuzde": 15.905,
+          "alt": 14.725,
+          "ust": 17.161
+        },
+        {
+          "grup": "Income quintile Q5 (highest)",
+          "sonuc": "et_haftada_az",
+          "A": 1,
+          "n": 346,
+          "olay": 175,
+          "yuzde": 53.079,
+          "alt": 44.97,
+          "ust": 61.029
+        },
+        {
+          "grup": "Income quintile Q5 (highest)",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 0,
+          "n": 10916,
+          "olay": 5844,
+          "yuzde": 54.589,
+          "alt": 53.052,
+          "ust": 56.118
+        },
+        {
+          "grup": "Income quintile Q5 (highest)",
+          "sonuc": "meyve_gunluk_degil",
+          "A": 1,
+          "n": 347,
+          "olay": 247,
+          "yuzde": 71.094,
+          "alt": 64.177,
+          "ust": 77.151
+        },
+        {
+          "grup": "Income quintile Q5 (highest)",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 0,
+          "n": 10916,
+          "olay": 4854,
+          "yuzde": 44.127,
+          "alt": 42.575,
+          "ust": 45.691
+        },
+        {
+          "grup": "Income quintile Q5 (highest)",
+          "sonuc": "sebze_gunluk_degil",
+          "A": 1,
+          "n": 347,
+          "olay": 215,
+          "yuzde": 62.127,
+          "alt": 54.581,
+          "ust": 69.128
+        }
+      ],
+      "agirlik_denetimi": [
+        {
+          "kontrol": "FK050 toplami (2025, milyon)",
+          "deger": 84.138
+        },
+        {
+          "kontrol": "ADNKS 31.12.2024 nufusu (milyon)",
+          "deger": 85.6649
+        },
+        {
+          "kontrol": "Fark (%)",
+          "deger": -1.7825
+        },
+        {
+          "kontrol": "HB040 toplami (2025, milyon hane)",
+          "deger": 27.196
+        },
+        {
+          "kontrol": "ADNKS 2024 hanehalki sayisi (milyon)",
+          "deger": 26.5993
+        },
+        {
+          "kontrol": "ADNKS 2025 hanehalki sayisi (milyon)",
+          "deger": 26.9778
+        },
+        {
+          "kontrol": "Ortalama hanehalki buyuklugu (FK050 / HB040)",
+          "deger": 3.0938
+        },
+        {
+          "kontrol": "ADNKS 2024 ortalama hanehalki buyuklugu",
+          "deger": 3.11
+        }
+      ],
+      "eurostat": [
+        {
+          "grup": "Without activity limitation",
+          "n": 44211,
+          "yuzde": 29.83,
+          "alt": 29.025,
+          "ust": 30.647,
+          "AB27_2025": 7.1
+        },
+        {
+          "grup": "With activity limitation",
+          "n": 16289,
+          "yuzde": 45.502,
+          "alt": 44.325,
+          "ust": 46.685,
+          "AB27_2025": 13.1
+        }
+      ]
+    },
+    "E1": {
+      "ana": {
+        "p00": {
+          "tahmin": 5.2055,
+          "alt": 4.5264,
+          "ust": 5.9225
+        },
+        "p01": {
+          "tahmin": 6.1308,
+          "alt": 5.5676,
+          "ust": 6.7421
+        },
+        "p10": {
+          "tahmin": 10.2884,
+          "alt": 8.4262,
+          "ust": 12.3104
+        },
+        "p11": {
+          "tahmin": 12.9446,
+          "alt": 11.6916,
+          "ust": 14.2984
+        },
+        "K1": {
+          "tahmin": 6.8138,
+          "alt": 5.3419,
+          "ust": 8.3247
+        },
+        "K2": {
+          "tahmin": 0.9253,
+          "alt": 0.1466,
+          "ust": 1.7357
+        },
+        "K3": {
+          "tahmin": 5.0829,
+          "alt": 3.1407,
+          "ust": 7.2355
+        },
+        "K4": {
+          "tahmin": 2.6562,
+          "alt": 0.6547,
+          "ust": 4.5892
+        },
+        "Etkilesim": {
+          "tahmin": 1.7309,
+          "alt": -0.467,
+          "ust": 3.7808
+        }
+      },
+      "hane": {
+        "p00": {
+          "tahmin": 5.5872,
+          "alt": 4.9411,
+          "ust": 6.2648
+        },
+        "p01": {
+          "tahmin": 6.019,
+          "alt": 5.4735,
+          "ust": 6.6207
+        },
+        "p10": {
+          "tahmin": 9.8796,
+          "alt": 8.4717,
+          "ust": 11.3305
+        },
+        "p11": {
+          "tahmin": 12.4519,
+          "alt": 11.3633,
+          "ust": 13.5571
+        },
+        "K1": {
+          "tahmin": 6.4329,
+          "alt": 5.1064,
+          "ust": 7.721
+        },
+        "K2": {
+          "tahmin": 0.4318,
+          "alt": -0.405,
+          "ust": 1.3121
+        },
+        "K3": {
+          "tahmin": 4.2925,
+          "alt": 2.6743,
+          "ust": 5.9297
+        },
+        "K4": {
+          "tahmin": 2.5723,
+          "alt": 0.9542,
+          "ust": 4.1421
+        },
+        "Etkilesim": {
+          "tahmin": 2.1405,
+          "alt": 0.3322,
+          "ust": 3.943
+        }
+      },
+      "hane_dislanan": 0,
+      "esdegerlik": [
+        {
+          "analiz": "E1_ana",
+          "marj": 1,
+          "birincil": false,
+          "aralik90_icinde": false
+        },
+        {
+          "analiz": "E1_ana",
+          "marj": 1.5,
+          "birincil": false,
+          "aralik90_icinde": false
+        },
+        {
+          "analiz": "E1_ana",
+          "marj": 2,
+          "birincil": true,
+          "aralik90_icinde": true
+        },
+        {
+          "analiz": "E1_ana",
+          "marj": 2.5,
+          "birincil": false,
+          "aralik90_icinde": true
+        },
+        {
+          "analiz": "E1_ana",
+          "marj": 3,
+          "birincil": false,
+          "aralik90_icinde": true
+        },
+        {
+          "analiz": "E1_hane",
+          "marj": 1,
+          "birincil": false,
+          "aralik90_icinde": false
+        },
+        {
+          "analiz": "E1_hane",
+          "marj": 1.5,
+          "birincil": false,
+          "aralik90_icinde": true
+        },
+        {
+          "analiz": "E1_hane",
+          "marj": 2,
+          "birincil": true,
+          "aralik90_icinde": true
+        },
+        {
+          "analiz": "E1_hane",
+          "marj": 2.5,
+          "birincil": false,
+          "aralik90_icinde": true
+        },
+        {
+          "analiz": "E1_hane",
+          "marj": 3,
+          "birincil": false,
+          "aralik90_icinde": true
+        }
+      ],
+      "K2_90": [
+        {
+          "analiz": "E1_ana",
+          "alt90": 0.2553,
+          "ust90": 1.631,
+          "en_kucuk_marj": 1.631
+        },
+        {
+          "analiz": "E1_hane",
+          "alt90": -0.277,
+          "ust90": 1.1661,
+          "en_kucuk_marj": 1.1661
+        }
+      ],
+      "hucre": [
+        {
+          "analiz": "E1_ana",
+          "A": 0,
+          "B": 0,
+          "n": 14080,
+          "olay": 642
+        },
+        {
+          "analiz": "E1_ana",
+          "A": 0,
+          "B": 1,
+          "n": 22685,
+          "olay": 1391
+        },
+        {
+          "analiz": "E1_ana",
+          "A": 1,
+          "B": 0,
+          "n": 4848,
+          "olay": 411
+        },
+        {
+          "analiz": "E1_ana",
+          "A": 1,
+          "B": 1,
+          "n": 16286,
+          "olay": 2033
+        },
+        {
+          "analiz": "E1_hane",
+          "A": 0,
+          "B": 0,
+          "n": 7162,
+          "olay": 355
+        },
+        {
+          "analiz": "E1_hane",
+          "A": 0,
+          "B": 1,
+          "n": 8609,
+          "olay": 517
+        },
+        {
+          "analiz": "E1_hane",
+          "A": 1,
+          "B": 0,
+          "n": 2756,
+          "olay": 252
+        },
+        {
+          "analiz": "E1_hane",
+          "A": 1,
+          "B": 1,
+          "n": 7308,
+          "olay": 906
+        },
+        {
+          "analiz": "E1_D6_plan_kesifsel",
+          "A": 0,
+          "B": 0,
+          "n": null,
+          "olay": null
+        },
+        {
+          "analiz": "E1_D6_plan_kesifsel",
+          "A": 0,
+          "B": 1,
+          "n": null,
+          "olay": null
+        },
+        {
+          "analiz": "E1_D6_plan_kesifsel",
+          "A": 1,
+          "B": 0,
+          "n": 4494,
+          "olay": 35
+        },
+        {
+          "analiz": "E1_D6_plan_kesifsel",
+          "A": 1,
+          "B": 1,
+          "n": 15098,
+          "olay": 240
+        }
+      ]
+    },
+    "E2": {
+      "C": {
+        "p00": {
+          "tahmin": 3.748,
+          "alt": 3.2319,
+          "ust": 4.3156
+        },
+        "p01": {
+          "tahmin": 7.3047,
+          "alt": 6.6034,
+          "ust": 8.0153
+        },
+        "p10": {
+          "tahmin": 8.2629,
+          "alt": 6.9854,
+          "ust": 9.6083
+        },
+        "p11": {
+          "tahmin": 14.4682,
+          "alt": 13.2488,
+          "ust": 15.7503
+        },
+        "beklenti11": {
+          "tahmin": 11.8196,
+          "alt": 10.3374,
+          "ust": 13.3303
+        },
+        "Delta": {
+          "tahmin": 2.6486,
+          "alt": 0.8906,
+          "ust": 4.4645
+        },
+        "RERI": {
+          "tahmin": 0.7067,
+          "alt": 0.2395,
+          "ust": 1.1897
+        },
+        "AP": {
+          "tahmin": 0.1831,
+          "alt": 0.067,
+          "ust": 0.2925
+        },
+        "PD_C0": {
+          "tahmin": 4.5149,
+          "alt": 3.1574,
+          "ust": 5.9622
+        },
+        "PD_C1": {
+          "tahmin": 7.1635,
+          "alt": 5.7477,
+          "ust": 8.6617
+        },
+        "PD_A": {
+          "tahmin": 6.0912,
+          "alt": 4.9545,
+          "ust": 7.248
+        },
+        "PR_A": {
+          "tahmin": 2.0497,
+          "alt": 1.8169,
+          "ust": 2.3058
+        }
+      },
+      "G": {
+        "p00": {
+          "tahmin": 4.2864,
+          "alt": 3.8306,
+          "ust": 4.7837
+        },
+        "p01": {
+          "tahmin": 8.3029,
+          "alt": 7.4378,
+          "ust": 9.226
+        },
+        "p10": {
+          "tahmin": 8.9086,
+          "alt": 7.814,
+          "ust": 9.9824
+        },
+        "p11": {
+          "tahmin": 16.5229,
+          "alt": 15.0462,
+          "ust": 18.1276
+        },
+        "beklenti11": {
+          "tahmin": 12.9251,
+          "alt": 11.5179,
+          "ust": 14.3965
+        },
+        "Delta": {
+          "tahmin": 3.5978,
+          "alt": 1.7966,
+          "ust": 5.5657
+        },
+        "RERI": {
+          "tahmin": 0.8393,
+          "alt": 0.4249,
+          "ust": 1.3029
+        },
+        "AP": {
+          "tahmin": 0.2177,
+          "alt": 0.1133,
+          "ust": 0.3165
+        },
+        "PD_C0": {
+          "tahmin": 4.6222,
+          "alt": 3.4005,
+          "ust": 5.8489
+        },
+        "PD_C1": {
+          "tahmin": 8.22,
+          "alt": 6.5187,
+          "ust": 10.0682
+        },
+        "PD_A": {
+          "tahmin": 6.0413,
+          "alt": 4.8783,
+          "ust": 7.1839
+        },
+        "PR_A": {
+          "tahmin": 2.0414,
+          "alt": 1.8091,
+          "ust": 2.296
+        }
+      },
+      "D": {
+        "Delta_G_eksi_Delta_C": {
+          "tahmin": 0.9492,
+          "alt": -0.5024,
+          "ust": 2.4274
+        }
+      },
+      "M3": {
+        "Delta_1v0": {
+          "tahmin": -0.1534,
+          "alt": -2.3531,
+          "ust": 2.107
+        },
+        "Delta_2v0": {
+          "tahmin": 3.7774,
+          "alt": 1.7922,
+          "ust": 5.8867
+        },
+        "p0_M0": {
+          "tahmin": 3.6542,
+          "alt": 3.154,
+          "ust": 4.2212
+        },
+        "p1_M0": {
+          "tahmin": 8.1637,
+          "alt": 6.8692,
+          "ust": 9.4866
+        },
+        "p0_M1": {
+          "tahmin": 5.5854,
+          "alt": 4.6821,
+          "ust": 6.5793
+        },
+        "p1_M1": {
+          "tahmin": 9.9415,
+          "alt": 8.2944,
+          "ust": 11.6229
+        },
+        "p0_M2": {
+          "tahmin": 8.4449,
+          "alt": 7.558,
+          "ust": 9.3893
+        },
+        "p1_M2": {
+          "tahmin": 16.7318,
+          "alt": 15.2746,
+          "ust": 18.3292
+        },
+        "PD_M0": {
+          "tahmin": 4.5095,
+          "alt": 3.1382,
+          "ust": 5.9086
+        },
+        "PD_M1": {
+          "tahmin": 4.356,
+          "alt": 2.4355,
+          "ust": 6.302
+        },
+        "PD_M2": {
+          "tahmin": 8.2869,
+          "alt": 6.5791,
+          "ust": 10.155
+        },
+        "PD_M1_eksi_M0": {
+          "tahmin": -0.1534,
+          "alt": -2.3531,
+          "ust": 2.107
+        },
+        "PD_M2_eksi_M0": {
+          "tahmin": 3.7774,
+          "alt": 1.7922,
+          "ust": 5.8867
+        },
+        "PD_M2_eksi_M1": {
+          "tahmin": 3.9309,
+          "alt": 1.5977,
+          "ust": 6.3265
+        }
+      },
+      "gali_kroniksiz_hane": 67,
+      "yasli_yuk": {
+        "p00": {
+          "tahmin": 5.5829,
+          "alt": 5.0902,
+          "ust": 6.1095
+        },
+        "p01": {
+          "tahmin": 6.1314,
+          "alt": 5.0548,
+          "ust": 7.3762
+        },
+        "p10": {
+          "tahmin": 12.0884,
+          "alt": 11.0565,
+          "ust": 13.1472
+        },
+        "p11": {
+          "tahmin": 12.6588,
+          "alt": 10.839,
+          "ust": 14.8806
+        },
+        "beklenti11": {
+          "tahmin": 12.6369,
+          "alt": 11.0468,
+          "ust": 14.4133
+        },
+        "Delta": {
+          "tahmin": 0.0219,
+          "alt": -2.0124,
+          "ust": 2.3141
+        },
+        "RERI": {
+          "tahmin": 0.0039,
+          "alt": -0.3661,
+          "ust": 0.4145
+        },
+        "AP": {
+          "tahmin": 0.0017,
+          "alt": -0.1773,
+          "ust": 0.1605
+        },
+        "PD_C0": {
+          "tahmin": 6.5055,
+          "alt": 5.2809,
+          "ust": 7.7537
+        },
+        "PD_C1": {
+          "tahmin": 6.5274,
+          "alt": 4.5857,
+          "ust": 8.6201
+        },
+        "PD_A": {
+          "tahmin": 6.5133,
+          "alt": 5.329,
+          "ust": 7.6509
+        },
+        "PR_A": {
+          "tahmin": 2.1413,
+          "alt": 1.8977,
+          "ust": 2.4055
+        }
+      },
+      "yasli_ilac": {
+        "p00": {
+          "tahmin": 3.2802,
+          "alt": 2.9079,
+          "ust": 3.7104
+        },
+        "p01": {
+          "tahmin": 3.2063,
+          "alt": 2.4643,
+          "ust": 4.0322
+        },
+        "p10": {
+          "tahmin": 8.4074,
+          "alt": 7.508,
+          "ust": 9.3808
+        },
+        "p11": {
+          "tahmin": 8.4228,
+          "alt": 6.8377,
+          "ust": 10.2686
+        },
+        "beklenti11": {
+          "tahmin": 8.3335,
+          "alt": 7.1443,
+          "ust": 9.6792
+        },
+        "Delta": {
+          "tahmin": 0.0892,
+          "alt": -1.6133,
+          "ust": 1.9254
+        },
+        "RERI": {
+          "tahmin": 0.0272,
+          "alt": -0.4995,
+          "ust": 0.5852
+        },
+        "AP": {
+          "tahmin": 0.0106,
+          "alt": -0.2181,
+          "ust": 0.1955
+        },
+        "PD_C0": {
+          "tahmin": 5.1272,
+          "alt": 4.0581,
+          "ust": 6.2211
+        },
+        "PD_C1": {
+          "tahmin": 5.2164,
+          "alt": 3.6989,
+          "ust": 7.0265
+        },
+        "PD_A": {
+          "tahmin": 5.1494,
+          "alt": 4.1859,
+          "ust": 6.145
+        },
+        "PR_A": {
+          "tahmin": 2.5787,
+          "alt": 2.1941,
+          "ust": 3.0114
+        }
+      }
+    },
+    "E3": {
+      "Y_saglik_yuk": {
+        "p0": {
+          "tahmin": 5.7876,
+          "alt": 5.3496,
+          "ust": 6.254
+        },
+        "p1": {
+          "tahmin": 11.3175,
+          "alt": 10.0308,
+          "ust": 12.6542
+        },
+        "PD": {
+          "tahmin": 5.5299,
+          "alt": 4.1969,
+          "ust": 7.0104
+        },
+        "PR": {
+          "tahmin": 1.9555,
+          "alt": 1.7051,
+          "ust": 2.2564
+        },
+        "p0_Q1": {
+          "tahmin": 5.5786,
+          "alt": 4.1557,
+          "ust": 7.1348
+        },
+        "p1_Q1": {
+          "tahmin": 12.7967,
+          "alt": 11.4754,
+          "ust": 14.1276
+        },
+        "PD_Q1": {
+          "tahmin": 7.218,
+          "alt": 5.1452,
+          "ust": 9.0894
+        },
+        "PR_Q1": {
+          "tahmin": 2.2939,
+          "alt": 1.7387,
+          "ust": 3.1452
+        },
+        "p0_Q2": {
+          "tahmin": 5.0934,
+          "alt": 4.0822,
+          "ust": 6.1804
+        },
+        "p1_Q2": {
+          "tahmin": 9.5896,
+          "alt": 8.3501,
+          "ust": 10.893
+        },
+        "PD_Q2": {
+          "tahmin": 4.4963,
+          "alt": 2.9017,
+          "ust": 6.2098
+        },
+        "PR_Q2": {
+          "tahmin": 1.8828,
+          "alt": 1.4886,
+          "ust": 2.4376
+        },
+        "p0_Q3": {
+          "tahmin": 5.2097,
+          "alt": 4.2841,
+          "ust": 6.1586
+        },
+        "p1_Q3": {
+          "tahmin": 10.6064,
+          "alt": 9.1582,
+          "ust": 12.2064
+        },
+        "PD_Q3": {
+          "tahmin": 5.3967,
+          "alt": 3.6243,
+          "ust": 7.2935
+        },
+        "PR_Q3": {
+          "tahmin": 2.0359,
+          "alt": 1.6189,
+          "ust": 2.5798
+        },
+        "p0_Q4": {
+          "tahmin": 5.7771,
+          "alt": 4.9441,
+          "ust": 6.6034
+        },
+        "p1_Q4": {
+          "tahmin": 11.9316,
+          "alt": 9.7806,
+          "ust": 14.3268
+        },
+        "PD_Q4": {
+          "tahmin": 6.1545,
+          "alt": 3.8132,
+          "ust": 8.6983
+        },
+        "PR_Q4": {
+          "tahmin": 2.0653,
+          "alt": 1.6099,
+          "ust": 2.6291
+        },
+        "p0_Q5": {
+          "tahmin": 6.9743,
+          "alt": 6.1105,
+          "ust": 7.8422
+        },
+        "p1_Q5": {
+          "tahmin": 11.7657,
+          "alt": 7.2585,
+          "ust": 16.9481
+        },
+        "PD_Q5": {
+          "tahmin": 4.7914,
+          "alt": 0.4269,
+          "ust": 9.974
+        },
+        "PR_Q5": {
+          "tahmin": 1.687,
+          "alt": 1.0629,
+          "ust": 2.474
+        },
+        "egim_PD_dilim_basina": {
+          "tahmin": -0.3195,
+          "alt": -1.3276,
+          "ust": 0.794
+        },
+        "homojenlik_W": 4.7045,
+        "homojenlik_p": 0.319,
+        "q45_birlesti": false
+      },
+      "Y_ilac_yuk": {
+        "p0": {
+          "tahmin": 3.3297,
+          "alt": 2.9861,
+          "ust": 3.6995
+        },
+        "p1": {
+          "tahmin": 8.0797,
+          "alt": 7.0405,
+          "ust": 9.2605
+        },
+        "PD": {
+          "tahmin": 4.75,
+          "alt": 3.645,
+          "ust": 5.9894
+        },
+        "PR": {
+          "tahmin": 2.4265,
+          "alt": 2.0284,
+          "ust": 2.9076
+        },
+        "p0_Q1": {
+          "tahmin": 3.5247,
+          "alt": 2.3683,
+          "ust": 4.8393
+        },
+        "p1_Q1": {
+          "tahmin": 9.8385,
+          "alt": 8.7211,
+          "ust": 11.0131
+        },
+        "PD_Q1": {
+          "tahmin": 6.3138,
+          "alt": 4.5588,
+          "ust": 7.9537
+        },
+        "PR_Q1": {
+          "tahmin": 2.7913,
+          "alt": 1.984,
+          "ust": 4.2529
+        },
+        "p0_Q2": {
+          "tahmin": 3.352,
+          "alt": 2.5089,
+          "ust": 4.2231
+        },
+        "p1_Q2": {
+          "tahmin": 6.8991,
+          "alt": 5.8751,
+          "ust": 8.0341
+        },
+        "PD_Q2": {
+          "tahmin": 3.5471,
+          "alt": 2.2106,
+          "ust": 5.001
+        },
+        "PR_Q2": {
+          "tahmin": 2.0582,
+          "alt": 1.5502,
+          "ust": 2.8909
+        },
+        "p0_Q3": {
+          "tahmin": 3.1895,
+          "alt": 2.4962,
+          "ust": 3.9818
+        },
+        "p1_Q3": {
+          "tahmin": 7.5157,
+          "alt": 6.2762,
+          "ust": 8.8479
+        },
+        "PD_Q3": {
+          "tahmin": 4.3262,
+          "alt": 2.8762,
+          "ust": 5.8776
+        },
+        "PR_Q3": {
+          "tahmin": 2.3564,
+          "alt": 1.775,
+          "ust": 3.2119
+        },
+        "p0_Q4": {
+          "tahmin": 3.1131,
+          "alt": 2.5307,
+          "ust": 3.7297
+        },
+        "p1_Q4": {
+          "tahmin": 8.1222,
+          "alt": 6.3106,
+          "ust": 10.1753
+        },
+        "PD_Q4": {
+          "tahmin": 5.0091,
+          "alt": 3.076,
+          "ust": 7.1158
+        },
+        "PR_Q4": {
+          "tahmin": 2.609,
+          "alt": 1.912,
+          "ust": 3.5171
+        },
+        "p0_Q5": {
+          "tahmin": 3.5034,
+          "alt": 2.9174,
+          "ust": 4.0839
+        },
+        "p1_Q5": {
+          "tahmin": 8.312,
+          "alt": 4.8937,
+          "ust": 12.6101
+        },
+        "PD_Q5": {
+          "tahmin": 4.8085,
+          "alt": 1.3301,
+          "ust": 9.1777
+        },
+        "PR_Q5": {
+          "tahmin": 2.3725,
+          "alt": 1.3648,
+          "ust": 3.7845
+        },
+        "egim_PD_dilim_basina": {
+          "tahmin": -0.1548,
+          "alt": -0.9808,
+          "ust": 0.7842
+        },
+        "homojenlik_W": 6.5814,
+        "homojenlik_p": 0.1597,
+        "q45_birlesti": false
+      }
+    },
+    "E4": {
+      "tek": {
+        "Y_saglik_yuk.A": {
+          "PD_A": {
+            "tahmin": 5.8681,
+            "alt": 4.7511,
+            "ust": 6.9993
+          },
+          "PR_A": {
+            "tahmin": 2.004,
+            "alt": 1.7773,
+            "ust": 2.2585
+          }
+        },
+        "Y_saglik_yuk.g_isinma": {
+          "PD_g_isinma": {
+            "tahmin": 3.0683,
+            "alt": 1.9357,
+            "ust": 4.2446
+          },
+          "PR_g_isinma": {
+            "tahmin": 1.4207,
+            "alt": 1.2557,
+            "ust": 1.6022
+          }
+        },
+        "Y_saglik_yuk.g_beklenmedik": {
+          "PD_g_beklenmedik": {
+            "tahmin": 4.2644,
+            "alt": 3.1055,
+            "ust": 5.5044
+          },
+          "PR_g_beklenmedik": {
+            "tahmin": 1.6255,
+            "alt": 1.4397,
+            "ust": 1.8323
+          }
+        },
+        "Y_saglik_yuk.g_tatil": {
+          "PD_g_tatil": {
+            "tahmin": 4.7534,
+            "alt": 3.8,
+            "ust": 5.7297
+          },
+          "PR_g_tatil": {
+            "tahmin": 1.8553,
+            "alt": 1.6379,
+            "ust": 2.1088
+          }
+        },
+        "Y_saglik_yuk.g_borc": {
+          "PD_g_borc": {
+            "tahmin": 7.603,
+            "alt": 6.384,
+            "ust": 8.8729
+          },
+          "PR_g_borc": {
+            "tahmin": 2.2222,
+            "alt": 1.9892,
+            "ust": 2.4768
+          }
+        },
+        "Y_saglik_yuk.g_gecinme": {
+          "PD_g_gecinme": {
+            "tahmin": 10.5004,
+            "alt": 9.4111,
+            "ust": 11.5892
+          },
+          "PR_g_gecinme": {
+            "tahmin": 3.2998,
+            "alt": 2.9721,
+            "ust": 3.6983
+          }
+        },
+        "Y_saglik_yuk.g_konut": {
+          "PD_g_konut": {
+            "tahmin": 3.5466,
+            "alt": 2.1023,
+            "ust": 5.0739
+          },
+          "PR_g_konut": {
+            "tahmin": 1.4743,
+            "alt": 1.2693,
+            "ust": 1.6937
+          }
+        },
+        "et_haftada_az.A": {
+          "PD_A": {
+            "tahmin": 24.1253,
+            "alt": 22.2364,
+            "ust": 26.0983
+          },
+          "PR_A": {
+            "tahmin": 1.9482,
+            "alt": 1.8514,
+            "ust": 2.0516
+          }
+        },
+        "et_haftada_az.g_isinma": {
+          "PD_g_isinma": {
+            "tahmin": 13.6059,
+            "alt": 11.4722,
+            "ust": 15.773
+          },
+          "PR_g_isinma": {
+            "tahmin": 1.435,
+            "alt": 1.3624,
+            "ust": 1.5113
+          }
+        },
+        "et_haftada_az.g_beklenmedik": {
+          "PD_g_beklenmedik": {
+            "tahmin": 15.7455,
+            "alt": 13.7414,
+            "ust": 17.7719
+          },
+          "PR_g_beklenmedik": {
+            "tahmin": 1.5257,
+            "alt": 1.4515,
+            "ust": 1.6032
+          }
+        },
+        "et_haftada_az.g_tatil": {
+          "PD_g_tatil": {
+            "tahmin": 16.3369,
+            "alt": 14.4377,
+            "ust": 18.1681
+          },
+          "PR_g_tatil": {
+            "tahmin": 1.641,
+            "alt": 1.5465,
+            "ust": 1.74
+          }
+        },
+        "et_haftada_az.g_borc": {
+          "PD_g_borc": {
+            "tahmin": 8.7375,
+            "alt": 6.8866,
+            "ust": 10.6556
+          },
+          "PR_g_borc": {
+            "tahmin": 1.2726,
+            "alt": 1.2112,
+            "ust": 1.3372
+          }
+        },
+        "et_haftada_az.g_gecinme": {
+          "PD_g_gecinme": {
+            "tahmin": 11.4319,
+            "alt": 9.8211,
+            "ust": 13.1992
+          },
+          "PR_g_gecinme": {
+            "tahmin": 1.3774,
+            "alt": 1.3171,
+            "ust": 1.4447
+          }
+        },
+        "et_haftada_az.g_konut": {
+          "PD_g_konut": {
+            "tahmin": -0.172,
+            "alt": -2.6035,
+            "ust": 2.1508
+          },
+          "PR_g_konut": {
+            "tahmin": 0.9949,
+            "alt": 0.9245,
+            "ust": 1.0634
+          }
+        },
+        "meyve_gunluk_degil.A": {
+          "PD_A": {
+            "tahmin": 12.6021,
+            "alt": 10.9619,
+            "ust": 14.2739
+          },
+          "PR_A": {
+            "tahmin": 1.2134,
+            "alt": 1.1838,
+            "ust": 1.2444
+          }
+        },
+        "meyve_gunluk_degil.g_isinma": {
+          "PD_g_isinma": {
+            "tahmin": 8.6778,
+            "alt": 6.8202,
+            "ust": 10.5768
+          },
+          "PR_g_isinma": {
+            "tahmin": 1.1407,
+            "alt": 1.1098,
+            "ust": 1.172
+          }
+        },
+        "meyve_gunluk_degil.g_beklenmedik": {
+          "PD_g_beklenmedik": {
+            "tahmin": 9.0715,
+            "alt": 7.3316,
+            "ust": 10.7545
+          },
+          "PR_g_beklenmedik": {
+            "tahmin": 1.1484,
+            "alt": 1.1193,
+            "ust": 1.1772
+          }
+        },
+        "meyve_gunluk_degil.g_tatil": {
+          "PD_g_tatil": {
+            "tahmin": 11.7509,
+            "alt": 10.0707,
+            "ust": 13.4565
+          },
+          "PR_g_tatil": {
+            "tahmin": 1.2042,
+            "alt": 1.1724,
+            "ust": 1.2372
+          }
+        },
+        "meyve_gunluk_degil.g_borc": {
+          "PD_g_borc": {
+            "tahmin": 6.4653,
+            "alt": 4.6468,
+            "ust": 8.2196
+          },
+          "PR_g_borc": {
+            "tahmin": 1.1043,
+            "alt": 1.0744,
+            "ust": 1.1331
+          }
+        },
+        "meyve_gunluk_degil.g_gecinme": {
+          "PD_g_gecinme": {
+            "tahmin": 7.0657,
+            "alt": 5.5077,
+            "ust": 8.6359
+          },
+          "PR_g_gecinme": {
+            "tahmin": 1.1157,
+            "alt": 1.0897,
+            "ust": 1.1428
+          }
+        },
+        "meyve_gunluk_degil.g_konut": {
+          "PD_g_konut": {
+            "tahmin": -0.3572,
+            "alt": -2.8556,
+            "ust": 2.1396
+          },
+          "PR_g_konut": {
+            "tahmin": 0.9944,
+            "alt": 0.955,
+            "ust": 1.0339
+          }
+        },
+        "sebze_gunluk_degil.A": {
+          "PD_A": {
+            "tahmin": 10.5773,
+            "alt": 8.7596,
+            "ust": 12.3967
+          },
+          "PR_A": {
+            "tahmin": 1.207,
+            "alt": 1.1693,
+            "ust": 1.2455
+          }
+        },
+        "sebze_gunluk_degil.g_isinma": {
+          "PD_g_isinma": {
+            "tahmin": 8.1839,
+            "alt": 6.086,
+            "ust": 10.1763
+          },
+          "PR_g_isinma": {
+            "tahmin": 1.1539,
+            "alt": 1.1135,
+            "ust": 1.1927
+          }
+        },
+        "sebze_gunluk_degil.g_beklenmedik": {
+          "PD_g_beklenmedik": {
+            "tahmin": 8.4867,
+            "alt": 6.5148,
+            "ust": 10.3789
+          },
+          "PR_g_beklenmedik": {
+            "tahmin": 1.1612,
+            "alt": 1.1226,
+            "ust": 1.1994
+          }
+        },
+        "sebze_gunluk_degil.g_tatil": {
+          "PD_g_tatil": {
+            "tahmin": 10.8252,
+            "alt": 8.8864,
+            "ust": 12.6632
+          },
+          "PR_g_tatil": {
+            "tahmin": 1.2192,
+            "alt": 1.1761,
+            "ust": 1.2622
+          }
+        },
+        "sebze_gunluk_degil.g_borc": {
+          "PD_g_borc": {
+            "tahmin": 4.3358,
+            "alt": 2.4841,
+            "ust": 6.331
+          },
+          "PR_g_borc": {
+            "tahmin": 1.0807,
+            "alt": 1.0459,
+            "ust": 1.1182
+          }
+        },
+        "sebze_gunluk_degil.g_gecinme": {
+          "PD_g_gecinme": {
+            "tahmin": 5.7185,
+            "alt": 4.0649,
+            "ust": 7.4756
+          },
+          "PR_g_gecinme": {
+            "tahmin": 1.1082,
+            "alt": 1.0758,
+            "ust": 1.1424
+          }
+        },
+        "sebze_gunluk_degil.g_konut": {
+          "PD_g_konut": {
+            "tahmin": -0.134,
+            "alt": -2.6263,
+            "ust": 2.4646
+          },
+          "PR_g_konut": {
+            "tahmin": 0.9975,
+            "alt": 0.952,
+            "ust": 1.045
+          }
+        }
+      },
+      "karsilikli": {
+        "Y_saglik_yuk": {
+          "PD_A": {
+            "tahmin": 2.6042,
+            "alt": 1.3569,
+            "ust": 3.884
+          },
+          "PR_A": {
+            "tahmin": 1.3818,
+            "alt": 1.1865,
+            "ust": 1.6062
+          },
+          "PD_g_isinma": {
+            "tahmin": -1.1349,
+            "alt": -2.2086,
+            "ust": 0.0144
+          },
+          "PR_g_isinma": {
+            "tahmin": 0.8632,
+            "alt": 0.7459,
+            "ust": 1.0018
+          },
+          "PD_g_beklenmedik": {
+            "tahmin": -0.1529,
+            "alt": -1.4005,
+            "ust": 1.0987
+          },
+          "PR_g_beklenmedik": {
+            "tahmin": 0.9809,
+            "alt": 0.8346,
+            "ust": 1.145
+          },
+          "PD_g_tatil": {
+            "tahmin": 0.7396,
+            "alt": -0.494,
+            "ust": 1.9099
+          },
+          "PR_g_tatil": {
+            "tahmin": 1.0986,
+            "alt": 0.9405,
+            "ust": 1.2799
+          },
+          "PD_g_borc": {
+            "tahmin": 4.4373,
+            "alt": 3.2562,
+            "ust": 5.644
+          },
+          "PR_g_borc": {
+            "tahmin": 1.6589,
+            "alt": 1.4645,
+            "ust": 1.8717
+          },
+          "PD_g_gecinme": {
+            "tahmin": 9.001,
+            "alt": 7.9508,
+            "ust": 10.0538
+          },
+          "PR_g_gecinme": {
+            "tahmin": 2.8684,
+            "alt": 2.5712,
+            "ust": 3.2157
+          },
+          "PD_g_konut": {
+            "tahmin": 1.7159,
+            "alt": 0.4497,
+            "ust": 3.0275
+          },
+          "PR_g_konut": {
+            "tahmin": 1.2231,
+            "alt": 1.0571,
+            "ust": 1.4023
+          },
+          "PDfark_A_eksi_g_isinma": {
+            "tahmin": 3.7391,
+            "alt": 1.8928,
+            "ust": 5.475
+          },
+          "PDfark_A_eksi_g_beklenmedik": {
+            "tahmin": 2.7571,
+            "alt": 0.7365,
+            "ust": 4.7093
+          },
+          "PDfark_A_eksi_g_tatil": {
+            "tahmin": 1.8646,
+            "alt": -0.1019,
+            "ust": 3.911
+          },
+          "PDfark_A_eksi_g_borc": {
+            "tahmin": -1.8331,
+            "alt": -3.6666,
+            "ust": -0.0494
+          },
+          "PDfark_A_eksi_g_gecinme": {
+            "tahmin": -6.3967,
+            "alt": -7.9816,
+            "ust": -4.7403
+          },
+          "PDfark_A_eksi_g_konut": {
+            "tahmin": 0.8883,
+            "alt": -0.9364,
+            "ust": 2.6883
+          }
+        },
+        "et_haftada_az": {
+          "PD_A": {
+            "tahmin": 18.7247,
+            "alt": 16.2806,
+            "ust": 21.3459
+          },
+          "PR_A": {
+            "tahmin": 1.6902,
+            "alt": 1.5825,
+            "ust": 1.8118
+          },
+          "PD_g_isinma": {
+            "tahmin": 1.3919,
+            "alt": -0.8603,
+            "ust": 3.7201
+          },
+          "PR_g_isinma": {
+            "tahmin": 1.0413,
+            "alt": 0.9748,
+            "ust": 1.1123
+          },
+          "PD_g_beklenmedik": {
+            "tahmin": 1.7086,
+            "alt": -0.6173,
+            "ust": 4.0139
+          },
+          "PR_g_beklenmedik": {
+            "tahmin": 1.051,
+            "alt": 0.9819,
+            "ust": 1.1219
+          },
+          "PD_g_tatil": {
+            "tahmin": 4.5304,
+            "alt": 2.2839,
+            "ust": 6.814
+          },
+          "PR_g_tatil": {
+            "tahmin": 1.1439,
+            "alt": 1.0699,
+            "ust": 1.2251
+          },
+          "PD_g_borc": {
+            "tahmin": -0.8035,
+            "alt": -2.658,
+            "ust": 1.2236
+          },
+          "PR_g_borc": {
+            "tahmin": 0.9765,
+            "alt": 0.9224,
+            "ust": 1.0361
+          },
+          "PD_g_gecinme": {
+            "tahmin": 7.1677,
+            "alt": 5.5408,
+            "ust": 9.0205
+          },
+          "PR_g_gecinme": {
+            "tahmin": 1.2267,
+            "alt": 1.1716,
+            "ust": 1.2903
+          },
+          "PD_g_konut": {
+            "tahmin": -1.4527,
+            "alt": -3.7689,
+            "ust": 0.7796
+          },
+          "PR_g_konut": {
+            "tahmin": 0.9574,
+            "alt": 0.891,
+            "ust": 1.023
+          },
+          "PDfark_A_eksi_g_isinma": {
+            "tahmin": 17.3328,
+            "alt": 13.7858,
+            "ust": 20.7421
+          },
+          "PDfark_A_eksi_g_beklenmedik": {
+            "tahmin": 17.0161,
+            "alt": 13.0618,
+            "ust": 20.9666
+          },
+          "PDfark_A_eksi_g_tatil": {
+            "tahmin": 14.1943,
+            "alt": 10.1956,
+            "ust": 18.2501
+          },
+          "PDfark_A_eksi_g_borc": {
+            "tahmin": 19.5282,
+            "alt": 16.4066,
+            "ust": 22.774
+          },
+          "PDfark_A_eksi_g_gecinme": {
+            "tahmin": 11.557,
+            "alt": 8.3703,
+            "ust": 14.7496
+          },
+          "PDfark_A_eksi_g_konut": {
+            "tahmin": 20.1774,
+            "alt": 16.8862,
+            "ust": 23.5971
+          }
+        },
+        "meyve_gunluk_degil": {
+          "PD_A": {
+            "tahmin": 7.5657,
+            "alt": 5.4298,
+            "ust": 9.7847
+          },
+          "PR_A": {
+            "tahmin": 1.1244,
+            "alt": 1.088,
+            "ust": 1.1627
+          },
+          "PD_g_isinma": {
+            "tahmin": 1.7809,
+            "alt": -0.6672,
+            "ust": 4.3547
+          },
+          "PR_g_isinma": {
+            "tahmin": 1.0283,
+            "alt": 0.9894,
+            "ust": 1.0693
+          },
+          "PD_g_beklenmedik": {
+            "tahmin": 0.4183,
+            "alt": -2.0871,
+            "ust": 2.7471
+          },
+          "PR_g_beklenmedik": {
+            "tahmin": 1.0066,
+            "alt": 0.9674,
+            "ust": 1.0438
+          },
+          "PD_g_tatil": {
+            "tahmin": 6.2762,
+            "alt": 4.2432,
+            "ust": 8.3849
+          },
+          "PR_g_tatil": {
+            "tahmin": 1.1041,
+            "alt": 1.069,
+            "ust": 1.1409
+          },
+          "PD_g_borc": {
+            "tahmin": 0.7441,
+            "alt": -1.2908,
+            "ust": 2.8479
+          },
+          "PR_g_borc": {
+            "tahmin": 1.0118,
+            "alt": 0.9795,
+            "ust": 1.0454
+          },
+          "PD_g_gecinme": {
+            "tahmin": 4.4427,
+            "alt": 2.8172,
+            "ust": 6.0435
+          },
+          "PR_g_gecinme": {
+            "tahmin": 1.0718,
+            "alt": 1.0454,
+            "ust": 1.0985
+          },
+          "PD_g_konut": {
+            "tahmin": -1.5356,
+            "alt": -4.0336,
+            "ust": 0.9575
+          },
+          "PR_g_konut": {
+            "tahmin": 0.9757,
+            "alt": 0.9363,
+            "ust": 1.0152
+          },
+          "PDfark_A_eksi_g_isinma": {
+            "tahmin": 5.7847,
+            "alt": 2.3624,
+            "ust": 9.357
+          },
+          "PDfark_A_eksi_g_beklenmedik": {
+            "tahmin": 7.1474,
+            "alt": 3.5821,
+            "ust": 10.9475
+          },
+          "PDfark_A_eksi_g_tatil": {
+            "tahmin": 1.2894,
+            "alt": -2.378,
+            "ust": 4.8343
+          },
+          "PDfark_A_eksi_g_borc": {
+            "tahmin": 6.8216,
+            "alt": 3.6463,
+            "ust": 10.0269
+          },
+          "PDfark_A_eksi_g_gecinme": {
+            "tahmin": 3.123,
+            "alt": 0.203,
+            "ust": 5.9314
+          },
+          "PDfark_A_eksi_g_konut": {
+            "tahmin": 9.1012,
+            "alt": 5.7951,
+            "ust": 12.2502
+          }
+        },
+        "sebze_gunluk_degil": {
+          "PD_A": {
+            "tahmin": 5.2522,
+            "alt": 2.8706,
+            "ust": 7.672
+          },
+          "PR_A": {
+            "tahmin": 1.0993,
+            "alt": 1.0537,
+            "ust": 1.1469
+          },
+          "PD_g_isinma": {
+            "tahmin": 2.5531,
+            "alt": 0.0087,
+            "ust": 5.1261
+          },
+          "PR_g_isinma": {
+            "tahmin": 1.0471,
+            "alt": 1.0002,
+            "ust": 1.0955
+          },
+          "PD_g_beklenmedik": {
+            "tahmin": 1.3732,
+            "alt": -1.3199,
+            "ust": 3.8776
+          },
+          "PR_g_beklenmedik": {
+            "tahmin": 1.0253,
+            "alt": 0.9759,
+            "ust": 1.0722
+          },
+          "PD_g_tatil": {
+            "tahmin": 6.6827,
+            "alt": 4.3355,
+            "ust": 8.9271
+          },
+          "PR_g_tatil": {
+            "tahmin": 1.13,
+            "alt": 1.0824,
+            "ust": 1.1775
+          },
+          "PD_g_borc": {
+            "tahmin": -1.1111,
+            "alt": -3.2,
+            "ust": 1.2864
+          },
+          "PR_g_borc": {
+            "tahmin": 0.9797,
+            "alt": 0.942,
+            "ust": 1.0236
+          },
+          "PD_g_gecinme": {
+            "tahmin": 3.35,
+            "alt": 1.6771,
+            "ust": 5.15
+          },
+          "PR_g_gecinme": {
+            "tahmin": 1.0625,
+            "alt": 1.031,
+            "ust": 1.0971
+          },
+          "PD_g_konut": {
+            "tahmin": -0.9355,
+            "alt": -3.4981,
+            "ust": 1.6853
+          },
+          "PR_g_konut": {
+            "tahmin": 0.9829,
+            "alt": 0.9363,
+            "ust": 1.031
+          },
+          "PDfark_A_eksi_g_isinma": {
+            "tahmin": 2.6991,
+            "alt": -1.0812,
+            "ust": 6.6197
+          },
+          "PDfark_A_eksi_g_beklenmedik": {
+            "tahmin": 3.879,
+            "alt": 0.0666,
+            "ust": 7.9844
+          },
+          "PDfark_A_eksi_g_tatil": {
+            "tahmin": -1.4305,
+            "alt": -5.2722,
+            "ust": 2.586
+          },
+          "PDfark_A_eksi_g_borc": {
+            "tahmin": 6.3633,
+            "alt": 2.8809,
+            "ust": 9.7741
+          },
+          "PDfark_A_eksi_g_gecinme": {
+            "tahmin": 1.9022,
+            "alt": -1.1678,
+            "ust": 4.9995
+          },
+          "PDfark_A_eksi_g_konut": {
+            "tahmin": 6.1877,
+            "alt": 2.5705,
+            "ust": 9.5908
+          }
+        }
+      },
+      "wald": [
+        {
+          "sonuc": "Y_saglik_yuk",
+          "terim": "A",
+          "wald_p": 4.04022990010862e-05,
+          "wald_p_konut": 0.0220295544103663,
+          "n": 25835
+        },
+        {
+          "sonuc": "et_haftada_az",
+          "terim": "A",
+          "wald_p": 2.90299760717956e-52,
+          "wald_p_konut": 0.365954373411691,
+          "n": 57704
+        },
+        {
+          "sonuc": "meyve_gunluk_degil",
+          "terim": "A",
+          "wald_p": 4.5217721536165e-11,
+          "wald_p_konut": 0.473874533879673,
+          "n": 57899
+        },
+        {
+          "sonuc": "sebze_gunluk_degil",
+          "terim": "A",
+          "wald_p": 2.90231722253897e-05,
+          "wald_p_konut": 0.757796371229449,
+          "n": 57899
+        }
+      ]
+    },
+    "E5": {
+      "yas.et_haftada_az": {
+        "p0": {
+          "tahmin": 25.458,
+          "alt": 24.5139,
+          "ust": 26.3527
+        },
+        "p1": {
+          "tahmin": 49.6353,
+          "alt": 48.1304,
+          "ust": 51.2059
+        },
+        "PD": {
+          "tahmin": 24.1773,
+          "alt": 22.2674,
+          "ust": 26.1645
+        },
+        "PR": {
+          "tahmin": 1.9497,
+          "alt": 1.8529,
+          "ust": 2.053
+        },
+        "p0_G1": {
+          "tahmin": 23.3086,
+          "alt": 22.197,
+          "ust": 24.4551
+        },
+        "p1_G1": {
+          "tahmin": 47.4922,
+          "alt": 45.5799,
+          "ust": 49.5039
+        },
+        "PD_G1": {
+          "tahmin": 24.1836,
+          "alt": 21.771,
+          "ust": 26.5669
+        },
+        "PR_G1": {
+          "tahmin": 2.0375,
+          "alt": 1.9026,
+          "ust": 2.1765
+        },
+        "p0_G2": {
+          "tahmin": 25.9236,
+          "alt": 24.8507,
+          "ust": 26.9801
+        },
+        "p1_G2": {
+          "tahmin": 50.2272,
+          "alt": 48.438,
+          "ust": 52.0171
+        },
+        "PD_G2": {
+          "tahmin": 24.3037,
+          "alt": 22.226,
+          "ust": 26.5441
+        },
+        "PR_G2": {
+          "tahmin": 1.9375,
+          "alt": 1.8357,
+          "ust": 2.052
+        },
+        "p0_G3": {
+          "tahmin": 30.2464,
+          "alt": 28.3665,
+          "ust": 32.1728
+        },
+        "p1_G3": {
+          "tahmin": 54.0412,
+          "alt": 51.8332,
+          "ust": 56.1654
+        },
+        "PD_G3": {
+          "tahmin": 23.7948,
+          "alt": 20.8318,
+          "ust": 26.5677
+        },
+        "PR_G3": {
+          "tahmin": 1.7867,
+          "alt": 1.6584,
+          "ust": 1.9271
+        },
+        "PD_G3_eksi_G1": {
+          "tahmin": -0.3888,
+          "alt": -3.7278,
+          "ust": 2.9508
+        },
+        "PD_G3_eksi_G2": {
+          "tahmin": -0.5089,
+          "alt": -3.5674,
+          "ust": 2.4303
+        }
+      },
+      "yas.meyve_gunluk_degil": {
+        "p0": {
+          "tahmin": 59.0648,
+          "alt": 58.166,
+          "ust": 59.9766
+        },
+        "p1": {
+          "tahmin": 71.7557,
+          "alt": 70.5805,
+          "ust": 72.9853
+        },
+        "PD": {
+          "tahmin": 12.6909,
+          "alt": 11.0505,
+          "ust": 14.3518
+        },
+        "PR": {
+          "tahmin": 1.2149,
+          "alt": 1.1851,
+          "ust": 1.2456
+        },
+        "p0_G1": {
+          "tahmin": 62.0875,
+          "alt": 60.9004,
+          "ust": 63.2686
+        },
+        "p1_G1": {
+          "tahmin": 74.5165,
+          "alt": 72.8884,
+          "ust": 76.1275
+        },
+        "PD_G1": {
+          "tahmin": 12.429,
+          "alt": 10.374,
+          "ust": 14.4602
+        },
+        "PR_G1": {
+          "tahmin": 1.2002,
+          "alt": 1.1653,
+          "ust": 1.2357
+        },
+        "p0_G2": {
+          "tahmin": 57.683,
+          "alt": 56.5855,
+          "ust": 58.7819
+        },
+        "p1_G2": {
+          "tahmin": 71.3475,
+          "alt": 69.8505,
+          "ust": 72.8529
+        },
+        "PD_G2": {
+          "tahmin": 13.6645,
+          "alt": 11.791,
+          "ust": 15.5513
+        },
+        "PR_G2": {
+          "tahmin": 1.2369,
+          "alt": 1.2024,
+          "ust": 1.2734
+        },
+        "p0_G3": {
+          "tahmin": 54.4262,
+          "alt": 52.4124,
+          "ust": 56.4645
+        },
+        "p1_G3": {
+          "tahmin": 65.0569,
+          "alt": 62.9202,
+          "ust": 67.0639
+        },
+        "PD_G3": {
+          "tahmin": 10.6308,
+          "alt": 7.5599,
+          "ust": 13.484
+        },
+        "PR_G3": {
+          "tahmin": 1.1953,
+          "alt": 1.1351,
+          "ust": 1.2553
+        },
+        "PD_G3_eksi_G1": {
+          "tahmin": -1.7983,
+          "alt": -5.0675,
+          "ust": 1.2941
+        },
+        "PD_G3_eksi_G2": {
+          "tahmin": -3.0338,
+          "alt": -6.2628,
+          "ust": -0.0288
+        }
+      },
+      "yas.sebze_gunluk_degil": {
+        "p0": {
+          "tahmin": 51.1424,
+          "alt": 50.1758,
+          "ust": 52.1341
+        },
+        "p1": {
+          "tahmin": 61.8468,
+          "alt": 60.4155,
+          "ust": 63.2394
+        },
+        "PD": {
+          "tahmin": 10.7044,
+          "alt": 8.875,
+          "ust": 12.563
+        },
+        "PR": {
+          "tahmin": 1.2093,
+          "alt": 1.1715,
+          "ust": 1.2488
+        },
+        "p0_G1": {
+          "tahmin": 53.1289,
+          "alt": 51.884,
+          "ust": 54.3597
+        },
+        "p1_G1": {
+          "tahmin": 63.8432,
+          "alt": 61.854,
+          "ust": 65.7342
+        },
+        "PD_G1": {
+          "tahmin": 10.7143,
+          "alt": 8.2115,
+          "ust": 13.1878
+        },
+        "PR_G1": {
+          "tahmin": 1.2017,
+          "alt": 1.1524,
+          "ust": 1.252
+        },
+        "p0_G2": {
+          "tahmin": 49.096,
+          "alt": 47.97,
+          "ust": 50.2825
+        },
+        "p1_G2": {
+          "tahmin": 61.2327,
+          "alt": 59.5425,
+          "ust": 62.9384
+        },
+        "PD_G2": {
+          "tahmin": 12.1367,
+          "alt": 10.0583,
+          "ust": 14.2758
+        },
+        "PR_G2": {
+          "tahmin": 1.2472,
+          "alt": 1.2019,
+          "ust": 1.2958
+        },
+        "p0_G3": {
+          "tahmin": 51.3753,
+          "alt": 49.4064,
+          "ust": 53.4679
+        },
+        "p1_G3": {
+          "tahmin": 57.9224,
+          "alt": 55.7443,
+          "ust": 60.1249
+        },
+        "PD_G3": {
+          "tahmin": 6.5471,
+          "alt": 3.4079,
+          "ust": 9.4826
+        },
+        "PR_G3": {
+          "tahmin": 1.1274,
+          "alt": 1.0641,
+          "ust": 1.1902
+        },
+        "PD_G3_eksi_G1": {
+          "tahmin": -4.1672,
+          "alt": -7.6779,
+          "ust": -0.7175
+        },
+        "PD_G3_eksi_G2": {
+          "tahmin": -5.5896,
+          "alt": -8.7599,
+          "ust": -2.4619
+        }
+      },
+      "kronik.et_haftada_az": {
+        "p0": {
+          "tahmin": 25.4533,
+          "alt": 24.5106,
+          "ust": 26.3547
+        },
+        "p1": {
+          "tahmin": 49.4567,
+          "alt": 47.925,
+          "ust": 51.014
+        },
+        "PD": {
+          "tahmin": 24.0035,
+          "alt": 22.1103,
+          "ust": 25.9694
+        },
+        "PR": {
+          "tahmin": 1.943,
+          "alt": 1.8446,
+          "ust": 2.0467
+        },
+        "p0_G0": {
+          "tahmin": 23.8804,
+          "alt": 22.8646,
+          "ust": 24.8749
+        },
+        "p1_G0": {
+          "tahmin": 47.0345,
+          "alt": 45.1708,
+          "ust": 48.8881
+        },
+        "PD_G0": {
+          "tahmin": 23.1541,
+          "alt": 20.975,
+          "ust": 25.4315
+        },
+        "PR_G0": {
+          "tahmin": 1.9696,
+          "alt": 1.8565,
+          "ust": 2.0981
+        },
+        "p0_G1": {
+          "tahmin": 27.7644,
+          "alt": 26.5659,
+          "ust": 28.9947
+        },
+        "p1_G1": {
+          "tahmin": 53.016,
+          "alt": 51.3706,
+          "ust": 54.701
+        },
+        "PD_G1": {
+          "tahmin": 25.2515,
+          "alt": 23.072,
+          "ust": 27.4097
+        },
+        "PR_G1": {
+          "tahmin": 1.9095,
+          "alt": 1.8039,
+          "ust": 2.0196
+        },
+        "PD_G1_eksi_G0": {
+          "tahmin": 2.0975,
+          "alt": -0.0684,
+          "ust": 4.1835
+        }
+      },
+      "kronik.meyve_gunluk_degil": {
+        "p0": {
+          "tahmin": 59.0715,
+          "alt": 58.1763,
+          "ust": 59.9823
+        },
+        "p1": {
+          "tahmin": 71.5472,
+          "alt": 70.3577,
+          "ust": 72.7638
+        },
+        "PD": {
+          "tahmin": 12.4757,
+          "alt": 10.8733,
+          "ust": 14.1122
+        },
+        "PR": {
+          "tahmin": 1.2112,
+          "alt": 1.1817,
+          "ust": 1.2417
+        },
+        "p0_G0": {
+          "tahmin": 59.8459,
+          "alt": 58.7866,
+          "ust": 60.92
+        },
+        "p1_G0": {
+          "tahmin": 72.0459,
+          "alt": 70.5907,
+          "ust": 73.5418
+        },
+        "PD_G0": {
+          "tahmin": 12.2,
+          "alt": 10.3379,
+          "ust": 14.1122
+        },
+        "PR_G0": {
+          "tahmin": 1.2039,
+          "alt": 1.1708,
+          "ust": 1.2388
+        },
+        "p0_G1": {
+          "tahmin": 57.9347,
+          "alt": 56.7393,
+          "ust": 59.1346
+        },
+        "p1_G1": {
+          "tahmin": 70.8151,
+          "alt": 69.3943,
+          "ust": 72.1923
+        },
+        "PD_G1": {
+          "tahmin": 12.8804,
+          "alt": 10.8683,
+          "ust": 14.7864
+        },
+        "PR_G1": {
+          "tahmin": 1.2223,
+          "alt": 1.1846,
+          "ust": 1.2593
+        },
+        "PD_G1_eksi_G0": {
+          "tahmin": 0.6804,
+          "alt": -1.3803,
+          "ust": 2.6547
+        }
+      },
+      "kronik.sebze_gunluk_degil": {
+        "p0": {
+          "tahmin": 51.0755,
+          "alt": 50.1041,
+          "ust": 52.0531
+        },
+        "p1": {
+          "tahmin": 61.6398,
+          "alt": 60.1996,
+          "ust": 63.0412
+        },
+        "PD": {
+          "tahmin": 10.5643,
+          "alt": 8.7158,
+          "ust": 12.3887
+        },
+        "PR": {
+          "tahmin": 1.2068,
+          "alt": 1.1687,
+          "ust": 1.2461
+        },
+        "p0_G0": {
+          "tahmin": 51.9704,
+          "alt": 50.8659,
+          "ust": 53.054
+        },
+        "p1_G0": {
+          "tahmin": 62.0764,
+          "alt": 60.3563,
+          "ust": 63.7764
+        },
+        "PD_G0": {
+          "tahmin": 10.106,
+          "alt": 7.9625,
+          "ust": 12.3047
+        },
+        "PR_G0": {
+          "tahmin": 1.1945,
+          "alt": 1.1516,
+          "ust": 1.2399
+        },
+        "p0_G1": {
+          "tahmin": 49.7618,
+          "alt": 48.4685,
+          "ust": 51.0972
+        },
+        "p1_G1": {
+          "tahmin": 60.9988,
+          "alt": 59.4835,
+          "ust": 62.5264
+        },
+        "PD_G1": {
+          "tahmin": 11.237,
+          "alt": 9.1024,
+          "ust": 13.3044
+        },
+        "PR_G1": {
+          "tahmin": 1.2258,
+          "alt": 1.1803,
+          "ust": 1.2722
+        },
+        "PD_G1_eksi_G0": {
+          "tahmin": 1.131,
+          "alt": -1.1573,
+          "ust": 3.3104
+        }
+      },
+      "gali.et_haftada_az": {
+        "p0": {
+          "tahmin": 25.533,
+          "alt": 24.5845,
+          "ust": 26.439
+        },
+        "p1": {
+          "tahmin": 49.331,
+          "alt": 47.807,
+          "ust": 50.8857
+        },
+        "PD": {
+          "tahmin": 23.798,
+          "alt": 21.9016,
+          "ust": 25.757
+        },
+        "PR": {
+          "tahmin": 1.932,
+          "alt": 1.8354,
+          "ust": 2.0354
+        },
+        "p0_G0": {
+          "tahmin": 23.5389,
+          "alt": 22.5905,
+          "ust": 24.4673
+        },
+        "p1_G0": {
+          "tahmin": 46.6795,
+          "alt": 44.9182,
+          "ust": 48.4345
+        },
+        "PD_G0": {
+          "tahmin": 23.1406,
+          "alt": 21.1184,
+          "ust": 25.2927
+        },
+        "PR_G0": {
+          "tahmin": 1.9831,
+          "alt": 1.8719,
+          "ust": 2.1034
+        },
+        "p0_G1": {
+          "tahmin": 31.2431,
+          "alt": 29.7105,
+          "ust": 32.8393
+        },
+        "p1_G1": {
+          "tahmin": 56.9236,
+          "alt": 55.113,
+          "ust": 58.7759
+        },
+        "PD_G1": {
+          "tahmin": 25.6805,
+          "alt": 23.1902,
+          "ust": 28.1249
+        },
+        "PR_G1": {
+          "tahmin": 1.822,
+          "alt": 1.7166,
+          "ust": 1.9372
+        },
+        "PD_G1_eksi_G0": {
+          "tahmin": 2.5399,
+          "alt": 0.1209,
+          "ust": 4.9017
+        }
+      },
+      "gali.meyve_gunluk_degil": {
+        "p0": {
+          "tahmin": 59.1003,
+          "alt": 58.2067,
+          "ust": 60.0026
+        },
+        "p1": {
+          "tahmin": 71.3196,
+          "alt": 70.1133,
+          "ust": 72.5543
+        },
+        "PD": {
+          "tahmin": 12.2192,
+          "alt": 10.5806,
+          "ust": 13.8816
+        },
+        "PR": {
+          "tahmin": 1.2068,
+          "alt": 1.177,
+          "ust": 1.2376
+        },
+        "p0_G0": {
+          "tahmin": 58.9119,
+          "alt": 57.9218,
+          "ust": 59.9923
+        },
+        "p1_G0": {
+          "tahmin": 70.5622,
+          "alt": 69.1365,
+          "ust": 72.0103
+        },
+        "PD_G0": {
+          "tahmin": 11.6503,
+          "alt": 9.7811,
+          "ust": 13.4981
+        },
+        "PR_G0": {
+          "tahmin": 1.1978,
+          "alt": 1.1641,
+          "ust": 1.2327
+        },
+        "p0_G1": {
+          "tahmin": 59.6393,
+          "alt": 58.1527,
+          "ust": 61.0972
+        },
+        "p1_G1": {
+          "tahmin": 73.4855,
+          "alt": 72.0299,
+          "ust": 74.9258
+        },
+        "PD_G1": {
+          "tahmin": 13.8462,
+          "alt": 11.6791,
+          "ust": 15.9517
+        },
+        "PR_G1": {
+          "tahmin": 1.2322,
+          "alt": 1.1925,
+          "ust": 1.2723
+        },
+        "PD_G1_eksi_G0": {
+          "tahmin": 2.1959,
+          "alt": -0.0556,
+          "ust": 4.5042
+        }
+      },
+      "gali.sebze_gunluk_degil": {
+        "p0": {
+          "tahmin": 51.1124,
+          "alt": 50.1392,
+          "ust": 52.0941
+        },
+        "p1": {
+          "tahmin": 61.4391,
+          "alt": 60.001,
+          "ust": 62.8296
+        },
+        "PD": {
+          "tahmin": 10.3267,
+          "alt": 8.4739,
+          "ust": 12.1684
+        },
+        "PR": {
+          "tahmin": 1.202,
+          "alt": 1.1641,
+          "ust": 1.2414
+        },
+        "p0_G0": {
+          "tahmin": 50.9671,
+          "alt": 49.9059,
+          "ust": 51.993
+        },
+        "p1_G0": {
+          "tahmin": 60.667,
+          "alt": 58.9329,
+          "ust": 62.308
+        },
+        "PD_G0": {
+          "tahmin": 9.6999,
+          "alt": 7.6721,
+          "ust": 11.8221
+        },
+        "PR_G0": {
+          "tahmin": 1.1903,
+          "alt": 1.1482,
+          "ust": 1.2348
+        },
+        "p0_G1": {
+          "tahmin": 51.528,
+          "alt": 50.01,
+          "ust": 53.1678
+        },
+        "p1_G1": {
+          "tahmin": 63.6469,
+          "alt": 61.9304,
+          "ust": 65.295
+        },
+        "PD_G1": {
+          "tahmin": 12.119,
+          "alt": 9.6833,
+          "ust": 14.3912
+        },
+        "PR_G1": {
+          "tahmin": 1.2352,
+          "alt": 1.1834,
+          "ust": 1.2854
+        },
+        "PD_G1_eksi_G0": {
+          "tahmin": 2.4191,
+          "alt": -0.0614,
+          "ust": 4.8916
+        }
+      },
+      "kirilganlik.et_haftada_az": {
+        "p0": {
+          "tahmin": 25.5187,
+          "alt": 24.5733,
+          "ust": 26.416
+        },
+        "p1": {
+          "tahmin": 49.4274,
+          "alt": 47.8931,
+          "ust": 51.0021
+        },
+        "PD": {
+          "tahmin": 23.9087,
+          "alt": 22.007,
+          "ust": 25.9027
+        },
+        "PR": {
+          "tahmin": 1.9369,
+          "alt": 1.8401,
+          "ust": 2.0402
+        },
+        "p0_G0": {
+          "tahmin": 23.7658,
+          "alt": 22.7294,
+          "ust": 24.7833
+        },
+        "p1_G0": {
+          "tahmin": 46.8847,
+          "alt": 44.9934,
+          "ust": 48.8256
+        },
+        "PD_G0": {
+          "tahmin": 23.1189,
+          "alt": 20.8885,
+          "ust": 25.448
+        },
+        "PR_G0": {
+          "tahmin": 1.9728,
+          "alt": 1.8569,
+          "ust": 2.1028
+        },
+        "p0_G1": {
+          "tahmin": 22.0974,
+          "alt": 20.5812,
+          "ust": 23.6525
+        },
+        "p1_G1": {
+          "tahmin": 46.5067,
+          "alt": 43.8124,
+          "ust": 49.1413
+        },
+        "PD_G1": {
+          "tahmin": 24.4093,
+          "alt": 21.1777,
+          "ust": 27.4564
+        },
+        "PR_G1": {
+          "tahmin": 2.1046,
+          "alt": 1.9149,
+          "ust": 2.3006
+        },
+        "p0_G2": {
+          "tahmin": 29.1575,
+          "alt": 27.559,
+          "ust": 30.8336
+        },
+        "p1_G2": {
+          "tahmin": 55.2506,
+          "alt": 53.2307,
+          "ust": 57.2958
+        },
+        "PD_G2": {
+          "tahmin": 26.0931,
+          "alt": 23.3625,
+          "ust": 28.7967
+        },
+        "PR_G2": {
+          "tahmin": 1.8949,
+          "alt": 1.7696,
+          "ust": 2.0355
+        },
+        "p0_G3": {
+          "tahmin": 33.842,
+          "alt": 31.426,
+          "ust": 36.3551
+        },
+        "p1_G3": {
+          "tahmin": 57.0975,
+          "alt": 54.6193,
+          "ust": 59.6078
+        },
+        "PD_G3": {
+          "tahmin": 23.2556,
+          "alt": 19.7232,
+          "ust": 26.7958
+        },
+        "PR_G3": {
+          "tahmin": 1.6872,
+          "alt": 1.5507,
+          "ust": 1.8397
+        },
+        "egim_PD_duzey_basina": {
+          "tahmin": 0.2094,
+          "alt": -0.9595,
+          "ust": 1.368
+        }
+      },
+      "kirilganlik.meyve_gunluk_degil": {
+        "p0": {
+          "tahmin": 59.1149,
+          "alt": 58.2141,
+          "ust": 60.0141
+        },
+        "p1": {
+          "tahmin": 71.4795,
+          "alt": 70.278,
+          "ust": 72.7271
+        },
+        "PD": {
+          "tahmin": 12.3646,
+          "alt": 10.7309,
+          "ust": 14.0076
+        },
+        "PR": {
+          "tahmin": 1.2092,
+          "alt": 1.1796,
+          "ust": 1.2396
+        },
+        "p0_G0": {
+          "tahmin": 60.1048,
+          "alt": 59.0358,
+          "ust": 61.2116
+        },
+        "p1_G0": {
+          "tahmin": 72.2308,
+          "alt": 70.7058,
+          "ust": 73.759
+        },
+        "PD_G0": {
+          "tahmin": 12.126,
+          "alt": 10.2054,
+          "ust": 14.0336
+        },
+        "PR_G0": {
+          "tahmin": 1.2017,
+          "alt": 1.1679,
+          "ust": 1.237
+        },
+        "p0_G1": {
+          "tahmin": 56.3536,
+          "alt": 54.5871,
+          "ust": 58.0931
+        },
+        "p1_G1": {
+          "tahmin": 68.0525,
+          "alt": 65.4893,
+          "ust": 70.5588
+        },
+        "PD_G1": {
+          "tahmin": 11.6989,
+          "alt": 8.5564,
+          "ust": 14.8403
+        },
+        "PR_G1": {
+          "tahmin": 1.2076,
+          "alt": 1.149,
+          "ust": 1.2689
+        },
+        "p0_G2": {
+          "tahmin": 59.2822,
+          "alt": 57.7554,
+          "ust": 60.8456
+        },
+        "p1_G2": {
+          "tahmin": 73.6668,
+          "alt": 72.0641,
+          "ust": 75.2878
+        },
+        "PD_G2": {
+          "tahmin": 14.3846,
+          "alt": 12.1692,
+          "ust": 16.6985
+        },
+        "PR_G2": {
+          "tahmin": 1.2426,
+          "alt": 1.2013,
+          "ust": 1.2874
+        },
+        "p0_G3": {
+          "tahmin": 56.8326,
+          "alt": 54.3108,
+          "ust": 59.3276
+        },
+        "p1_G3": {
+          "tahmin": 67.2607,
+          "alt": 64.8462,
+          "ust": 69.5128
+        },
+        "PD_G3": {
+          "tahmin": 10.4281,
+          "alt": 6.6948,
+          "ust": 13.8196
+        },
+        "PR_G3": {
+          "tahmin": 1.1835,
+          "alt": 1.1139,
+          "ust": 1.2519
+        },
+        "egim_PD_duzey_basina": {
+          "tahmin": -0.2408,
+          "alt": -1.466,
+          "ust": 0.9409
+        }
+      },
+      "kirilganlik.sebze_gunluk_degil": {
+        "p0": {
+          "tahmin": 51.126,
+          "alt": 50.1421,
+          "ust": 52.1072
+        },
+        "p1": {
+          "tahmin": 61.6407,
+          "alt": 60.1972,
+          "ust": 63.0559
+        },
+        "PD": {
+          "tahmin": 10.5148,
+          "alt": 8.6462,
+          "ust": 12.3726
+        },
+        "PR": {
+          "tahmin": 1.2057,
+          "alt": 1.1675,
+          "ust": 1.2451
+        },
+        "p0_G0": {
+          "tahmin": 52.0612,
+          "alt": 50.9622,
+          "ust": 53.1726
+        },
+        "p1_G0": {
+          "tahmin": 62.3329,
+          "alt": 60.5755,
+          "ust": 64.1097
+        },
+        "PD_G0": {
+          "tahmin": 10.2717,
+          "alt": 8.1045,
+          "ust": 12.5363
+        },
+        "PR_G0": {
+          "tahmin": 1.1973,
+          "alt": 1.1529,
+          "ust": 1.2441
+        },
+        "p0_G1": {
+          "tahmin": 47.2111,
+          "alt": 45.4192,
+          "ust": 48.9731
+        },
+        "p1_G1": {
+          "tahmin": 57.665,
+          "alt": 54.9646,
+          "ust": 60.2876
+        },
+        "PD_G1": {
+          "tahmin": 10.4539,
+          "alt": 7.2256,
+          "ust": 14.0151
+        },
+        "PR_G1": {
+          "tahmin": 1.2214,
+          "alt": 1.1502,
+          "ust": 1.3037
+        },
+        "p0_G2": {
+          "tahmin": 50.1118,
+          "alt": 48.4392,
+          "ust": 51.8409
+        },
+        "p1_G2": {
+          "tahmin": 63.0201,
+          "alt": 61.075,
+          "ust": 64.8648
+        },
+        "PD_G2": {
+          "tahmin": 12.9084,
+          "alt": 10.3533,
+          "ust": 15.5314
+        },
+        "PR_G2": {
+          "tahmin": 1.2576,
+          "alt": 1.2016,
+          "ust": 1.3183
+        },
+        "p0_G3": {
+          "tahmin": 53.6085,
+          "alt": 51.258,
+          "ust": 56.1899
+        },
+        "p1_G3": {
+          "tahmin": 60.4422,
+          "alt": 57.8125,
+          "ust": 62.9431
+        },
+        "PD_G3": {
+          "tahmin": 6.8338,
+          "alt": 3.0269,
+          "ust": 10.3176
+        },
+        "PR_G3": {
+          "tahmin": 1.1275,
+          "alt": 1.0547,
+          "ust": 1.1977
+        },
+        "egim_PD_duzey_basina": {
+          "tahmin": -0.7859,
+          "alt": -2.056,
+          "ust": 0.4453
+        }
+      }
+    },
+    "E5_kirilganlik_2_3_birlesti": false,
+    "sure_dk": 2.37
+  },
+  "kesif_ek2": {
+    "etiket": "exploratory (analysis_plan.md, Addendum 2, December 2026)",
+    "plan_eki": {
+      "sha256": "4d5829ea6522f8ae18e6327d8ae6ca7446b6deb4b785b91f5207f7fef8936866",
+      "zaman": "2026-12-13 18:42:36 +0300"
+    },
+    "bootstrap": {
+      "B": 4000,
+      "tohum": [20251025, 20251027],
+      "cerceve_hane": 25836,
+      "ic_tohum": 20261213,
+      "yontem": "Rao-Wu-Yue-Beaumont, n-1 households with replacement; SE = SD of replicates; percentile CI; Wald p with bootstrap SE"
+    },
+    "kapi": [
+      {
+        "sayim": "Households with >=1 adult reporting chronic illness",
+        "beklenen": 16362,
+        "bulunan": 16362,
+        "durum": "TAMAM"
+      },
+      {
+        "sayim": "Adults with chronic illness in those households",
+        "beklenen": 24315,
+        "bulunan": 24315,
+        "durum": "TAMAM"
+      },
+      {
+        "sayim": "Adults (18+) without individual record",
+        "beklenen": 103,
+        "bulunan": 103,
+        "durum": "TAMAM"
+      },
+      {
+        "sayim": "Households with >=1 adult without individual record",
+        "beklenen": 89,
+        "bulunan": 89,
+        "durum": "TAMAM"
+      },
+      {
+        "sayim": "Households with chronic-illness status possibly unknown",
+        "beklenen": 30,
+        "bulunan": 30,
+        "durum": "TAMAM"
+      },
+      {
+        "sayim": "Households with missing marital status of the reference person",
+        "beklenen": 13,
+        "bulunan": 13,
+        "durum": "TAMAM"
+      }
+    ],
+    "E6": {
+      "n": 16362,
+      "hucre": [
+        {
+          "A": 0,
+          "S": 0,
+          "n": 3159,
+          "olay": 167,
+          "ham": 6.117
+        },
+        {
+          "A": 0,
+          "S": 1,
+          "n": 4877,
+          "olay": 296,
+          "ham": 6.351
+        },
+        {
+          "A": 0,
+          "S": 2,
+          "n": 1142,
+          "olay": 126,
+          "ham": 12.421
+        },
+        {
+          "A": 1,
+          "S": 0,
+          "n": 1759,
+          "olay": 158,
+          "ham": 9.171
+        },
+        {
+          "A": 1,
+          "S": 1,
+          "n": 4080,
+          "olay": 479,
+          "ham": 11.666
+        },
+        {
+          "A": 1,
+          "S": 2,
+          "n": 1345,
+          "olay": 272,
+          "ham": 20.084
+        }
+      ],
+      "temel": {
+        "temel.p0_S0": {
+          "tahmin": 5.0637,
+          "se": 0.4488,
+          "alt": 4.2265,
+          "ust": 5.9727,
+          "p": null,
+          "p_holm": null
+        },
+        "temel.p1_S0": {
+          "tahmin": 9.0486,
+          "se": 0.7965,
+          "alt": 7.5576,
+          "ust": 10.6377,
+          "p": null,
+          "p_holm": null
+        },
+        "temel.p0_S1": {
+          "tahmin": 6.3786,
+          "se": 0.4318,
+          "alt": 5.5543,
+          "ust": 7.2299,
+          "p": null,
+          "p_holm": null
+        },
+        "temel.p1_S1": {
+          "tahmin": 13.1408,
+          "se": 0.7414,
+          "alt": 11.7092,
+          "ust": 14.6102,
+          "p": null,
+          "p_holm": null
+        },
+        "temel.p0_S2": {
+          "tahmin": 13.0536,
+          "se": 1.2529,
+          "alt": 10.6564,
+          "ust": 15.5307,
+          "p": null,
+          "p_holm": null
+        },
+        "temel.p1_S2": {
+          "tahmin": 22.5849,
+          "se": 1.4729,
+          "alt": 19.7478,
+          "ust": 25.5164,
+          "p": null,
+          "p_holm": null
+        },
+        "temel.D0": {
+          "tahmin": 3.9849,
+          "se": 0.9358,
+          "alt": 2.1894,
+          "ust": 5.8024,
+          "p": 2.06e-05,
+          "p_holm": null
+        },
+        "temel.D1": {
+          "tahmin": 6.7622,
+          "se": 0.8931,
+          "alt": 5.0527,
+          "ust": 8.5398,
+          "p": 3.677e-14,
+          "p_holm": null
+        },
+        "temel.D2": {
+          "tahmin": 9.5313,
+          "se": 1.8988,
+          "alt": 5.8194,
+          "ust": 13.2106,
+          "p": 5.176e-07,
+          "p_holm": null
+        },
+        "temel.PR0": {
+          "tahmin": 1.7869,
+          "se": 0.2331,
+          "alt": 1.3818,
+          "ust": 2.286,
+          "p": null,
+          "p_holm": null
+        },
+        "temel.PR1": {
+          "tahmin": 2.0601,
+          "se": 0.1922,
+          "alt": 1.7255,
+          "ust": 2.4717,
+          "p": null,
+          "p_holm": null
+        },
+        "temel.PR2": {
+          "tahmin": 1.7302,
+          "se": 0.2021,
+          "alt": 1.39,
+          "ust": 2.1726,
+          "p": null,
+          "p_holm": null
+        },
+        "temel.D1_D0": {
+          "tahmin": 2.7774,
+          "se": 1.1614,
+          "alt": 0.482,
+          "ust": 5.0521,
+          "p": 0.01678,
+          "p_holm": 0.03356
+        },
+        "temel.D2_D0": {
+          "tahmin": 5.5465,
+          "se": 2.037,
+          "alt": 1.5641,
+          "ust": 9.4909,
+          "p": 0.006473,
+          "p_holm": 0.01942
+        },
+        "temel.D2_D1": {
+          "tahmin": 2.7691,
+          "se": 1.9936,
+          "alt": -1.2371,
+          "ust": 6.6753,
+          "p": 0.1648,
+          "p_holm": 0.1648
+        }
+      },
+      "ihtiyac": {
+        "ihtiyac.p0_S0": {
+          "tahmin": 5.6063,
+          "se": 0.5061,
+          "alt": 4.676,
+          "ust": 6.6197,
+          "p": null,
+          "p_holm": null
+        },
+        "ihtiyac.p1_S0": {
+          "tahmin": 10.1269,
+          "se": 0.8942,
+          "alt": 8.4402,
+          "ust": 11.9538,
+          "p": null,
+          "p_holm": null
+        },
+        "ihtiyac.p0_S1": {
+          "tahmin": 6.4544,
+          "se": 0.4376,
+          "alt": 5.6205,
+          "ust": 7.3342,
+          "p": null,
+          "p_holm": null
+        },
+        "ihtiyac.p1_S1": {
+          "tahmin": 13.0616,
+          "se": 0.7341,
+          "alt": 11.6607,
+          "ust": 14.525,
+          "p": null,
+          "p_holm": null
+        },
+        "ihtiyac.p0_S2": {
+          "tahmin": 10.6175,
+          "se": 1.1247,
+          "alt": 8.538,
+          "ust": 12.866,
+          "p": null,
+          "p_holm": null
+        },
+        "ihtiyac.p1_S2": {
+          "tahmin": 18.1029,
+          "se": 1.4575,
+          "alt": 15.3866,
+          "ust": 21.1285,
+          "p": null,
+          "p_holm": null
+        },
+        "ihtiyac.D0": {
+          "tahmin": 4.5206,
+          "se": 1.028,
+          "alt": 2.5575,
+          "ust": 6.5234,
+          "p": 1.096e-05,
+          "p_holm": null
+        },
+        "ihtiyac.D1": {
+          "tahmin": 6.6072,
+          "se": 0.8906,
+          "alt": 4.9176,
+          "ust": 8.3723,
+          "p": 1.183e-13,
+          "p_holm": null
+        },
+        "ihtiyac.D2": {
+          "tahmin": 7.4854,
+          "se": 1.6622,
+          "alt": 4.2496,
+          "ust": 10.7195,
+          "p": 6.689e-06,
+          "p_holm": null
+        },
+        "ihtiyac.PR0": {
+          "tahmin": 1.8064,
+          "se": 0.2315,
+          "alt": 1.4066,
+          "ust": 2.2981,
+          "p": null,
+          "p_holm": null
+        },
+        "ihtiyac.PR1": {
+          "tahmin": 2.0237,
+          "se": 0.1887,
+          "alt": 1.6985,
+          "ust": 2.4318,
+          "p": null,
+          "p_holm": null
+        },
+        "ihtiyac.PR2": {
+          "tahmin": 1.705,
+          "se": 0.2094,
+          "alt": 1.3523,
+          "ust": 2.1674,
+          "p": null,
+          "p_holm": null
+        },
+        "ihtiyac.D1_D0": {
+          "tahmin": 2.0866,
+          "se": 1.2317,
+          "alt": -0.3706,
+          "ust": 4.4497,
+          "p": 0.09025,
+          "p_holm": 0.2708
+        },
+        "ihtiyac.D2_D0": {
+          "tahmin": 2.9648,
+          "se": 1.8901,
+          "alt": -0.6714,
+          "ust": 6.6437,
+          "p": 0.1167,
+          "p_holm": 0.2708
+        },
+        "ihtiyac.D2_D1": {
+          "tahmin": 0.8782,
+          "se": 1.7716,
+          "alt": -2.6054,
+          "ust": 4.408,
+          "p": 0.6201,
+          "p_holm": 0.6201
+        }
+      },
+      "model_farki": {
+        "fark.D0": {
+          "tahmin": -0.5358,
+          "se": 0.152,
+          "alt": -0.8685,
+          "ust": -0.265,
+          "p": 0.0004252,
+          "p_holm": null
+        },
+        "fark.D1": {
+          "tahmin": 0.155,
+          "se": 0.0813,
+          "alt": 0.0063,
+          "ust": 0.3296,
+          "p": 0.05644,
+          "p_holm": null
+        },
+        "fark.D2": {
+          "tahmin": 2.0459,
+          "se": 0.4566,
+          "alt": 1.1495,
+          "ust": 2.9585,
+          "p": 7.448e-06,
+          "p_holm": null
+        },
+        "fark.D1_D0": {
+          "tahmin": 0.6908,
+          "se": 0.1835,
+          "alt": 0.3632,
+          "ust": 1.0862,
+          "p": 0.0001669,
+          "p_holm": null
+        },
+        "fark.D2_D0": {
+          "tahmin": 2.5817,
+          "se": 0.5438,
+          "alt": 1.5224,
+          "ust": 3.6487,
+          "p": 2.056e-06,
+          "p_holm": null
+        },
+        "fark.D2_D1": {
+          "tahmin": 1.8909,
+          "se": 0.4433,
+          "alt": 1.0356,
+          "ust": 2.7747,
+          "p": 1.994e-05,
+          "p_holm": null
+        }
+      },
+      "ortak_test": [
+        {
+          "analiz": "E6_ana_temel",
+          "chi2": 9.973,
+          "df": 2,
+          "p": 0.00683
+        },
+        {
+          "analiz": "E6_ana_ihtiyac",
+          "chi2": 3.7643,
+          "df": 2,
+          "p": 0.1523
+        }
+      ],
+      "ic_bootstrap_ortak_test": [
+        {
+          "analiz": "E6_ic_temel",
+          "chi2": 10.3107,
+          "df": 2,
+          "p": 0.005769
+        },
+        {
+          "analiz": "E6_ic_ihtiyac",
+          "chi2": 3.8357,
+          "df": 2,
+          "p": 0.1469
+        }
+      ],
+      "duyarlilik_ortak_test": [
+        {
+          "analiz": "D1_bilesen_ilac",
+          "test": "ilac.D1_D0 = ilac.D2_D0",
+          "chi2": 14.8115,
+          "df": 2,
+          "p": 0.0006078
+        },
+        {
+          "analiz": "D1_bilesen_tibbi",
+          "test": "tibbi.D1_D0 = tibbi.D2_D0",
+          "chi2": 11.2084,
+          "df": 2,
+          "p": 0.003682
+        },
+        {
+          "analiz": "D1_bilesen_fark",
+          "test": "fark.D1_D0 = fark.D2_D0",
+          "chi2": 4.743,
+          "df": 2,
+          "p": 0.09334
+        },
+        {
+          "analiz": "D2_tam_kayit",
+          "test": "temel.D1_D0 = temel.D2_D0",
+          "chi2": 10.469,
+          "df": 2,
+          "p": 0.005329
+        },
+        {
+          "analiz": "D3_tek_kronik",
+          "test": "temel.D1_D0 = temel.D2_D0",
+          "chi2": 7.7274,
+          "df": 2,
+          "p": 0.02099
+        },
+        {
+          "analiz": "D5_harcama_var",
+          "test": "temel.D1_D0 = temel.D2_D0",
+          "chi2": 9.973,
+          "df": 2,
+          "p": 0.00683
+        },
+        {
+          "analiz": "D4_ortak_destek",
+          "test": "temel.D1_D0 = temel.D2_D0",
+          "chi2": 11.1955,
+          "df": 2,
+          "p": 0.003706
+        }
+      ],
+      "ortak_destek": [
+        {
+          "tabaka": 60,
+          "tabaka_hucre_bos": 5,
+          "tabaka_hucre_20_alti": 44,
+          "hane_cikan": 486,
+          "agirlikli_pay_cikan": 2.15588541333953
+        }
+      ],
+      "bootstrap_kayit": [
+        {
+          "analiz": "E6_ana",
+          "tekrar": "ana",
+          "B_toplam": 4000,
+          "basarisiz": 0,
+          "yakinsamadi": 0,
+          "bos_duzey": 0,
+          "sonlu_degil": 0,
+          "iter_medyan": 5,
+          "iter_maks": 6,
+          "sure_sn": 345.5
+        },
+        {
+          "analiz": "E6_ic",
+          "tekrar": "alt_orneklem_ici",
+          "B_toplam": 4000,
+          "basarisiz": 0,
+          "yakinsamadi": 0,
+          "bos_duzey": 0,
+          "sonlu_degil": 0,
+          "iter_medyan": 5,
+          "iter_maks": 6,
+          "sure_sn": 354.5
+        },
+        {
+          "analiz": "D1_bilesen",
+          "tekrar": "ana",
+          "B_toplam": 4000,
+          "basarisiz": 0,
+          "yakinsamadi": 0,
+          "bos_duzey": 0,
+          "sonlu_degil": 0,
+          "iter_medyan": 5,
+          "iter_maks": 7,
+          "sure_sn": 321.9
+        },
+        {
+          "analiz": "D2_tam_kayit",
+          "tekrar": "ana",
+          "B_toplam": 4000,
+          "basarisiz": 0,
+          "yakinsamadi": 0,
+          "bos_duzey": 0,
+          "sonlu_degil": 0,
+          "iter_medyan": 5,
+          "iter_maks": 6,
+          "sure_sn": 197.6
+        },
+        {
+          "analiz": "D3_tek_kronik",
+          "tekrar": "ana",
+          "B_toplam": 4000,
+          "basarisiz": 0,
+          "yakinsamadi": 0,
+          "bos_duzey": 0,
+          "sonlu_degil": 0,
+          "iter_medyan": 5,
+          "iter_maks": 8,
+          "sure_sn": 122
+        },
+        {
+          "analiz": "D5_harcama_var",
+          "tekrar": "ana",
+          "B_toplam": 4000,
+          "basarisiz": 0,
+          "yakinsamadi": 0,
+          "bos_duzey": 0,
+          "sonlu_degil": 0,
+          "iter_medyan": 5,
+          "iter_maks": 6,
+          "sure_sn": 206.6
+        },
+        {
+          "analiz": "D4_ortak_destek",
+          "tekrar": "ana",
+          "B_toplam": 4000,
+          "basarisiz": 0,
+          "yakinsamadi": 0,
+          "bos_duzey": 0,
+          "sonlu_degil": 0,
+          "iter_medyan": 5,
+          "iter_maks": 6,
+          "sure_sn": 181.2
+        },
+        {
+          "analiz": "E1_bilesen_G",
+          "tekrar": "ana",
+          "B_toplam": 4000,
+          "basarisiz": 0,
+          "yakinsamadi": 0,
+          "bos_duzey": 0,
+          "sonlu_degil": 0,
+          "iter_medyan": 5,
+          "iter_maks": 6,
+          "sure_sn": 558.2
+        },
+        {
+          "analiz": "E1_bilesen_W",
+          "tekrar": "ana",
+          "B_toplam": 4000,
+          "basarisiz": 0,
+          "yakinsamadi": 0,
+          "bos_duzey": 0,
+          "sonlu_degil": 0,
+          "iter_medyan": 5,
+          "iter_maks": 6,
+          "sure_sn": 610.5
+        }
+      ],
+      "karar": [
+        {
+          "ortak_test_p": 0.0068296892811822,
+          "ortak_destek_isaret_ayni": true,
+          "ana_metin": true,
+          "karar": "E6 ana metne girer (iki model yan yana)"
+        }
+      ]
+    },
+    "E1_bilesen": {
+      "n": 24315,
+      "G": {
+        "N.p_G0A0": {
+          "tahmin": 59.1769,
+          "se": 0.9523,
+          "alt": 57.3959,
+          "ust": 61.1368,
+          "p": null,
+          "p_holm": null
+        },
+        "N.p_G0A1": {
+          "tahmin": 68.585,
+          "se": 1.2702,
+          "alt": 66.054,
+          "ust": 71.0936,
+          "p": null,
+          "p_holm": null
+        },
+        "N.p_G1A0": {
+          "tahmin": 64.1865,
+          "se": 0.7421,
+          "alt": 62.6913,
+          "ust": 65.6424,
+          "p": null,
+          "p_holm": null
+        },
+        "N.p_G1A1": {
+          "tahmin": 77.3471,
+          "se": 0.7345,
+          "alt": 75.8526,
+          "ust": 78.7345,
+          "p": null,
+          "p_holm": null
+        },
+        "N.D_G0": {
+          "tahmin": 9.4081,
+          "se": 1.6434,
+          "alt": 6.1639,
+          "ust": 12.6114,
+          "p": 1.037e-08,
+          "p_holm": null
+        },
+        "N.D_G1": {
+          "tahmin": 13.1605,
+          "se": 1.0851,
+          "alt": 10.9982,
+          "ust": 15.2259,
+          "p": 7.499e-34,
+          "p_holm": null
+        },
+        "N.Delta": {
+          "tahmin": 3.7524,
+          "se": 1.7598,
+          "alt": 0.3156,
+          "ust": 7.3478,
+          "p": 0.03298,
+          "p_holm": 0.03298
+        },
+        "N.PR_G0": {
+          "tahmin": 1.159,
+          "se": 0.0295,
+          "alt": 1.1016,
+          "ust": 1.217,
+          "p": null,
+          "p_holm": null
+        },
+        "N.PR_G1": {
+          "tahmin": 1.205,
+          "se": 0.0187,
+          "alt": 1.1684,
+          "ust": 1.2417,
+          "p": null,
+          "p_holm": null
+        },
+        "Y.p_G0A0": {
+          "tahmin": 5.5943,
+          "se": 0.4533,
+          "alt": 4.7037,
+          "ust": 6.498,
+          "p": null,
+          "p_holm": null
+        },
+        "Y.p_G0A1": {
+          "tahmin": 10.7327,
+          "se": 0.8418,
+          "alt": 9.1597,
+          "ust": 12.4587,
+          "p": null,
+          "p_holm": null
+        },
+        "Y.p_G1A0": {
+          "tahmin": 7.8184,
+          "se": 0.4601,
+          "alt": 6.9135,
+          "ust": 8.7602,
+          "p": null,
+          "p_holm": null
+        },
+        "Y.p_G1A1": {
+          "tahmin": 16.0782,
+          "se": 0.8417,
+          "alt": 14.4844,
+          "ust": 17.8115,
+          "p": null,
+          "p_holm": null
+        },
+        "Y.D_G0": {
+          "tahmin": 5.1384,
+          "se": 0.9888,
+          "alt": 3.2743,
+          "ust": 7.1129,
+          "p": 2.028e-07,
+          "p_holm": null
+        },
+        "Y.D_G1": {
+          "tahmin": 8.2598,
+          "se": 0.9892,
+          "alt": 6.3834,
+          "ust": 10.2644,
+          "p": 6.835e-17,
+          "p_holm": null
+        },
+        "Y.Delta": {
+          "tahmin": 3.1214,
+          "se": 1.1093,
+          "alt": 0.9558,
+          "ust": 5.2505,
+          "p": 0.004897,
+          "p_holm": 0.009794
+        },
+        "Y.PR_G0": {
+          "tahmin": 1.9185,
+          "se": 0.2287,
+          "alt": 1.5323,
+          "ust": 2.4185,
+          "p": null,
+          "p_holm": null
+        },
+        "Y.PR_G1": {
+          "tahmin": 2.0565,
+          "se": 0.1696,
+          "alt": 1.7566,
+          "ust": 2.4305,
+          "p": null,
+          "p_holm": null
+        },
+        "J.p_G0A0": {
+          "tahmin": 3.818,
+          "se": 0.3585,
+          "alt": 3.1193,
+          "ust": 4.5366,
+          "p": null,
+          "p_holm": null
+        },
+        "J.p_G0A1": {
+          "tahmin": 7.4936,
+          "se": 0.6546,
+          "alt": 6.3038,
+          "ust": 8.821,
+          "p": null,
+          "p_holm": null
+        },
+        "J.p_G1A0": {
+          "tahmin": 5.152,
+          "se": 0.3699,
+          "alt": 4.4716,
+          "ust": 5.9098,
+          "p": null,
+          "p_holm": null
+        },
+        "J.p_G1A1": {
+          "tahmin": 13.2451,
+          "se": 0.7912,
+          "alt": 11.7575,
+          "ust": 14.8292,
+          "p": null,
+          "p_holm": null
+        },
+        "J.D_G0": {
+          "tahmin": 3.6756,
+          "se": 0.7661,
+          "alt": 2.2941,
+          "ust": 5.2168,
+          "p": 1.604e-06,
+          "p_holm": null
+        },
+        "J.D_G1": {
+          "tahmin": 8.0931,
+          "se": 0.9092,
+          "alt": 6.3379,
+          "ust": 9.9061,
+          "p": 5.495e-19,
+          "p_holm": null
+        },
+        "J.Delta": {
+          "tahmin": 4.4175,
+          "se": 0.9521,
+          "alt": 2.5214,
+          "ust": 6.27,
+          "p": 3.491e-06,
+          "p_holm": null
+        },
+        "J.PR_G0": {
+          "tahmin": 1.9627,
+          "se": 0.2653,
+          "alt": 1.5341,
+          "ust": 2.5557,
+          "p": null,
+          "p_holm": null
+        },
+        "J.PR_G1": {
+          "tahmin": 2.5709,
+          "se": 0.2543,
+          "alt": 2.1195,
+          "ust": 3.1231,
+          "p": null,
+          "p_holm": null
+        },
+        "bag.q_g0a0": {
+          "tahmin": 3.4733,
+          "se": 0.2904,
+          "alt": 2.9038,
+          "ust": 4.0414,
+          "p": null,
+          "p_holm": null
+        },
+        "bag.q_g0a1": {
+          "tahmin": 7.6278,
+          "se": 0.605,
+          "alt": 6.4858,
+          "ust": 8.8757,
+          "p": null,
+          "p_holm": null
+        },
+        "bag.q_g1a0": {
+          "tahmin": 5.2311,
+          "se": 0.3167,
+          "alt": 4.6202,
+          "ust": 5.8679,
+          "p": null,
+          "p_holm": null
+        },
+        "bag.q_g1a1": {
+          "tahmin": 12.7455,
+          "se": 0.6852,
+          "alt": 11.4513,
+          "ust": 14.1377,
+          "p": null,
+          "p_holm": null
+        },
+        "bag.r_g0a0": {
+          "tahmin": 0.3447,
+          "se": 0.2075,
+          "alt": -0.057,
+          "ust": 0.7509,
+          "p": 0.09664,
+          "p_holm": null
+        },
+        "bag.r_g0a1": {
+          "tahmin": -0.1342,
+          "se": 0.3848,
+          "alt": -0.9181,
+          "ust": 0.5998,
+          "p": 0.7272,
+          "p_holm": null
+        },
+        "bag.r_g1a0": {
+          "tahmin": -0.0792,
+          "se": 0.1994,
+          "alt": -0.4602,
+          "ust": 0.3276,
+          "p": 0.6914,
+          "p_holm": null
+        },
+        "bag.r_g1a1": {
+          "tahmin": 0.4996,
+          "se": 0.3245,
+          "alt": -0.1328,
+          "ust": 1.1377,
+          "p": 0.1236,
+          "p_holm": null
+        },
+        "bag.Delta_q": {
+          "tahmin": 3.3599,
+          "se": 0.8283,
+          "alt": 1.7172,
+          "ust": 4.9723,
+          "p": 4.983e-05,
+          "p_holm": null
+        },
+        "bag.Delta_r": {
+          "tahmin": 1.0576,
+          "se": 0.4815,
+          "alt": 0.1013,
+          "ust": 2.0165,
+          "p": 0.02806,
+          "p_holm": null
+        }
+      },
+      "W": {
+        "N.p_G0A0": {
+          "tahmin": 61.7586,
+          "se": 0.6772,
+          "alt": 60.4307,
+          "ust": 63.0912,
+          "p": null,
+          "p_holm": null
+        },
+        "N.p_G0A1": {
+          "tahmin": 73.4625,
+          "se": 0.7793,
+          "alt": 71.9148,
+          "ust": 74.9386,
+          "p": null,
+          "p_holm": null
+        },
+        "N.p_G1A0": {
+          "tahmin": 64.9965,
+          "se": 1.3333,
+          "alt": 62.3614,
+          "ust": 67.5258,
+          "p": null,
+          "p_holm": null
+        },
+        "N.p_G1A1": {
+          "tahmin": 78.294,
+          "se": 1.1499,
+          "alt": 75.9976,
+          "ust": 80.4612,
+          "p": null,
+          "p_holm": null
+        },
+        "N.D_G0": {
+          "tahmin": 11.7039,
+          "se": 1.0892,
+          "alt": 9.5183,
+          "ust": 13.7953,
+          "p": 6.226e-27,
+          "p_holm": null
+        },
+        "N.D_G1": {
+          "tahmin": 13.2975,
+          "se": 1.7571,
+          "alt": 9.743,
+          "ust": 16.698,
+          "p": 3.799e-14,
+          "p_holm": null
+        },
+        "N.Delta": {
+          "tahmin": 1.5936,
+          "se": 1.8624,
+          "alt": -2.0284,
+          "ust": 5.2278,
+          "p": 0.3922,
+          "p_holm": 0.3922
+        },
+        "N.PR_G0": {
+          "tahmin": 1.1895,
+          "se": 0.0192,
+          "alt": 1.1519,
+          "ust": 1.227,
+          "p": null,
+          "p_holm": null
+        },
+        "N.PR_G1": {
+          "tahmin": 1.2046,
+          "se": 0.0304,
+          "alt": 1.1453,
+          "ust": 1.2656,
+          "p": null,
+          "p_holm": null
+        },
+        "Y.p_G0A0": {
+          "tahmin": 6.0601,
+          "se": 0.3534,
+          "alt": 5.3725,
+          "ust": 6.7652,
+          "p": null,
+          "p_holm": null
+        },
+        "Y.p_G0A1": {
+          "tahmin": 12.4135,
+          "se": 0.6904,
+          "alt": 11.1483,
+          "ust": 13.8092,
+          "p": null,
+          "p_holm": null
+        },
+        "Y.p_G1A0": {
+          "tahmin": 11.5107,
+          "se": 1.0225,
+          "alt": 9.4968,
+          "ust": 13.571,
+          "p": null,
+          "p_holm": null
+        },
+        "Y.p_G1A1": {
+          "tahmin": 21.3099,
+          "se": 1.3067,
+          "alt": 18.8216,
+          "ust": 23.943,
+          "p": null,
+          "p_holm": null
+        },
+        "Y.D_G0": {
+          "tahmin": 6.3534,
+          "se": 0.8065,
+          "alt": 4.8466,
+          "ust": 7.9795,
+          "p": 3.327e-15,
+          "p_holm": null
+        },
+        "Y.D_G1": {
+          "tahmin": 9.7992,
+          "se": 1.6728,
+          "alt": 6.4826,
+          "ust": 13.1018,
+          "p": 4.687e-09,
+          "p_holm": null
+        },
+        "Y.Delta": {
+          "tahmin": 3.4457,
+          "se": 1.55,
+          "alt": 0.408,
+          "ust": 6.4436,
+          "p": 0.02621,
+          "p_holm": 0.05243
+        },
+        "Y.PR_G0": {
+          "tahmin": 2.0484,
+          "se": 0.175,
+          "alt": 1.7416,
+          "ust": 2.428,
+          "p": null,
+          "p_holm": null
+        },
+        "Y.PR_G1": {
+          "tahmin": 1.8513,
+          "se": 0.2058,
+          "alt": 1.5078,
+          "ust": 2.3212,
+          "p": null,
+          "p_holm": null
+        },
+        "J.p_G0A0": {
+          "tahmin": 4.0126,
+          "se": 0.2813,
+          "alt": 3.4758,
+          "ust": 4.581,
+          "p": null,
+          "p_holm": null
+        },
+        "J.p_G0A1": {
+          "tahmin": 9.6037,
+          "se": 0.6054,
+          "alt": 8.4431,
+          "ust": 10.8349,
+          "p": null,
+          "p_holm": null
+        },
+        "J.p_G1A0": {
+          "tahmin": 7.9478,
+          "se": 0.8561,
+          "alt": 6.3638,
+          "ust": 9.7228,
+          "p": null,
+          "p_holm": null
+        },
+        "J.p_G1A1": {
+          "tahmin": 17.6387,
+          "se": 1.2264,
+          "alt": 15.3181,
+          "ust": 20.1299,
+          "p": null,
+          "p_holm": null
+        },
+        "J.D_G0": {
+          "tahmin": 5.5911,
+          "se": 0.6914,
+          "alt": 4.2808,
+          "ust": 6.9461,
+          "p": 6.127e-16,
+          "p_holm": null
+        },
+        "J.D_G1": {
+          "tahmin": 9.6908,
+          "se": 1.5308,
+          "alt": 6.6583,
+          "ust": 12.8389,
+          "p": 2.441e-10,
+          "p_holm": null
+        },
+        "J.Delta": {
+          "tahmin": 4.0998,
+          "se": 1.4079,
+          "alt": 1.2956,
+          "ust": 6.8547,
+          "p": 0.003592,
+          "p_holm": null
+        },
+        "J.PR_G0": {
+          "tahmin": 2.3934,
+          "se": 0.2384,
+          "alt": 1.9846,
+          "ust": 2.9067,
+          "p": null,
+          "p_holm": null
+        },
+        "J.PR_G1": {
+          "tahmin": 2.2193,
+          "se": 0.2978,
+          "alt": 1.7188,
+          "ust": 2.9005,
+          "p": null,
+          "p_holm": null
+        },
+        "bag.q_g0a0": {
+          "tahmin": 3.8986,
+          "se": 0.2349,
+          "alt": 3.4427,
+          "ust": 4.3593,
+          "p": null,
+          "p_holm": null
+        },
+        "bag.q_g0a1": {
+          "tahmin": 9.37,
+          "se": 0.5346,
+          "alt": 8.3865,
+          "ust": 10.4504,
+          "p": null,
+          "p_holm": null
+        },
+        "bag.q_g1a0": {
+          "tahmin": 7.7526,
+          "se": 0.7085,
+          "alt": 6.3893,
+          "ust": 9.1885,
+          "p": null,
+          "p_holm": null
+        },
+        "bag.q_g1a1": {
+          "tahmin": 17.026,
+          "se": 1.0755,
+          "alt": 15.0002,
+          "ust": 19.1741,
+          "p": null,
+          "p_holm": null
+        },
+        "bag.r_g0a0": {
+          "tahmin": 0.114,
+          "se": 0.1533,
+          "alt": -0.1884,
+          "ust": 0.4096,
+          "p": 0.457,
+          "p_holm": null
+        },
+        "bag.r_g0a1": {
+          "tahmin": 0.2337,
+          "se": 0.2777,
+          "alt": -0.2983,
+          "ust": 0.7832,
+          "p": 0.4001,
+          "p_holm": null
+        },
+        "bag.r_g1a0": {
+          "tahmin": 0.1952,
+          "se": 0.4465,
+          "alt": -0.6674,
+          "ust": 1.0477,
+          "p": 0.6619,
+          "p_holm": null
+        },
+        "bag.r_g1a1": {
+          "tahmin": 0.6127,
+          "se": 0.5121,
+          "alt": -0.3878,
+          "ust": 1.622,
+          "p": 0.2316,
+          "p_holm": null
+        },
+        "bag.Delta_q": {
+          "tahmin": 3.802,
+          "se": 1.1969,
+          "alt": 1.4918,
+          "ust": 6.1227,
+          "p": 0.001491,
+          "p_holm": null
+        },
+        "bag.Delta_r": {
+          "tahmin": 0.2978,
+          "se": 0.6378,
+          "alt": -0.9625,
+          "ust": 1.57,
+          "p": 0.6406,
+          "p_holm": null
+        }
+      },
+      "W_sayisi": 4477,
+      "G_sayisi": 16008
+    },
+    "medeni_durum": {
+      "medeni_eksik": 13,
+      "karar_degisti": []
+    },
+    "eurostat": [
+      {
+        "gosterge": "meal",
+        "duzey": 0,
+        "n": 44211,
+        "olay": 14384,
+        "yuzde": 29.83,
+        "se": 0.414,
+        "alt": 29.025,
+        "ust": 30.647,
+        "eurostat_EU27_2025": 7.1,
+        "eurostat_TR_2025": 29.8,
+        "fark_yerel_TR": 0.03
+      },
+      {
+        "gosterge": "meal",
+        "duzey": 1,
+        "n": 13391,
+        "olay": 6250,
+        "yuzde": 44.21,
+        "se": 0.632,
+        "alt": 42.975,
+        "ust": 45.453,
+        "eurostat_EU27_2025": 11.1,
+        "eurostat_TR_2025": 44.2,
+        "fark_yerel_TR": 0.01
+      },
+      {
+        "gosterge": "meal",
+        "duzey": 2,
+        "n": 2898,
+        "olay": 1575,
+        "yuzde": 51.15,
+        "se": 1.301,
+        "alt": 48.598,
+        "ust": 53.696,
+        "eurostat_EU27_2025": 18.1,
+        "eurostat_TR_2025": 51.1,
+        "fark_yerel_TR": 0.05
+      },
+      {
+        "gosterge": "medical",
+        "duzey": 0,
+        "n": 43113,
+        "olay": 2303,
+        "yuzde": 5.534,
+        "se": 0.218,
+        "alt": 5.122,
+        "ust": 5.976,
+        "eurostat_EU27_2025": 10.9,
+        "eurostat_TR_2025": 5.5,
+        "fark_yerel_TR": 0.034
+      },
+      {
+        "gosterge": "medical",
+        "duzey": 1,
+        "n": 13265,
+        "olay": 948,
+        "yuzde": 7.156,
+        "se": 0.337,
+        "alt": 6.523,
+        "ust": 7.846,
+        "eurostat_EU27_2025": 16.6,
+        "eurostat_TR_2025": 7.2,
+        "fark_yerel_TR": -0.044
+      },
+      {
+        "gosterge": "medical",
+        "duzey": 2,
+        "n": 2876,
+        "olay": 395,
+        "yuzde": 14.06,
+        "se": 0.939,
+        "alt": 12.318,
+        "ust": 16.004,
+        "eurostat_EU27_2025": 27.2,
+        "eurostat_TR_2025": 14.1,
+        "fark_yerel_TR": -0.04
+      },
+      {
+        "gosterge": "medicines",
+        "duzey": 0,
+        "n": 44188,
+        "olay": 1954,
+        "yuzde": 4.291,
+        "se": 0.182,
+        "alt": 3.949,
+        "ust": 4.662,
+        "eurostat_EU27_2025": 8.8,
+        "eurostat_TR_2025": 4.3,
+        "fark_yerel_TR": -0.009
+      },
+      {
+        "gosterge": "medicines",
+        "duzey": 1,
+        "n": 13388,
+        "olay": 848,
+        "yuzde": 6.308,
+        "se": 0.323,
+        "alt": 5.703,
+        "ust": 6.973,
+        "eurostat_EU27_2025": 16,
+        "eurostat_TR_2025": 6.3,
+        "fark_yerel_TR": 0.008
+      },
+      {
+        "gosterge": "medicines",
+        "duzey": 2,
+        "n": 2898,
+        "olay": 332,
+        "yuzde": 11.164,
+        "se": 0.8,
+        "alt": 9.69,
+        "ust": 12.831,
+        "eurostat_EU27_2025": 25.9,
+        "eurostat_TR_2025": 11.2,
+        "fark_yerel_TR": -0.036
+      }
+    ],
+    "sure_dk": 1.65
+  },
+  "yazim_kapsami": {
+    "not": "Kapsam kararı; tahmin değişmedi. Eski anahtarlar sayilar.json içinde aynen kalır; numaralar Codes/oge_sirasi.json'dan.",
+    "tablolar": {
+      "tablo_ornek": "Table 1",
+      "tablo_hipotezler": "Table 2",
+      "tablo_tuketim_gruplar": "Table 3",
+      "tablo_siddet": "Table 4",
+      "ek_tanimlar": "Table S1",
+      "ek_ozellikler": "Table S2",
+      "ek_kovaryat_secimi": "Table S3",
+      "ek_katsayilar": "Table S4",
+      "ek_tuketim_duyarlilik": "Table S5",
+      "ek_tuketim_gelir_bolge": "Table S6",
+      "ek_yuk_merdiven_duyarlilik": "Table S7",
+      "ek_E2": "Table S8",
+      "ek_E3": "Table S9",
+      "ek_siddet_duyarlilik": "Table S10",
+      "ek_E1": "Table S11",
+      "ek_baglam": "Table S12",
+      "ek_E4": "Table S13",
+      "ek_ikincil": "Table S14",
+      "ek_lca": "Table S15",
+      "ek_simulasyon": "Table S16",
+      "ek_bootstrap_eksik": "Table S17",
+      "ek_yazilim": "Table S18"
+    },
+    "figurler": {
+      "akis_ortusme": "Figure 1",
+      "kirilganlik_ortusme": "Figure 2",
+      "diyet_kirilgan": "Figure 3",
+      "yuk_kronik": "Figure 4",
+      "siddet": "Figure 5",
+      "merdiven": "Figure S1",
+      "gelir_yuk": "Figure S2",
+      "kisitlilik_baglam": "Figure S3",
+      "yiyememek_yememek": "Figure S4",
+      "ozgulluk": "Figure S5",
+      "lca_profil": "Figure S6",
+      "simulasyon": "Figure S7"
+    },
+    "kalemler": {
+      "C1": {
+        "durum": "kapsam_disi",
+        "kalem": "Yemeği karşılayamamanın 2023–2025 seyri: gelir, bölge, hane tipi, AB",
+        "eski_anahtar": ["agirlikli_yuzde.A_kisi_yil", "agirlikli_yuzde.A_hane_yil", "agirlikli_yuzde.A_kisi_2025_gelir"],
+        "cikti": "Results/kapsam_disi/baglam_he090_2023_2025.csv",
+        "yeni_ad": ""
+      },
+      "C2": {
+        "durum": "kapsam_disi",
+        "kalem": "Karşılanmamış tıbbi ihtiyaç nedenleri 2023–2025",
+        "eski_anahtar": "ikincil",
+        "cikti": "Results/kapsam_disi/karsilanmamis_ihtiyac_nedenleri_2023_2025.csv",
+        "yeni_ad": "ek_ikincil (yalnız 2025)"
+      },
+      "C3": {
+        "durum": "kapsam_disi",
+        "kalem": "Besin grupları arası karşılaştırma",
+        "eski_anahtar": "H2_gida_karsilastirma",
+        "cikti": "Results/kapsam_disi/H2_gida_gruplari_karsilastirma.csv",
+        "yeni_ad": ""
+      },
+      "C4": {
+        "durum": "kapsam_disi",
+        "kalem": "Gizil sınıfların gelir ve bölgeye göre dağılımı, çok terimli model, dört göstergeli model",
+        "eski_anahtar": "LCA",
+        "cikti": ["Results/kapsam_disi/lca_sinif_paylari_gelir_bolge.csv", "Results/kapsam_disi/lca_multinomial.csv", "Results/kapsam_disi/lca_dort_gosterge_madde_olasiliklari.csv"],
+        "yeni_ad": ""
+      },
+      "C5": {
+        "durum": "kapsam_disi",
+        "kalem": "Plandaki keşifsel analizin sıralı sürümü (A × diyet skoru)",
+        "eski_anahtar": "ikincil",
+        "cikti": "Results/kapsam_disi/eski_hipotez_diyet_skoru.csv",
+        "yeni_ad": ""
+      },
+      "C6": {
+        "durum": "kapsam_disi",
+        "kalem": "Yönlendirme boşlukları, kalibrasyon ve gizil sınıf uyum figürleri",
+        "eski_anahtar": "dogrulama",
+        "cikti": "Results/model_protokolu.csv",
+        "yeni_ad": ""
+      },
+      "C7": {
+        "durum": "yapilmadi",
+        "kalem": "Hane içi kadın-erkek karşılaştırması, A × cinsiyet, hane_ici figürü",
+        "eski_anahtar": "",
+        "cikti": "",
+        "yeni_ad": ""
+      },
+      "C8": {
+        "durum": "yapilmadi",
+        "kalem": "E1'in et sürümü, gizil sınıf karşıtlıkları için yeni bootstrap",
+        "eski_anahtar": "",
+        "cikti": "",
+        "yeni_ad": ""
+      },
+      "C9": {
+        "durum": "ek_malzeme",
+        "kalem": "Gizil sınıf ve simülasyon figürleri ana metinden çıktı",
+        "eski_anahtar": ["LCA", "simulasyon"],
+        "cikti": "",
+        "yeni_ad": ["lca_profil", "simulasyon"]
+      },
+      "D1": {
+        "durum": "daraltildi",
+        "kalem": "Bütün yetişkinlerde tüketim farkı (H2)",
+        "eski_anahtar": "H2",
+        "cikti": "",
+        "yeni_ad": ["tablo_hipotezler", "diyet_kirilgan"]
+      },
+      "D2": {
+        "durum": "daraltildi",
+        "kalem": "Gelir dilimi ve bölge içinde tüketim farkları",
+        "eski_anahtar": "H2",
+        "cikti": "",
+        "yeni_ad": "ek_tuketim_gelir_bolge"
+      },
+      "D3": {
+        "durum": "daraltildi",
+        "kalem": "Sıralı modeller ve orantılı odds denetimi",
+        "eski_anahtar": "H2",
+        "cikti": "",
+        "yeni_ad": "ek_tuketim_duyarlilik"
+      },
+      "D4": {
+        "durum": "daraltildi",
+        "kalem": "H1 düzeltme merdiveni, duyarlılık analizleri, model farkı ayrıştırması, örtüşme",
+        "eski_anahtar": ["H1_hane.modeller", "H1_yetiskin.modeller", "duyarlilik_H1", "ortusme"],
+        "cikti": "",
+        "yeni_ad": ["ek_yuk_merdiven_duyarlilik", "merdiven"]
+      },
+      "D5": {
+        "durum": "daraltildi",
+        "kalem": "Aktivite kısıtlılığı değiştiricisi",
+        "eski_anahtar": "H1_gali_kesifsel",
+        "cikti": "",
+        "yeni_ad": "ek_E2"
+      },
+      "D6": {
+        "durum": "daraltildi",
+        "kalem": "Plandaki keşifsel analiz: A × B ve maliyet nedeniyle karşılanmamış tıbbi ihtiyaç",
+        "eski_anahtar": "ikincil",
+        "cikti": "",
+        "yeni_ad": "ek_E1"
+      },
+      "D7": {
+        "durum": "daraltildi",
+        "kalem": "İkincil sonuçlar ve hane yanıtlayıcısı denetimi (yalnız 2025)",
+        "eski_anahtar": "ikincil",
+        "cikti": "",
+        "yeni_ad": "ek_ikincil"
+      },
+      "D8": {
+        "durum": "daraltildi",
+        "kalem": "Gizil sınıf analizi",
+        "eski_anahtar": "LCA",
+        "cikti": "",
+        "yeni_ad": ["ek_lca", "lca_profil"]
+      },
+      "D9": {
+        "durum": "daraltildi",
+        "kalem": "Simülasyon",
+        "eski_anahtar": "simulasyon",
+        "cikti": "",
+        "yeni_ad": ["ek_simulasyon", "simulasyon"]
+      },
+      "D10": {
+        "durum": "daraltildi",
+        "kalem": "Betimsel özellikler (yetişkin ve hane)",
+        "eski_anahtar": "orneklem",
+        "cikti": "",
+        "yeni_ad": "ek_ozellikler"
+      },
+      "D11": {
+        "durum": "daraltildi",
+        "kalem": "Yükün bileşenleri (tıbbi bakım, ilaç)",
+        "eski_anahtar": ["agirlikli_yuzde.Y_tibbi_yuk_hane", "agirlikli_yuzde.Y_ilac_yuk_hane", "duyarlilik_H1"],
+        "cikti": "",
+        "yeni_ad": ["ek_E3", "gelir_yuk"]
+      },
+      "K1": {
+        "durum": "ek2_yeniden_duzen",
+        "kalem": "Ana metin tabloları: örneklem ve kırılgan gruplar, hipotezler, kırılgan gruplarda tüketim, şiddet",
+        "eski_anahtar": ["H1_hane", "H1_yetiskin", "H2", "kesif"],
+        "cikti": "",
+        "yeni_ad": ["tablo_ornek", "tablo_hipotezler", "tablo_tuketim_gruplar", "tablo_siddet"]
+      },
+      "K2": {
+        "durum": "ek2_yeni",
+        "kalem": "E6: aktivite kısıtlılığının şiddeti",
+        "eski_anahtar": "kesif_ek2",
+        "cikti": "Results/kesif_E6_siddet.csv",
+        "yeni_ad": ["tablo_siddet", "ek_siddet_duyarlilik", "siddet"]
+      },
+      "K3": {
+        "durum": "ek2_yeni",
+        "kalem": "E1 bileşenleri ve birlikte görülme",
+        "eski_anahtar": "kesif_ek2",
+        "cikti": "Results/kesif_E1_bilesenler.csv",
+        "yeni_ad": "ek_E1"
+      },
+      "K4": {
+        "durum": "ek2_yeni",
+        "kalem": "Eurostat karşılaştırması",
+        "eski_anahtar": "kesif_ek2",
+        "cikti": "Results/kesif_ek2_eurostat_karsilastirma.csv",
+        "yeni_ad": ["ek_baglam", "kisitlilik_baglam"]
+      },
+      "K5": {
+        "durum": "ek2_yeni",
+        "kalem": "Katsayı tabloları (H1, H2, E6)",
+        "eski_anahtar": "kesif_ek2",
+        "cikti": "Results/kesif_ek2_katsayilar.csv",
+        "yeni_ad": "ek_katsayilar"
+      },
+      "K6": {
+        "durum": "ek2_yeni",
+        "kalem": "Bootstrap kararlılığı, başarısız tekrarlar, eksik kayıtlar",
+        "eski_anahtar": "kesif_ek2",
+        "cikti": "Results/kesif_E6_bootstrap_kayit.csv",
+        "yeni_ad": "ek_bootstrap_eksik"
+      },
+      "K7": {
+        "durum": "ek2_yeniden_duzen",
+        "kalem": "Akış ve kronik hastalık örtüşmesi",
+        "eski_anahtar": "kesif_ek2",
+        "cikti": "R_Data ve Python Data/figur_verileri/kesif_ek2_akis.csv",
+        "yeni_ad": "akis_ortusme"
+      }
+    }
+  }
 }

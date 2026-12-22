@@ -16,6 +16,7 @@ yaz <- function(...) {
   cat(m, "\n", file = log_dosya, append = TRUE)
 }
 durum_guncelle <- function(metin) {
+  if (!file.exists("Rapor.md")) return(invisible(NULL))
   r <- readLines("Rapor.md", encoding = "UTF-8")
   satir <- paste0("Simulasyon ilerlemesi (", format(Sys.time(), "%d.%m.%Y %H:%M"), "): ", metin)
   i <- grep("^Simulasyon ilerlemesi", r)
@@ -29,7 +30,8 @@ durum_guncelle <- function(metin) {
 }
 G <- readRDS(file.path(sdir, "sim_girdi.rds"))
 list2env(G$fonk, environment())
-plan(multisession, workers = 16)
+source("Codes/ortam.R")
+plan(multisession, workers = isci_sayisi)
 t_bas <- Sys.time()
 yaz("simulasyon.R basladi, asama:", asama)
 

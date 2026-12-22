@@ -1,0 +1,342 @@
+﻿Term,B,SE,95% CI,t,p
+"Hypothesis 1, households: main model (n = 25,835; residual df = 25,797)","","","","",""
+Intercept,−2.350,0.236,−2.813 to −1.887,−9.95,<0.001
+Unable to afford the meal,0.878,0.117,0.648–1.108,7.48,<0.001
+Adult with chronic illness in the household,0.430,0.109,0.217–0.644,3.96,<0.001
+"Age of the reference person, years",−0.0112,0.0030,−0.0170 to −0.0053,−3.75,<0.001
+Income quintile: Q2,−0.360,0.088,−0.532 to −0.188,−4.11,<0.001
+Income quintile: Q3,−0.356,0.096,−0.544 to −0.168,−3.72,<0.001
+Income quintile: Q4,−0.277,0.103,−0.480 to −0.075,−2.69,0.00717
+Income quintile: Q5 (highest),−0.138,0.116,−0.364 to 0.089,−1.19,0.233
+Adults: 2,0.159,0.091,−0.021 to 0.338,1.73,0.0830
+Adults: 3,0.035,0.110,−0.180 to 0.250,0.32,0.748
+Adults: 4,−0.259,0.155,−0.563 to 0.044,−1.67,0.0942
+Adults: ≥5,−0.232,0.212,−0.647 to 0.184,−1.09,0.274
+Members aged <18 years: 1,0.175,0.082,0.014–0.335,2.13,0.0333
+Members aged <18 years: 2,0.099,0.094,−0.085 to 0.283,1.05,0.293
+Members aged <18 years: 3,0.072,0.133,−0.188 to 0.331,0.54,0.589
+Members aged <18 years: ≥4,0.214,0.176,−0.132 to 0.560,1.21,0.225
+Members aged ≥65 years: 1,−0.023,0.096,−0.210 to 0.165,−0.24,0.812
+Members aged ≥65 years: ≥2,0.015,0.134,−0.247 to 0.277,0.11,0.913
+Reference person: female,0.213,0.066,0.084–0.342,3.24,0.00120
+Highest education in the household: Primary,−0.113,0.128,−0.364 to 0.138,−0.88,0.379
+Highest education in the household: Lower secondary,0.021,0.155,−0.283 to 0.325,0.14,0.892
+Highest education in the household: Upper secondary,0.234,0.138,−0.036 to 0.504,1.70,0.0900
+Highest education in the household: Tertiary,0.316,0.145,0.032–0.599,2.18,0.0290
+Region: West Marmara,0.019,0.108,−0.194 to 0.231,0.17,0.863
+Region: Aegean,−1.251,0.118,−1.483 to −1.018,−10.56,<0.001
+Region: East Marmara,−0.338,0.105,−0.544 to −0.131,−3.20,0.00136
+Region: West Anatolia,−1.140,0.132,−1.398 to −0.881,−8.64,<0.001
+Region: Mediterranean,−0.891,0.109,−1.105 to −0.678,−8.19,<0.001
+Region: Central Anatolia,−0.148,0.114,−0.372 to 0.077,−1.29,0.197
+Region: West Black Sea,−0.003,0.098,−0.194 to 0.189,−0.03,0.979
+Region: East Black Sea,−1.079,0.170,−1.413 to −0.745,−6.33,<0.001
+Region: Northeast Anatolia,−0.825,0.128,−1.075 to −0.574,−6.44,<0.001
+Region: Central East Anatolia,−0.749,0.129,−1.002 to −0.496,−5.79,<0.001
+Region: Southeast Anatolia,−1.331,0.133,−1.592 to −1.069,−9.99,<0.001
+Adults with activity limitation: 1,0.459,0.081,0.300–0.618,5.64,<0.001
+Adults with activity limitation: 2,0.741,0.100,0.546–0.937,7.44,<0.001
+Adults with activity limitation: ≥3,0.744,0.208,0.336–1.152,3.57,<0.001
+Unable to afford the meal × Adult with chronic illness in the household,−0.124,0.128,−0.376 to 0.127,−0.97,0.333
+"Hypothesis 2: Meat, chicken or fish less than once a week (flexible model) (n = 57,704; residual df = 25,722)","","","","",""
+Intercept,−0.540,0.169,−0.870 to −0.209,−3.20,0.00138
+Unable to afford the meal,1.432,0.237,0.968–1.897,6.05,<0.001
+"Age, years",0.0004,0.0013,−0.0022 to 0.0029,0.27,0.789
+"Age, spline basis 1",−0.003,0.016,−0.034 to 0.028,−0.21,0.833
+"Age, spline basis 2",−0.012,0.019,−0.050 to 0.025,−0.63,0.526
+"Age, spline basis 3",−0.015,0.018,−0.050 to 0.020,−0.83,0.404
+Sex: female,0.004,0.023,−0.041 to 0.050,0.18,0.857
+Education: Primary,−0.209,0.065,−0.337 to −0.082,−3.21,0.00132
+Education: Lower secondary,−0.225,0.081,−0.384 to −0.065,−2.76,0.00572
+Education: Upper secondary,−0.400,0.080,−0.556 to −0.244,−5.02,<0.001
+Education: Tertiary,−0.503,0.084,−0.669 to −0.338,−5.97,<0.001
+Income quintile: Q2,−0.084,0.106,−0.292 to 0.125,−0.79,0.431
+Income quintile: Q3,−0.081,0.104,−0.286 to 0.123,−0.78,0.435
+Income quintile: Q4,−0.304,0.103,−0.505 to −0.103,−2.96,0.00309
+Income quintile: Q5 (highest),−0.727,0.106,−0.934 to −0.520,−6.88,<0.001
+Region: West Marmara,−0.301,0.115,−0.526 to −0.076,−2.62,0.00886
+Region: Aegean,0.493,0.090,0.316–0.670,5.46,<0.001
+Region: East Marmara,0.067,0.099,−0.127 to 0.262,0.68,0.499
+Region: West Anatolia,−0.182,0.105,−0.388 to 0.023,−1.74,0.0819
+Region: Mediterranean,−0.290,0.108,−0.502 to −0.078,−2.68,0.00730
+Region: Central Anatolia,−0.021,0.122,−0.260 to 0.217,−0.17,0.861
+Region: West Black Sea,−0.049,0.111,−0.266 to 0.169,−0.44,0.660
+Region: East Black Sea,0.334,0.150,0.039–0.629,2.22,0.0263
+Region: Northeast Anatolia,−0.711,0.139,−0.984 to −0.438,−5.11,<0.001
+Region: Central East Anatolia,0.227,0.137,−0.040 to 0.495,1.66,0.0962
+Region: Southeast Anatolia,−0.310,0.134,−0.572 to −0.047,−2.31,0.0207
+Household size: 2,0.002,0.077,−0.150 to 0.153,0.02,0.981
+Household size: 3,−0.019,0.087,−0.189 to 0.151,−0.22,0.828
+Household size: 4,0.033,0.101,−0.165 to 0.232,0.33,0.742
+Household size: 5,0.285,0.123,0.043–0.527,2.31,0.0210
+Household size: 6,0.180,0.157,−0.128 to 0.489,1.14,0.253
+Household size: ≥7,0.533,0.199,0.143–0.924,2.68,0.00743
+Members aged <18 years: 1,−0.128,0.081,−0.287 to 0.031,−1.58,0.115
+Members aged <18 years: 2,−0.396,0.104,−0.600 to −0.192,−3.81,<0.001
+Members aged <18 years: 3,−0.462,0.148,−0.753 to −0.171,−3.11,0.00187
+Members aged <18 years: ≥4,−0.435,0.218,−0.861 to −0.008,−2.00,0.0459
+"Unable to afford the meal × Age, years",−0.0004,0.0020,−0.0042 to 0.0035,−0.18,0.855
+"Unable to afford the meal × Age, spline basis 1",0.006,0.024,−0.041 to 0.053,0.26,0.798
+"Unable to afford the meal × Age, spline basis 2",0.035,0.029,−0.022 to 0.092,1.21,0.227
+"Unable to afford the meal × Age, spline basis 3",0.049,0.025,−0.001 to 0.099,1.93,0.0534
+Unable to afford the meal × Sex: female,−0.014,0.035,−0.082 to 0.054,−0.40,0.686
+Unable to afford the meal × Education: Primary,−0.001,0.084,−0.165 to 0.163,−0.01,0.990
+Unable to afford the meal × Education: Lower secondary,0.027,0.111,−0.190 to 0.245,0.24,0.807
+Unable to afford the meal × Education: Upper secondary,−0.013,0.108,−0.225 to 0.199,−0.12,0.904
+Unable to afford the meal × Education: Tertiary,−0.050,0.123,−0.291 to 0.191,−0.41,0.685
+Unable to afford the meal × Income quintile: Q2,−0.135,0.128,−0.387 to 0.117,−1.05,0.293
+Unable to afford the meal × Income quintile: Q3,−0.235,0.131,−0.493 to 0.022,−1.80,0.0726
+Unable to afford the meal × Income quintile: Q4,−0.083,0.142,−0.360 to 0.195,−0.58,0.560
+Unable to afford the meal × Income quintile: Q5 (highest),0.519,0.216,0.096–0.941,2.41,0.0161
+Unable to afford the meal × Region: West Marmara,0.178,0.169,−0.153 to 0.510,1.05,0.292
+Unable to afford the meal × Region: Aegean,−0.384,0.145,−0.668 to −0.099,−2.64,0.00823
+Unable to afford the meal × Region: East Marmara,−0.355,0.160,−0.670 to −0.041,−2.21,0.0269
+Unable to afford the meal × Region: West Anatolia,−0.211,0.164,−0.532 to 0.110,−1.29,0.197
+Unable to afford the meal × Region: Mediterranean,0.072,0.156,−0.233 to 0.377,0.46,0.645
+Unable to afford the meal × Region: Central Anatolia,−0.032,0.187,−0.399 to 0.335,−0.17,0.863
+Unable to afford the meal × Region: West Black Sea,0.176,0.163,−0.144 to 0.495,1.08,0.281
+Unable to afford the meal × Region: East Black Sea,−0.537,0.211,−0.951 to −0.124,−2.55,0.0109
+Unable to afford the meal × Region: Northeast Anatolia,−0.335,0.196,−0.718 to 0.048,−1.71,0.0866
+Unable to afford the meal × Region: Central East Anatolia,−0.054,0.196,−0.439 to 0.331,−0.28,0.782
+Unable to afford the meal × Region: Southeast Anatolia,0.016,0.182,−0.340 to 0.373,0.09,0.929
+Unable to afford the meal × Household size: 2,−0.144,0.104,−0.348 to 0.060,−1.39,0.165
+Unable to afford the meal × Household size: 3,−0.062,0.126,−0.309 to 0.186,−0.49,0.625
+Unable to afford the meal × Household size: 4,−0.012,0.160,−0.326 to 0.302,−0.07,0.940
+Unable to afford the meal × Household size: 5,−0.438,0.205,−0.840 to −0.036,−2.13,0.0329
+Unable to afford the meal × Household size: 6,−0.456,0.254,−0.954 to 0.042,−1.80,0.0726
+Unable to afford the meal × Household size: ≥7,−0.863,0.323,−1.496 to −0.230,−2.67,0.00753
+Unable to afford the meal × Members aged <18 years: 1,0.074,0.132,−0.184 to 0.332,0.56,0.574
+Unable to afford the meal × Members aged <18 years: 2,0.196,0.170,−0.137 to 0.529,1.15,0.249
+Unable to afford the meal × Members aged <18 years: 3,0.450,0.232,−0.005 to 0.904,1.94,0.0527
+Unable to afford the meal × Members aged <18 years: ≥4,0.695,0.313,0.081–1.309,2.22,0.0264
+"Hypothesis 2: Fruit less than once a day (flexible model) (n = 57,899; residual df = 25,765)","","","","",""
+Intercept,1.726,0.146,1.440–2.012,11.83,<0.001
+Unable to afford the meal,0.633,0.237,0.168–1.098,2.67,0.00762
+"Age, years",−0.0089,0.0011,−0.0111 to −0.0067,−7.98,<0.001
+"Age, spline basis 1",0.026,0.014,−0.001 to 0.053,1.86,0.0626
+"Age, spline basis 2",−0.054,0.016,−0.086 to −0.022,−3.32,<0.001
+"Age, spline basis 3",−0.007,0.015,−0.037 to 0.024,−0.42,0.671
+Sex: female,−0.122,0.021,−0.163 to −0.081,−5.85,<0.001
+Education: Primary,−0.253,0.060,−0.370 to −0.136,−4.25,<0.001
+Education: Lower secondary,−0.261,0.073,−0.403 to −0.118,−3.59,<0.001
+Education: Upper secondary,−0.277,0.069,−0.413 to −0.142,−4.01,<0.001
+Education: Tertiary,−0.266,0.072,−0.406 to −0.125,−3.71,<0.001
+Income quintile: Q2,−0.224,0.098,−0.415 to −0.032,−2.29,0.0222
+Income quintile: Q3,−0.283,0.095,−0.469 to −0.097,−2.98,0.00291
+Income quintile: Q4,−0.391,0.092,−0.573 to −0.210,−4.23,<0.001
+Income quintile: Q5 (highest),−0.547,0.093,−0.728 to −0.365,−5.91,<0.001
+Region: West Marmara,0.232,0.083,0.070–0.395,2.80,0.00506
+Region: Aegean,−0.715,0.071,−0.854 to −0.575,−10.02,<0.001
+Region: East Marmara,0.328,0.078,0.176–0.480,4.22,<0.001
+Region: West Anatolia,−0.129,0.079,−0.284 to 0.025,−1.64,0.101
+Region: Mediterranean,−0.643,0.078,−0.796 to −0.490,−8.25,<0.001
+Region: Central Anatolia,−0.368,0.086,−0.537 to −0.200,−4.28,<0.001
+Region: West Black Sea,−0.385,0.080,−0.542 to −0.228,−4.81,<0.001
+Region: East Black Sea,−0.230,0.120,−0.467 to 0.006,−1.91,0.0558
+Region: Northeast Anatolia,0.097,0.099,−0.097 to 0.290,0.98,0.328
+Region: Central East Anatolia,−0.145,0.109,−0.360 to 0.069,−1.33,0.184
+Region: Southeast Anatolia,−0.547,0.101,−0.744 to −0.350,−5.44,<0.001
+Household size: 2,−0.133,0.065,−0.260 to −0.007,−2.07,0.0388
+Household size: 3,−0.118,0.071,−0.258 to 0.021,−1.66,0.0964
+Household size: 4,−0.096,0.082,−0.257 to 0.065,−1.17,0.243
+Household size: 5,0.037,0.105,−0.170 to 0.243,0.35,0.728
+Household size: 6,0.138,0.131,−0.119 to 0.394,1.05,0.292
+Household size: ≥7,0.337,0.168,0.008–0.666,2.01,0.0445
+Members aged <18 years: 1,−0.062,0.062,−0.183 to 0.060,−0.99,0.321
+Members aged <18 years: 2,−0.160,0.080,−0.317 to −0.004,−2.01,0.0444
+Members aged <18 years: 3,−0.151,0.118,−0.383 to 0.081,−1.28,0.201
+Members aged <18 years: ≥4,−0.497,0.187,−0.864 to −0.130,−2.65,0.00798
+"Unable to afford the meal × Age, years",−0.0009,0.0020,−0.0048 to 0.0030,−0.46,0.646
+"Unable to afford the meal × Age, spline basis 1",0.027,0.025,−0.022 to 0.075,1.08,0.279
+"Unable to afford the meal × Age, spline basis 2",0.020,0.029,−0.037 to 0.077,0.68,0.497
+"Unable to afford the meal × Age, spline basis 3",0.017,0.025,−0.031 to 0.066,0.70,0.484
+Unable to afford the meal × Sex: female,−0.048,0.038,−0.124 to 0.027,−1.26,0.206
+Unable to afford the meal × Education: Primary,−0.041,0.086,−0.209 to 0.127,−0.48,0.634
+Unable to afford the meal × Education: Lower secondary,0.060,0.113,−0.162 to 0.281,0.53,0.596
+Unable to afford the meal × Education: Upper secondary,−0.070,0.110,−0.286 to 0.145,−0.64,0.523
+Unable to afford the meal × Education: Tertiary,−0.304,0.124,−0.546 to −0.062,−2.46,0.0140
+Unable to afford the meal × Income quintile: Q2,0.148,0.124,−0.095 to 0.391,1.19,0.232
+Unable to afford the meal × Income quintile: Q3,0.122,0.125,−0.123 to 0.367,0.98,0.328
+Unable to afford the meal × Income quintile: Q4,0.147,0.135,−0.116 to 0.411,1.09,0.274
+Unable to afford the meal × Income quintile: Q5 (highest),0.443,0.206,0.039–0.847,2.15,0.0316
+Unable to afford the meal × Region: West Marmara,−0.242,0.165,−0.566 to 0.082,−1.47,0.143
+Unable to afford the meal × Region: Aegean,−0.303,0.140,−0.577 to −0.029,−2.17,0.0301
+Unable to afford the meal × Region: East Marmara,−0.262,0.160,−0.576 to 0.052,−1.64,0.102
+Unable to afford the meal × Region: West Anatolia,−0.152,0.157,−0.459 to 0.155,−0.97,0.333
+Unable to afford the meal × Region: Mediterranean,−0.040,0.144,−0.323 to 0.243,−0.28,0.783
+Unable to afford the meal × Region: Central Anatolia,−0.095,0.189,−0.466 to 0.275,−0.50,0.614
+Unable to afford the meal × Region: West Black Sea,−0.174,0.149,−0.465 to 0.117,−1.17,0.241
+Unable to afford the meal × Region: East Black Sea,−0.514,0.193,−0.891 to −0.137,−2.67,0.00759
+Unable to afford the meal × Region: Northeast Anatolia,0.013,0.184,−0.348 to 0.374,0.07,0.943
+Unable to afford the meal × Region: Central East Anatolia,0.297,0.207,−0.110 to 0.703,1.43,0.153
+Unable to afford the meal × Region: Southeast Anatolia,0.084,0.174,−0.258 to 0.425,0.48,0.631
+Unable to afford the meal × Household size: 2,0.041,0.097,−0.149 to 0.231,0.42,0.672
+Unable to afford the meal × Household size: 3,0.097,0.118,−0.134 to 0.329,0.83,0.409
+Unable to afford the meal × Household size: 4,0.066,0.151,−0.230 to 0.362,0.44,0.663
+Unable to afford the meal × Household size: 5,−0.057,0.191,−0.432 to 0.319,−0.30,0.767
+Unable to afford the meal × Household size: 6,−0.264,0.250,−0.755 to 0.226,−1.06,0.291
+Unable to afford the meal × Household size: ≥7,−0.272,0.334,−0.928 to 0.384,−0.81,0.416
+Unable to afford the meal × Members aged <18 years: 1,0.060,0.123,−0.181 to 0.301,0.49,0.624
+Unable to afford the meal × Members aged <18 years: 2,0.093,0.159,−0.220 to 0.405,0.58,0.562
+Unable to afford the meal × Members aged <18 years: 3,0.244,0.226,−0.198 to 0.687,1.08,0.280
+Unable to afford the meal × Members aged <18 years: ≥4,0.927,0.313,0.314–1.540,2.96,0.00305
+"Hypothesis 2: Vegetables or salad less than once a day (flexible model) (n = 57,899; residual df = 25,765)","","","","",""
+Intercept,0.909,0.145,0.626–1.192,6.29,<0.001
+Unable to afford the meal,0.395,0.223,−0.041 to 0.831,1.78,0.0758
+"Age, years",−0.0039,0.0011,−0.0061 to −0.0018,−3.55,<0.001
+"Age, spline basis 1",−0.033,0.013,−0.060 to −0.007,−2.49,0.0127
+"Age, spline basis 2",−0.020,0.016,−0.051 to 0.011,−1.26,0.208
+"Age, spline basis 3",−0.011,0.015,−0.041 to 0.019,−0.70,0.484
+Sex: female,−0.182,0.020,−0.222 to −0.143,−9.09,<0.001
+Education: Primary,−0.190,0.059,−0.305 to −0.075,−3.23,0.00125
+Education: Lower secondary,−0.229,0.072,−0.370 to −0.089,−3.20,0.00137
+Education: Upper secondary,−0.225,0.069,−0.361 to −0.090,−3.26,0.00111
+Education: Tertiary,−0.142,0.071,−0.282 to −0.002,−1.99,0.0464
+Income quintile: Q2,−0.278,0.097,−0.469 to −0.087,−2.85,0.00439
+Income quintile: Q3,−0.288,0.095,−0.474 to −0.102,−3.03,0.00241
+Income quintile: Q4,−0.418,0.093,−0.599 to −0.236,−4.51,<0.001
+Income quintile: Q5 (highest),−0.633,0.093,−0.815 to −0.451,−6.83,<0.001
+Region: West Marmara,0.429,0.084,0.264–0.594,5.11,<0.001
+Region: Aegean,−0.218,0.073,−0.362 to −0.075,−2.98,0.00290
+Region: East Marmara,0.561,0.079,0.407–0.716,7.14,<0.001
+Region: West Anatolia,0.188,0.079,0.034–0.343,2.39,0.0170
+Region: Mediterranean,−0.338,0.080,−0.495 to −0.181,−4.22,<0.001
+Region: Central Anatolia,−0.175,0.090,−0.351 to 0.001,−1.95,0.0510
+Region: West Black Sea,−0.223,0.086,−0.391 to −0.055,−2.61,0.00917
+Region: East Black Sea,0.456,0.130,0.201–0.711,3.50,<0.001
+Region: Northeast Anatolia,0.619,0.098,0.427–0.812,6.30,<0.001
+Region: Central East Anatolia,0.197,0.116,−0.031 to 0.426,1.69,0.0903
+Region: Southeast Anatolia,0.062,0.102,−0.138 to 0.263,0.61,0.541
+Household size: 2,−0.204,0.065,−0.330 to −0.077,−3.16,0.00158
+Household size: 3,−0.148,0.071,−0.288 to −0.008,−2.07,0.0381
+Household size: 4,−0.091,0.083,−0.253 to 0.072,−1.09,0.275
+Household size: 5,−0.041,0.105,−0.247 to 0.166,−0.39,0.698
+Household size: 6,0.042,0.133,−0.220 to 0.303,0.31,0.755
+Household size: ≥7,0.221,0.171,−0.113 to 0.556,1.30,0.195
+Members aged <18 years: 1,−0.064,0.064,−0.189 to 0.061,−1.01,0.314
+Members aged <18 years: 2,−0.150,0.082,−0.311 to 0.011,−1.82,0.0681
+Members aged <18 years: 3,−0.060,0.120,−0.296 to 0.176,−0.50,0.620
+Members aged <18 years: ≥4,−0.404,0.183,−0.762 to −0.045,−2.21,0.0273
+"Unable to afford the meal × Age, years",−0.0026,0.0019,−0.0063 to 0.0012,−1.34,0.180
+"Unable to afford the meal × Age, spline basis 1",0.044,0.023,−0.001 to 0.089,1.93,0.0534
+"Unable to afford the meal × Age, spline basis 2",0.030,0.029,−0.026 to 0.086,1.03,0.301
+"Unable to afford the meal × Age, spline basis 3",0.019,0.024,−0.028 to 0.067,0.79,0.430
+Unable to afford the meal × Sex: female,0.033,0.035,−0.036 to 0.103,0.95,0.343
+Unable to afford the meal × Education: Primary,0.032,0.083,−0.130 to 0.194,0.39,0.699
+Unable to afford the meal × Education: Lower secondary,0.039,0.108,−0.173 to 0.250,0.36,0.719
+Unable to afford the meal × Education: Upper secondary,−0.076,0.106,−0.283 to 0.131,−0.72,0.471
+Unable to afford the meal × Education: Tertiary,−0.211,0.120,−0.445 to 0.024,−1.76,0.0782
+Unable to afford the meal × Income quintile: Q2,0.105,0.123,−0.135 to 0.345,0.86,0.392
+Unable to afford the meal × Income quintile: Q3,0.083,0.125,−0.161 to 0.328,0.67,0.504
+Unable to afford the meal × Income quintile: Q4,0.119,0.134,−0.144 to 0.382,0.89,0.374
+Unable to afford the meal × Income quintile: Q5 (highest),0.562,0.202,0.166–0.959,2.78,0.00542
+Unable to afford the meal × Region: West Marmara,−0.401,0.150,−0.696 to −0.107,−2.67,0.00760
+Unable to afford the meal × Region: Aegean,−0.131,0.133,−0.391 to 0.129,−0.99,0.323
+Unable to afford the meal × Region: East Marmara,−0.269,0.150,−0.563 to 0.024,−1.80,0.0719
+Unable to afford the meal × Region: West Anatolia,0.018,0.149,−0.273 to 0.310,0.12,0.902
+Unable to afford the meal × Region: Mediterranean,0.237,0.136,−0.030 to 0.503,1.74,0.0815
+Unable to afford the meal × Region: Central Anatolia,−0.031,0.165,−0.354 to 0.292,−0.19,0.852
+Unable to afford the meal × Region: West Black Sea,−0.111,0.145,−0.395 to 0.172,−0.77,0.442
+Unable to afford the meal × Region: East Black Sea,−0.227,0.196,−0.611 to 0.156,−1.16,0.245
+Unable to afford the meal × Region: Northeast Anatolia,−0.058,0.198,−0.445 to 0.329,−0.29,0.769
+Unable to afford the meal × Region: Central East Anatolia,0.562,0.192,0.185–0.938,2.93,0.00344
+Unable to afford the meal × Region: Southeast Anatolia,0.344,0.164,0.022–0.667,2.09,0.0363
+Unable to afford the meal × Household size: 2,0.124,0.095,−0.062 to 0.310,1.31,0.191
+Unable to afford the meal × Household size: 3,0.021,0.116,−0.207 to 0.249,0.18,0.860
+Unable to afford the meal × Household size: 4,0.109,0.152,−0.188 to 0.406,0.72,0.473
+Unable to afford the meal × Household size: 5,0.015,0.188,−0.354 to 0.383,0.08,0.938
+Unable to afford the meal × Household size: 6,−0.282,0.254,−0.779 to 0.216,−1.11,0.268
+Unable to afford the meal × Household size: ≥7,−0.433,0.323,−1.066 to 0.200,−1.34,0.180
+Unable to afford the meal × Members aged <18 years: 1,0.078,0.122,−0.161 to 0.318,0.64,0.521
+Unable to afford the meal × Members aged <18 years: 2,0.025,0.160,−0.288 to 0.338,0.16,0.875
+Unable to afford the meal × Members aged <18 years: 3,0.140,0.221,−0.293 to 0.572,0.63,0.527
+Unable to afford the meal × Members aged <18 years: ≥4,0.853,0.306,0.253–1.452,2.79,0.00532
+"Severity of activity limitation (exploratory): base model (n = 16,362; residual df = 16,323)","","","","",""
+Intercept,−1.749,0.300,−2.338 to −1.160,−5.82,<0.001
+Unable to afford the meal,0.643,0.143,0.363–0.924,4.49,<0.001
+"Most severe limitation: limited, not severely",0.251,0.118,0.020–0.483,2.13,0.0334
+Most severe limitation: severely limited,1.075,0.150,0.781–1.369,7.17,<0.001
+"Age of the reference person, years",−0.0136,0.0034,−0.0203 to −0.0068,−3.95,<0.001
+Reference person: female,0.182,0.077,0.031–0.333,2.37,0.0179
+Highest education in the household: Primary,−0.124,0.140,−0.399 to 0.151,−0.89,0.375
+Highest education in the household: Lower secondary,0.022,0.174,−0.319 to 0.364,0.13,0.899
+Highest education in the household: Upper secondary,0.299,0.153,−0.001 to 0.598,1.95,0.0507
+Highest education in the household: Tertiary,0.417,0.163,0.097–0.736,2.55,0.0106
+Income quintile: Q2,−0.296,0.098,−0.488 to −0.103,−3.01,0.00263
+Income quintile: Q3,−0.305,0.109,−0.518 to −0.092,−2.80,0.00508
+Income quintile: Q4,−0.227,0.118,−0.458 to 0.005,−1.92,0.0548
+Income quintile: Q5 (highest),−0.080,0.135,−0.344 to 0.184,−0.59,0.553
+Region: West Marmara,0.030,0.128,−0.221 to 0.281,0.24,0.813
+Region: Aegean,−1.300,0.145,−1.585 to −1.016,−8.96,<0.001
+Region: East Marmara,−0.443,0.126,−0.690 to −0.195,−3.50,<0.001
+Region: West Anatolia,−1.136,0.155,−1.441 to −0.832,−7.32,<0.001
+Region: Mediterranean,−0.948,0.130,−1.202 to −0.694,−7.32,<0.001
+Region: Central Anatolia,−0.084,0.136,−0.350 to 0.183,−0.62,0.538
+Region: West Black Sea,−0.091,0.115,−0.316 to 0.134,−0.79,0.429
+Region: East Black Sea,−1.183,0.194,−1.563 to −0.802,−6.09,<0.001
+Region: Northeast Anatolia,−0.880,0.151,−1.176 to −0.583,−5.82,<0.001
+Region: Central East Anatolia,−0.863,0.159,−1.174 to −0.552,−5.44,<0.001
+Region: Southeast Anatolia,−1.370,0.158,−1.680 to −1.060,−8.67,<0.001
+Adults: 2,0.049,0.119,−0.184 to 0.281,0.41,0.682
+Adults: 3,−0.131,0.137,−0.398 to 0.137,−0.96,0.339
+Adults: 4,−0.561,0.184,−0.922 to −0.201,−3.05,0.00226
+Adults: ≥5,−0.604,0.243,−1.079 to −0.128,−2.49,0.0128
+Members aged <18 years: 1,0.206,0.098,0.014–0.399,2.10,0.0358
+Members aged <18 years: 2,0.061,0.119,−0.173 to 0.295,0.51,0.608
+Members aged <18 years: 3,0.074,0.171,−0.261 to 0.408,0.43,0.665
+Members aged <18 years: ≥4,0.375,0.215,−0.046 to 0.796,1.75,0.0810
+Members aged ≥65 years: 1,−0.071,0.101,−0.269 to 0.127,−0.71,0.480
+Members aged ≥65 years: ≥2,−0.017,0.143,−0.298 to 0.264,−0.12,0.904
+Adults with chronic illness: 2,0.223,0.080,0.066–0.381,2.78,0.00551
+Adults with chronic illness: ≥3,0.413,0.164,0.091–0.735,2.51,0.0119
+"Unable to afford the meal × Most severe limitation: limited, not severely",0.188,0.164,−0.133 to 0.509,1.15,0.252
+Unable to afford the meal × Most severe limitation: severely limited,0.067,0.194,−0.313 to 0.446,0.34,0.730
+"Severity of activity limitation (exploratory): health-need model (n = 16,362; residual df = 16,319)","","","","",""
+Intercept,−1.827,0.300,−2.415 to −1.239,−6.09,<0.001
+Unable to afford the meal,0.666,0.144,0.385–0.948,4.64,<0.001
+"Most severe limitation: limited, not severely",0.155,0.120,−0.081 to 0.390,1.29,0.198
+Most severe limitation: severely limited,0.722,0.164,0.399–1.044,4.39,<0.001
+"Age of the reference person, years",−0.0143,0.0034,−0.0210 to −0.0077,−4.23,<0.001
+Reference person: female,0.151,0.077,−0.001 to 0.302,1.95,0.0509
+Highest education in the household: Primary,−0.095,0.141,−0.372 to 0.182,−0.67,0.502
+Highest education in the household: Lower secondary,0.055,0.176,−0.289 to 0.399,0.31,0.754
+Highest education in the household: Upper secondary,0.375,0.154,0.072–0.677,2.43,0.0151
+Highest education in the household: Tertiary,0.505,0.164,0.182–0.827,3.07,0.00215
+Income quintile: Q2,−0.274,0.099,−0.468 to −0.080,−2.77,0.00567
+Income quintile: Q3,−0.276,0.110,−0.491 to −0.061,−2.52,0.0118
+Income quintile: Q4,−0.180,0.119,−0.413 to 0.053,−1.52,0.129
+Income quintile: Q5 (highest),−0.030,0.136,−0.296 to 0.236,−0.22,0.826
+Region: West Marmara,0.058,0.129,−0.195 to 0.311,0.45,0.653
+Region: Aegean,−1.233,0.147,−1.521 to −0.946,−8.41,<0.001
+Region: East Marmara,−0.374,0.129,−0.626 to −0.121,−2.90,0.00371
+Region: West Anatolia,−1.106,0.156,−1.412 to −0.799,−7.08,<0.001
+Region: Mediterranean,−0.922,0.131,−1.178 to −0.665,−7.04,<0.001
+Region: Central Anatolia,−0.057,0.137,−0.325 to 0.211,−0.42,0.677
+Region: West Black Sea,−0.072,0.116,−0.298 to 0.155,−0.62,0.535
+Region: East Black Sea,−1.162,0.195,−1.545 to −0.779,−5.95,<0.001
+Region: Northeast Anatolia,−0.844,0.153,−1.144 to −0.544,−5.51,<0.001
+Region: Central East Anatolia,−0.801,0.160,−1.114 to −0.488,−5.01,<0.001
+Region: Southeast Anatolia,−1.325,0.161,−1.640 to −1.010,−8.24,<0.001
+Adults: 2,0.018,0.119,−0.215 to 0.251,0.15,0.881
+Adults: 3,−0.208,0.137,−0.477 to 0.060,−1.52,0.128
+Adults: 4,−0.635,0.186,−0.999 to −0.271,−3.42,<0.001
+Adults: ≥5,−0.708,0.244,−1.186 to −0.230,−2.90,0.00371
+Members aged <18 years: 1,0.211,0.098,0.018–0.404,2.15,0.0317
+Members aged <18 years: 2,0.092,0.120,−0.142 to 0.327,0.77,0.440
+Members aged <18 years: 3,0.096,0.171,−0.239 to 0.430,0.56,0.575
+Members aged <18 years: ≥4,0.391,0.216,−0.032 to 0.814,1.81,0.0698
+Members aged ≥65 years: 1,−0.161,0.102,−0.360 to 0.039,−1.58,0.115
+Members aged ≥65 years: ≥2,−0.099,0.144,−0.382 to 0.183,−0.69,0.490
+Adults with chronic illness: 2,0.182,0.082,0.021–0.343,2.22,0.0263
+Adults with chronic illness: ≥3,0.329,0.168,0.001–0.658,1.97,0.0493
+Adults with functional difficulty (WG-SS): 1,0.468,0.088,0.295–0.640,5.31,<0.001
+Adults with functional difficulty (WG-SS): ≥2,0.577,0.153,0.277–0.877,3.77,<0.001
+Adults in bad or very bad health: 1,0.298,0.097,0.109–0.487,3.09,0.00201
+Adults in bad or very bad health: ≥2,0.221,0.161,−0.095 to 0.538,1.37,0.171
+"Unable to afford the meal × Most severe limitation: limited, not severely",0.149,0.165,−0.174 to 0.472,0.91,0.365
+Unable to afford the meal × Most severe limitation: severely limited,−0.004,0.195,−0.387 to 0.379,−0.02,0.983
+"Survey-weighted logistic regression (quasibinomial); B, log odds ratio; SE and t from the design-based (linearization) variance with household clusters for adult models; 95% CI = B ± t-quantile × SE with the residual degrees of freedom. Reported estimates in the other tables are standardized prevalences and differences derived from these models with bootstrap intervals."
+"Reference categories: able to afford; no adult with chronic illness; income quintile 1; region TR1 (Istanbul); the lowest category of each count; for severity, not limited. Spline terms of age are basis coefficients without separate interpretation. Decimals follow the size of the SE (at least three)."
+"Archer–Lemeshow tests gave p = 0.298 for the household burden model and 0.0741 to 0.855 for the consumption models."
+"Strata and primary sampling units are not released with the data; intervals account for household clustering only and may be too narrow."
+"Abbreviations: df, degrees of freedom; SE, standard error; WG-SS, Washington Group Short Set on Functioning."

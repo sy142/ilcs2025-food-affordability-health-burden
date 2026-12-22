@@ -1,0 +1,15 @@
+﻿Activity limitation,n able / unable,Events able / unable,"Base model Able, %","Base model Unable, %","Base model Difference, pp",Base model SE,Base model 95% CI,Base model p,Base model PR (95% CI),"Health-need model Difference, pp",Health-need model SE,Health-need model 95% CI,Health-need model p,Health-need model PR (95% CI)
+Not limited,3159 / 1759,167 / 158,5.1,9.0,4.0,0.94,2.2–5.8,<0.001,1.79 (1.38–2.29),4.5,1.03,2.6–6.5,<0.001,1.81 (1.41–2.30)
+"Limited, not severely",4877 / 4080,296 / 479,6.4,13.1,6.8,0.89,5.1–8.5,<0.001,2.06 (1.73–2.47),6.6,0.89,4.9–8.4,<0.001,2.02 (1.70–2.43)
+Severely limited,1142 / 1345,126 / 272,13.1,22.6,9.5,1.90,5.8–13.2,<0.001,1.73 (1.39–2.17),7.5,1.66,4.2–10.7,<0.001,1.71 (1.35–2.17)
+Contrast,"","","","","Difference, pp",SE,95% CI,p,Holm p,"Difference, pp",SE,95% CI,p,Holm p
+"Limited, not severely minus not limited","","","","",2.8,1.16,0.5–5.1,0.0168,0.0336,2.1,1.23,−0.4 to 4.4,0.0903,0.271
+Severely limited minus not limited,"","","","",5.5,2.04,1.6–9.5,0.00647,0.0194,3.0,1.89,−0.7 to 6.6,0.117,0.271
+"Severely limited minus limited, not severely","","","","",2.8,1.99,−1.2 to 6.7,0.165,0.165,0.9,1.77,−2.6 to 4.4,0.620,0.620
+Joint test,"","","","",χ²,df,"",p,"",χ²,df,"",p,""
+Equal differences at the three levels,"","","","",9.97,2,"",0.00683,"",3.76,2,"",0.152,""
+"Exploratory; n = 16,362 households. Activity limitation: most severe level reported by the adults with chronic illness. Standardized prevalences by g-computation from survey-weighted logistic regression with affordability × activity limitation (weight HB040). Base model: age and sex of the reference person, highest education of adults, income quintile, region, numbers of adults, members aged <18 and ≥65 years and adults with chronic illness. Health-need model: adds the numbers of adults with functional difficulty (WG-SS) and with bad or very bad self-rated health."
+"The health-need indicators overlap with the level of activity limitation (weighted share of households with an adult in bad or very bad self-rated health: 0.6% among those not limited, 73.0% among those severely limited); the health-need model answers a different question and is not a test of a separate effect of activity limitation."
+"SE, standard deviation of 4000 household-level bootstrap replicates; 95% CI, percentile interval; p, two-sided Wald test with the bootstrap SE. Joint test: Wald χ² of the two contrasts with the bootstrap covariance. Holm p: adjustment over the three pairwise contrasts within each model. Differences were computed from unrounded values. n and events unweighted."
+"Strata and primary sampling units are not released with the data; intervals account for household clustering only and may be too narrow."
+"Abbreviations: df, degrees of freedom; pp, percentage points; PR, prevalence ratio; SE, standard error; WG-SS, Washington Group Short Set on Functioning."

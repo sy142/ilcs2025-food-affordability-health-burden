@@ -1,0 +1,8 @@
+analiz,tekrar,test,chi2,df,p,B_gecerli
+D1_bilesen_ilac,ana,ilac.D1_D0 = ilac.D2_D0,14.8114688429402,2,0.000607757611081983,4000
+D1_bilesen_tibbi,ana,tibbi.D1_D0 = tibbi.D2_D0,11.2084131650836,2,0.00368234101917496,4000
+D1_bilesen_fark,ana,fark.D1_D0 = fark.D2_D0,4.74296000299286,2,0.0933424769930891,4000
+D2_tam_kayit,ana,temel.D1_D0 = temel.D2_D0,10.4690465268329,2,0.00532936458135645,4000
+D3_tek_kronik,ana,temel.D1_D0 = temel.D2_D0,7.72744678890499,2,0.0209897009092631,4000
+D5_harcama_var,ana,temel.D1_D0 = temel.D2_D0,9.97295219934524,2,0.0068296892811822,4000
+D4_ortak_destek,ana,temel.D1_D0 = temel.D2_D0,11.195522914624,2,0.00370615081431725,4000

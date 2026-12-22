@@ -1,0 +1,35 @@
+﻿Group,n able / unable,"Able to afford, %","Unable to afford, %","Difference, pp",SE,95% CI,p,PR (95% CI)
+Main model of Hypothesis 1 and burden components,"","","","","","","",""
+"Heavy medical or medicine burden, all households","15,771 / 10,064",5.9,11.8,5.9,0.57,4.8–7.1,<0.001,2.01 (1.78–2.27)
+"Medical care heavy burden, all households","15,771 / 10,064",4.5,9.1,4.7,0.51,3.7–5.7,<0.001,2.05 (1.78–2.35)
+Medical care heavy burden: no adult with chronic illness,6593 / 2880,3.4,8.1,4.7,0.79,3.3–6.3,<0.001,""
+Medical care heavy burden: adult with chronic illness,9178 / 7184,5.0,9.7,4.6,0.60,3.5–5.9,<0.001,""
+Medical care heavy burden: additive interaction Δ,"","","",−0.08,0.914,−1.85 to 1.68,0.927,""
+"Medicine heavy burden, all households","15,771 / 10,064",3.4,8.1,4.7,0.48,3.8–5.7,<0.001,2.41 (2.05–2.82)
+Medicine heavy burden: no adult with chronic illness,6593 / 2880,2.7,6.6,3.9,0.69,2.5–5.3,<0.001,""
+Medicine heavy burden: adult with chronic illness,9178 / 7184,3.7,8.9,5.2,0.58,4.1–6.4,<0.001,""
+Medicine heavy burden: additive interaction Δ,"","","",1.32,0.834,−0.33 to 2.90,0.113,""
+Heavy medical or medicine burden by equivalized income quintile (exploratory),"","","","","","","",""
+"All households, model with income interaction","15,771 / 10,064",5.8,11.3,5.5,0.72,4.2–7.0,<0.001,1.96 (1.71–2.26)
+Q1 (lowest),1302 / 3710,5.6,12.8,7.2,1.02,5.1–9.1,<0.001,2.29 (1.74–3.15)
+Q2,2248 / 2961,5.1,9.6,4.5,0.83,2.9–6.2,<0.001,1.88 (1.49–2.44)
+Q3,3011 / 2072,5.2,10.6,5.4,0.92,3.6–7.3,<0.001,2.04 (1.62–2.58)
+Q4,4067 / 1098,5.8,11.9,6.2,1.24,3.8–8.7,<0.001,2.07 (1.61–2.63)
+Q5 (highest),5143 / 223,7.0,11.8†,4.8,2.41,0.4–10.0,0.0469,1.69 (1.06–2.47)
+Linear trend in the difference per quintile,"","","",−0.32,0.545,−1.33 to 0.79,0.557,""
+Homogeneity of the differences across quintiles,"","","",χ² = 4.70,df = 4,"",0.319,""
+Heavy medicine burden by equivalized income quintile (exploratory),"","","","","","","",""
+"All households, model with income interaction","15,771 / 10,064",3.3,8.1,4.7,0.60,3.6–6.0,<0.001,2.43 (2.03–2.91)
+Q1 (lowest),1302 / 3710,3.5†,9.8,6.3,0.86,4.6–8.0,<0.001,2.79 (1.98–4.25)
+Q2,2248 / 2961,3.4,6.9,3.5,0.72,2.2–5.0,<0.001,2.06 (1.55–2.89)
+Q3,3011 / 2072,3.2,7.5,4.3,0.77,2.9–5.9,<0.001,2.36 (1.77–3.21)
+Q4,4067 / 1098,3.1,8.1,5.0,1.03,3.1–7.1,<0.001,2.61 (1.91–3.52)
+Q5 (highest),5143 / 223,3.5,8.3†,4.8,1.99,1.3–9.2,0.0156,2.37 (1.36–3.78)
+Linear trend in the difference per quintile,"","","",−0.15,0.447,−0.98 to 0.78,0.729,""
+Homogeneity of the differences across quintiles,"","","",χ² = 6.58,df = 4,"",0.160,""
+"First block: main model of Hypothesis 1 (core and need covariates, weight HB040); each component is analyzed as a separate outcome with the same model. Δ = p11 − p10 − p01 + p00 (first subscript affordability, second chronic illness)."
+"Income-quintile blocks: exploratory analysis; no adjustment for multiplicity. Affordability × income quintile with the household main-model covariates, standardized to the households of each quintile (weight HB040). The fourth and fifth quintiles are merged when any quintile has fewer than 20 events among households unable to afford the meal. Homogeneity: Wald χ² of equal differences across quintiles with the bootstrap covariance."
+"SE, 95% CI and p refer to the difference. SE, standard deviation of household-level bootstrap replicates (4000 for the heavy medical or medicine burden of the first row, 2000 otherwise); 95% CI, percentile interval; p, two-sided Wald test with the bootstrap SE."
+"Strata and primary sampling units are not released with the data; intervals account for household clustering only and may be too narrow."
+"† 20–50 events or observations in the cell; cells with fewer than 20 are not shown."
+"Abbreviations: df, degrees of freedom; pp, percentage points; PR, prevalence ratio; SE, standard error."

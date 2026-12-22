@@ -1,0 +1,41 @@
+﻿Model,Candidate,Estimate before,Estimate after,PR before,PR after,"SE change, %",Wald p
+"H2: Meat, chicken or fish less than once a week",Chronic illness,24.13,24.04,1.95,1.94,0.1,0.0431
+"H2: Meat, chicken or fish less than once a week",Activity limitation (GALI),24.13,23.79,1.95,1.93,0.1,<0.001
+"H2: Meat, chicken or fish less than once a week",Marital status,24.13,23.96,1.95,1.94,0.2,<0.001
+"H2: Meat, chicken or fish less than once a week",Current activity status,24.13,23.85,1.95,1.93,−0.2,<0.001
+"H2: Meat, chicken or fish less than once a week",Tenure status,24.13,24.04,1.95,1.94,−0.1,0.188
+"H2: Meat, chicken or fish less than once a week",Household type,24.13,23.95,1.95,1.94,0.1,0.00177
+"H2: Meat, chicken or fish less than once a week",Functional difficulty (WG-SS),24.13,23.98,1.95,1.94,0.0,<0.001
+"H2: Meat, chicken or fish less than once a week",Self-rated health,24.13,23.76,1.95,1.93,0.3,<0.001
+H2: Fruit less than once a day,Chronic illness,12.60,12.50,1.21,1.21,0.1,0.00407
+H2: Fruit less than once a day,Activity limitation (GALI),12.60,12.29,1.21,1.21,0.1,<0.001
+H2: Fruit less than once a day,Marital status,12.60,12.51,1.21,1.21,0.2,0.00543
+H2: Fruit less than once a day,Current activity status,12.60,12.47,1.21,1.21,0.1,0.00639
+H2: Fruit less than once a day,Tenure status,12.60,12.43,1.21,1.21,−0.1,<0.001
+H2: Fruit less than once a day,Household type,12.60,12.44,1.21,1.21,0.3,<0.001
+H2: Fruit less than once a day,Functional difficulty (WG-SS),12.60,12.49,1.21,1.21,0.1,<0.001
+H2: Fruit less than once a day,Self-rated health,12.60,12.28,1.21,1.21,0.3,<0.001
+H2: Vegetables or salad less than once a day,Chronic illness,10.58,10.62,1.21,1.21,0.1,0.306
+H2: Vegetables or salad less than once a day,Activity limitation (GALI),10.58,10.41,1.21,1.20,0.2,<0.001
+H2: Vegetables or salad less than once a day,Marital status,10.58,10.51,1.21,1.21,0.2,0.0245
+H2: Vegetables or salad less than once a day,Current activity status,10.58,10.56,1.21,1.21,0.0,0.358
+H2: Vegetables or salad less than once a day,Tenure status,10.58,10.45,1.21,1.20,−0.1,0.0157
+H2: Vegetables or salad less than once a day,Household type,10.58,10.46,1.21,1.20,0.1,0.00962
+H2: Vegetables or salad less than once a day,Functional difficulty (WG-SS),10.58,10.51,1.21,1.21,0.1,0.0160
+H2: Vegetables or salad less than once a day,Self-rated health,10.58,10.44,1.21,1.20,0.3,<0.001
+"H1: households, Δ",Number of employed adults,0.76,0.63,2.01,1.99,−0.2,<0.001
+"H1: households, Δ",Tenure status,0.76,0.78,2.01,2.00,−0.6,0.00332
+"H1: households, Δ",Household type,0.76,0.87,2.01,2.02,0.2,0.120
+"H1: households, Δ",Marital status of the reference person,0.76,0.78,2.01,2.00,−0.1,0.0890
+"H1: households, Δ",Number of adults with functional difficulty (WG-SS)*,0.76,0.50,2.01,1.97,−0.8,<0.001
+"H1: households, Δ",Number of adults with bad self-rated health*,0.76,0.49,2.01,1.99,0.3,<0.001
+"H1: households, Δ","Both counts above, added jointly*",0.76,0.34,2.01,1.96,−0.5,""
+"H1: adults, Δ",Self-rated health*,0.16,−1.47,2.13,2.10,−0.3,<0.001
+"H1: adults, Δ",Marital status,0.16,0.17,2.13,2.13,0.1,0.249
+"H1: adults, Δ",Current activity status,0.16,0.22,2.13,2.11,−1.2,0.00269
+"H1: adults, Δ",Tenure status,0.16,0.16,2.13,2.13,−0.3,<0.001
+"H1: adults, Δ",Household type,0.16,0.20,2.13,2.12,−0.3,0.598
+"H1: adults, Δ",Functional difficulty (WG-SS),0.16,−0.09,2.13,2.11,−0.2,<0.001
+"Each candidate was added one at a time to the core (+ need) model. Estimate: standardized prevalence difference in percentage points (Hypothesis 2) or additive interaction Δ (Hypothesis 1); PR, standardized prevalence ratio of affordability. Inclusion rule: change in the difference ≥0.5 pp (Hypothesis 2) or in Δ ≥0.25 pp (Hypothesis 1), or relative change in PR ≥10%; candidates with design-based Wald p < 0.05 could also enter if they reduced the standard error by >5%."
+"* Met the inclusion rule; changes are judged on unrounded estimates."
+"Abbreviations: GALI, Global Activity Limitation Indicator; pp, percentage points; SE, standard error; WG-SS, Washington Group Short Set on Functioning."

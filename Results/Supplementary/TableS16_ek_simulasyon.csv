@@ -1,0 +1,61 @@
+﻿Level,True Δ,Response bias,ICC,Estimator,R,Bias,Empirical SE,Model SE / empirical SE,Coverage,Coverage MCSE,Rejection rate,Rejection MCSE,Product-term rejection
+Households,0.0,Multiplicative bias (×1.3),"",Main-effects logistic (main estimator of Hypothesis 1),2000,0.55,1.14,1.00,0.922,0.006,0.078,0.006,0.412
+Households,0.0,Multiplicative bias (×1.3),"",Flexible logistic,2000,0.84,1.46,0.98,0.901,0.007,0.100,0.007,0.189
+Households,0.0,Multiplicative bias (×1.3),"",Linear probability,2000,0.74,1.00,1.00,0.887,0.007,0.113,0.007,0.113
+Households,0.0,Additive bias (false positives 0.02),"",Main-effects logistic (main estimator of Hypothesis 1),2000,−0.24,1.09,1.00,0.951,0.005,0.050,0.005,0.577
+Households,0.0,Additive bias (false positives 0.02),"",Flexible logistic,2000,0.12,1.36,1.02,0.957,0.005,0.043,0.005,0.270
+Households,0.0,Additive bias (false positives 0.02),"",Linear probability,2000,−0.11,0.97,1.00,0.952,0.005,0.048,0.005,0.048
+Households,0.0,No bias,"",Main-effects logistic (main estimator of Hypothesis 1),2000,−0.14,1.00,1.01,0.949,0.005,0.051,0.005,0.415
+Households,0.0,No bias,"",Flexible logistic,2000,0.09,1.33,0.98,0.939,0.005,0.061,0.005,0.211
+Households,0.0,No bias,"",Linear probability,2000,−0.07,0.91,1.01,0.955,0.005,0.046,0.005,0.046
+Households,1.0,Multiplicative bias (×1.3),"",Main-effects logistic (main estimator of Hypothesis 1),1000,0.94,1.14,1.01,0.868,0.011,0.392,0.015,0.153
+Households,1.0,Multiplicative bias (×1.3),"",Flexible logistic,1000,1.22,1.43,1.01,0.870,0.011,0.341,0.015,0.071
+Households,1.0,Multiplicative bias (×1.3),"",Linear probability,1000,1.04,1.01,1.01,0.816,0.012,0.506,0.016,0.506
+Households,1.0,Additive bias (false positives 0.02),"",Main-effects logistic (main estimator of Hypothesis 1),1000,−0.24,1.11,0.99,0.943,0.007,0.110,0.010,0.327
+Households,1.0,Additive bias (false positives 0.02),"",Flexible logistic,1000,0.15,1.38,1.00,0.946,0.007,0.135,0.011,0.128
+Households,1.0,Additive bias (false positives 0.02),"",Linear probability,1000,−0.14,0.99,0.99,0.945,0.007,0.149,0.011,0.149
+Households,1.0,No bias,"",Main-effects logistic (main estimator of Hypothesis 1),1000,−0.17,1.02,1.01,0.952,0.007,0.126,0.010,0.202
+Households,1.0,No bias,"",Flexible logistic,1000,0.13,1.34,0.99,0.941,0.007,0.147,0.011,0.094
+Households,1.0,No bias,"",Linear probability,1000,−0.13,0.93,1.00,0.947,0.007,0.160,0.012,0.160
+Households,2.0,Multiplicative bias (×1.3),"",Main-effects logistic (main estimator of Hypothesis 1),1000,1.31,1.20,0.97,0.772,0.013,0.805,0.013,0.049
+Households,2.0,Multiplicative bias (×1.3),"",Flexible logistic,1000,1.59,1.49,0.97,0.798,0.013,0.699,0.015,0.064
+Households,2.0,Multiplicative bias (×1.3),"",Linear probability,1000,1.39,1.05,0.98,0.715,0.014,0.903,0.009,0.903
+Households,2.0,Additive bias (false positives 0.02),"",Main-effects logistic (main estimator of Hypothesis 1),1000,−0.22,1.15,0.96,0.944,0.007,0.381,0.015,0.140
+Households,2.0,Additive bias (false positives 0.02),"",Flexible logistic,1000,0.10,1.46,0.96,0.934,0.008,0.352,0.015,0.079
+Households,2.0,Additive bias (false positives 0.02),"",Linear probability,1000,−0.15,1.04,0.95,0.938,0.008,0.476,0.016,0.476
+Households,2.0,No bias,"",Main-effects logistic (main estimator of Hypothesis 1),1000,−0.06,1.02,1.02,0.959,0.006,0.478,0.016,0.053
+Households,2.0,No bias,"",Flexible logistic,1000,0.19,1.33,1.00,0.940,0.008,0.397,0.015,0.051
+Households,2.0,No bias,"",Linear probability,1000,−0.08,0.91,1.03,0.961,0.006,0.549,0.016,0.549
+Households,3.0,Multiplicative bias (×1.3),"",Main-effects logistic (main estimator of Hypothesis 1),1000,1.59,1.20,0.98,0.708,0.014,0.967,0.006,0.077
+Households,3.0,Multiplicative bias (×1.3),"",Flexible logistic,1000,1.87,1.47,0.99,0.736,0.014,0.909,0.009,0.100
+Households,3.0,Multiplicative bias (×1.3),"",Linear probability,1000,1.63,1.06,0.98,0.630,0.015,0.991,0.003,0.991
+Households,3.0,Additive bias (false positives 0.02),"",Main-effects logistic (main estimator of Hypothesis 1),1000,−0.21,1.10,1.02,0.951,0.007,0.700,0.014,0.043
+Households,3.0,Additive bias (false positives 0.02),"",Flexible logistic,1000,0.11,1.38,1.02,0.949,0.007,0.598,0.016,0.052
+Households,3.0,Additive bias (false positives 0.02),"",Linear probability,1000,−0.20,0.97,1.03,0.951,0.007,0.800,0.013,0.800
+Households,3.0,No bias,"",Main-effects logistic (main estimator of Hypothesis 1),1000,−0.02,1.04,1.01,0.957,0.006,0.782,0.013,0.062
+Households,3.0,No bias,"",Flexible logistic,1000,0.19,1.33,1.00,0.954,0.007,0.663,0.015,0.073
+Households,3.0,No bias,"",Linear probability,1000,−0.07,0.94,1.01,0.961,0.006,0.869,0.011,0.869
+Households,4.0,Multiplicative bias (×1.3),"",Main-effects logistic (main estimator of Hypothesis 1),1000,2.01,1.20,0.99,0.591,0.016,0.997,0.002,0.282
+Households,4.0,Multiplicative bias (×1.3),"",Flexible logistic,1000,2.35,1.46,1.01,0.636,0.015,0.988,0.003,0.237
+Households,4.0,Multiplicative bias (×1.3),"",Linear probability,1000,2.01,1.05,0.99,0.527,0.016,1.000,0.000,1.000
+Households,4.0,Additive bias (false positives 0.02),"",Main-effects logistic (main estimator of Hypothesis 1),1000,−0.23,1.10,1.03,0.946,0.007,0.910,0.009,0.053
+Households,4.0,Additive bias (false positives 0.02),"",Flexible logistic,1000,0.07,1.42,0.99,0.951,0.007,0.825,0.012,0.084
+Households,4.0,Additive bias (false positives 0.02),"",Linear probability,1000,−0.25,0.98,1.02,0.946,0.007,0.958,0.006,0.958
+Households,4.0,No bias,"",Main-effects logistic (main estimator of Hypothesis 1),1000,0.01,1.08,0.99,0.950,0.007,0.953,0.007,0.164
+Households,4.0,No bias,"",Flexible logistic,1000,0.26,1.35,0.99,0.939,0.008,0.884,0.010,0.157
+Households,4.0,No bias,"",Linear probability,1000,−0.06,0.96,0.99,0.949,0.007,0.983,0.004,0.983
+Adults,0.0,No bias,0.3,Household-clustered SE,2000,−0.04,0.72,1.01,0.960,0.004,0.040,0.004,0.588
+Adults,0.0,No bias,0.3,SE ignoring clustering,2000,−0.04,0.72,1.00,0.958,0.005,0.043,0.005,""
+Adults,0.0,No bias,0.6,Household-clustered SE,2000,−0.06,0.74,0.99,0.947,0.005,0.053,0.005,0.582
+Adults,0.0,No bias,0.6,SE ignoring clustering,2000,−0.06,0.74,0.96,0.940,0.005,0.061,0.005,""
+Adults,2.0,No bias,0.3,Household-clustered SE,1000,0.09,0.74,1.01,0.955,0.007,0.789,0.013,0.050
+Adults,2.0,No bias,0.3,SE ignoring clustering,1000,0.09,0.74,1.00,0.948,0.007,0.801,0.013,""
+Adults,2.0,No bias,0.6,Household-clustered SE,1000,0.10,0.76,1.01,0.958,0.006,0.778,0.013,0.044
+Adults,2.0,No bias,0.6,SE ignoring clustering,1000,0.10,0.76,0.98,0.949,0.007,0.793,0.013,""
+Households (bootstrap),0.0,No bias,"","Main-effects, delta-method CI",200,−0.17,1.05,0.97,0.955,0.015,0.045,0.015,""
+Households (bootstrap),0.0,No bias,"","Main-effects, percentile bootstrap CI",200,−0.17,1.05,0.97,0.945,0.016,0.055,0.016,""
+Households (bootstrap),2.0,No bias,"","Main-effects, delta-method CI",200,−0.15,0.98,1.06,0.965,0.013,0.440,0.035,""
+Households (bootstrap),2.0,No bias,"","Main-effects, percentile bootstrap CI",200,−0.15,0.98,1.06,0.965,0.013,0.485,0.035,""
+"Outcome generated on the additive scale on the real 2025 data (covariates, exposure, modifier and weights fixed): p = baseline + βA·A + βC·C + Δ·A·C, truncated to [0.005, 0.95]. Bias and SE in percentage points; coverage of nominal 95% intervals; rejection rate of two-sided 5% tests (type I error when Δ = 0, power otherwise); product-term rejection: Wald test of the logistic product term (or of the LPM product term). Adult scenarios induce household dependence via a Gaussian copula with latent intraclass correlation (ICC). Replicates: 2000 (Δ = 0), 1000 otherwise; bootstrap rows 200 data sets × 200 replicates."
+"MCSE, Monte Carlo standard error. Decision rules differ between the simulation and the result tables: in the simulation a test rejects when |Δ/SE| > 1.96 with the model SE of the row (delta method or clustered sandwich), and bootstrap rows reject when the percentile 95% interval excludes 0; in the result tables p is a Wald test with the bootstrap SE, shown next to the percentile 95% CI, so the two can disagree near p = 0.05."
+"Abbreviations: LPM, linear probability model; SE, standard error."

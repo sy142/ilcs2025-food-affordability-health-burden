@@ -1,0 +1,64 @@
+﻿Group,n able / unable,"Able to afford, %","Unable to afford, %","Difference, pp",SE,95% CI,p,Holm p,PR (95% CI)
+"Meat, chicken or fish less than once a week","","","","","","","","",""
+"All adults, main-effects model","36,680 / 21,024",25.4,49.6,24.1,0.98,22.2–26.1,<0.001,"",1.95 (1.85–2.05)
+Aged 18–39 years,"15,483 / 7772",23.3,47.5,24.2,1.23,21.8–26.6,<0.001,"",2.04 (1.90–2.18)
+Aged 40–64 years,"16,409 / 9076",25.9,50.2,24.3,1.11,22.2–26.5,<0.001,"",1.94 (1.84–2.05)
+Aged ≥65 years,4788 / 4176,30.2,54.0,23.8,1.50,20.8–26.6,<0.001,"",1.79 (1.66–1.93)
+Without chronic illness,"23,106 / 10,381",23.9,47.0,23.2,1.13,21.0–25.4,<0.001,"",1.97 (1.86–2.10)
+With chronic illness,"13,574 / 10,643",27.8,53.0,25.3,1.11,23.1–27.4,<0.001,"",1.91 (1.80–2.02)
+Without activity limitation,"28,319 / 13,317",23.5,46.7,23.1,1.06,21.1–25.3,<0.001,"",1.98 (1.87–2.10)
+With activity limitation,8361 / 7707,31.2,56.9,25.7,1.28,23.2–28.1,<0.001,"",1.82 (1.72–1.94)
+Vulnerability markers: none,"22,115 / 9820",23.8,46.9,23.1,1.16,20.9–25.4,<0.001,"",1.97 (1.86–2.10)
+Vulnerability markers: one,5188 / 2754,22.1,46.5,24.4,1.60,21.2–27.5,<0.001,"",2.10 (1.91–2.30)
+Vulnerability markers: two,6596 / 5578,29.2,55.3,26.1,1.40,23.4–28.8,<0.001,"",1.89 (1.77–2.04)
+Vulnerability markers: three,2781 / 2872,33.8,57.1,23.3,1.82,19.7–26.8,<0.001,"",1.69 (1.55–1.84)
+Difference in the affordability difference between groups,"","","","","","","","",""
+Aged ≥65 minus 18–39 years,"","","",−0.4,1.66,−3.7 to 3.0,0.815,1.00,""
+Aged ≥65 minus 40–64 years,"","","",−0.5,1.54,−3.6 to 2.4,0.741,1.00,""
+With minus without chronic illness,"","","",2.1,1.09,−0.1 to 4.2,0.0547,0.219,""
+With minus without activity limitation,"","","",2.5,1.23,0.1–4.9,0.0383,0.191,""
+Linear trend per additional vulnerability marker,"","","",0.2,0.59,−1.0 to 1.4,0.724,1.00,""
+Fruit less than once a day,"","","","","","","","",""
+"All adults, main-effects model","36,765 / 21,134",59.0,71.6,12.6,0.83,11.0–14.3,<0.001,"",1.21 (1.18–1.24)
+Aged 18–39 years,"15,526 / 7815",62.1,74.5,12.4,1.06,10.4–14.5,<0.001,"",1.20 (1.17–1.24)
+Aged 40–64 years,"16,437 / 9123",57.7,71.3,13.7,0.97,11.8–15.6,<0.001,"",1.24 (1.20–1.27)
+Aged ≥65 years,4802 / 4196,54.4,65.1,10.6,1.48,7.6–13.5,<0.001,"",1.20 (1.14–1.26)
+Without chronic illness,"23,156 / 10,428",59.8,72.0,12.2,0.98,10.3–14.1,<0.001,"",1.20 (1.17–1.24)
+With chronic illness,"13,609 / 10,706",57.9,70.8,12.9,0.97,10.9–14.8,<0.001,"",1.22 (1.18–1.26)
+Without activity limitation,"28,382 / 13,379",58.9,70.6,11.7,0.94,9.8–13.5,<0.001,"",1.20 (1.16–1.23)
+With activity limitation,8383 / 7755,59.6,73.5,13.8,1.09,11.7–16.0,<0.001,"",1.23 (1.19–1.27)
+Vulnerability markers: none,"22,162 / 9867",60.1,72.2,12.1,1.00,10.2–14.0,<0.001,"",1.20 (1.17–1.24)
+Vulnerability markers: one,5203 / 2766,56.4,68.1,11.7,1.62,8.6–14.8,<0.001,"",1.21 (1.15–1.27)
+Vulnerability markers: two,6609 / 5612,59.3,73.7,14.4,1.15,12.2–16.7,<0.001,"",1.24 (1.20–1.29)
+Vulnerability markers: three,2791 / 2889,56.8,67.3,10.4,1.80,6.7–13.8,<0.001,"",1.18 (1.11–1.25)
+Difference in the affordability difference between groups,"","","","","","","","",""
+Aged ≥65 minus 18–39 years,"","","",−1.8,1.63,−5.1 to 1.3,0.271,0.813,""
+Aged ≥65 minus 40–64 years,"","","",−3.0,1.54,−6.3 to −0.03,0.0483,0.241,""
+With minus without chronic illness,"","","",0.7,1.04,−1.4 to 2.7,0.512,1.00,""
+With minus without activity limitation,"","","",2.2,1.17,−0.1 to 4.5,0.0611,0.244,""
+Linear trend per additional vulnerability marker,"","","",−0.2,0.61,−1.5 to 0.9,0.692,1.00,""
+Vegetables or salad less than once a day,"","","","","","","","",""
+"All adults, main-effects model","36,765 / 21,134",51.1,61.7,10.6,0.94,8.8–12.4,<0.001,"",1.21 (1.17–1.25)
+Aged 18–39 years,"15,526 / 7815",53.1,63.8,10.7,1.22,8.2–13.2,<0.001,"",1.20 (1.15–1.25)
+Aged 40–64 years,"16,437 / 9123",49.1,61.2,12.1,1.09,10.1–14.3,<0.001,"",1.25 (1.20–1.30)
+Aged ≥65 years,4802 / 4196,51.4,57.9,6.5,1.54,3.4–9.5,<0.001,"",1.13 (1.06–1.19)
+Without chronic illness,"23,156 / 10,428",52.0,62.1,10.1,1.12,8.0–12.3,<0.001,"",1.19 (1.15–1.24)
+With chronic illness,"13,609 / 10,706",49.8,61.0,11.2,1.07,9.1–13.3,<0.001,"",1.23 (1.18–1.27)
+Without activity limitation,"28,382 / 13,379",51.0,60.7,9.7,1.06,7.7–11.8,<0.001,"",1.19 (1.15–1.23)
+With activity limitation,8383 / 7755,51.5,63.6,12.1,1.22,9.7–14.4,<0.001,"",1.24 (1.18–1.29)
+Vulnerability markers: none,"22,162 / 9867",52.1,62.3,10.3,1.14,8.1–12.5,<0.001,"",1.20 (1.15–1.24)
+Vulnerability markers: one,5203 / 2766,47.2,57.7,10.5,1.71,7.2–14.0,<0.001,"",1.22 (1.15–1.30)
+Vulnerability markers: two,6609 / 5612,50.1,63.0,12.9,1.33,10.4–15.5,<0.001,"",1.26 (1.20–1.32)
+Vulnerability markers: three,2791 / 2889,53.6,60.4,6.8,1.86,3.0–10.3,<0.001,"",1.13 (1.05–1.20)
+Difference in the affordability difference between groups,"","","","","","","","",""
+Aged ≥65 minus 18–39 years,"","","",−4.2,1.74,−7.7 to −0.7,0.0168,0.0670,""
+Aged ≥65 minus 40–64 years,"","","",−5.6,1.64,−8.8 to −2.5,<0.001,0.00319,""
+With minus without chronic illness,"","","",1.1,1.13,−1.2 to 3.3,0.315,0.437,""
+With minus without activity limitation,"","","",2.4,1.29,−0.1 to 4.9,0.0600,0.180,""
+Linear trend per additional vulnerability marker,"","","",−0.8,0.64,−2.1 to 0.4,0.219,0.437,""
+"Exploratory. Main-effects form of the final Hypothesis 2 model with affordability × group, standardized to the adults of each group (weight FB030, household clusters); compare with the main-effects row, because in this form the affordability odds ratio within a group does not vary with the other covariates (the difference in prevalence does) and group contrasts may differ under the flexible form. Separate models for age group, chronic illness, activity limitation and the number of vulnerability markers (aged ≥65 years, chronic illness, activity limitation)."
+"Differences between groups: differences of the group-specific standardized prevalence differences; linear trend: least-squares slope of the differences over the marker levels. Adults with three markers are all aged ≥65 years."
+"SE, 95% CI and p refer to the difference. SE, standard deviation of 2000 household-level bootstrap replicates; 95% CI, percentile interval; p, two-sided Wald test with the bootstrap SE. Holm p: adjustment over the five between-group contrasts within each outcome."
+"Outcome definitions as in Table 2."
+"Strata and primary sampling units are not released with the data; intervals account for household clustering only and may be too narrow."
+"Abbreviations: pp, percentage points; PR, prevalence ratio; SE, standard error."

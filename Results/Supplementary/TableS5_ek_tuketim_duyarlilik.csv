@@ -1,0 +1,67 @@
+﻿Outcome,Analysis,n,Events,"Difference, pp",SE,95% CI,p,PR or OR (95% CI)
+Model comparison,"","","","","","","",""
+"Meat, chicken or fish less than once a week",Minimal (11 parameters),"","",24.43,0.955,22.65–26.39,<0.001,1.96 (1.87–2.08)
+"Meat, chicken or fish less than once a week",Core (36 parameters),"","",24.13,0.979,22.24–26.10,<0.001,1.95 (1.85–2.05)
+"Meat, chicken or fish less than once a week",Final (main effects) (36 parameters),"","",24.13,0.979,22.24–26.10,<0.001,1.95 (1.85–2.05)
+"Meat, chicken or fish less than once a week",Flexible (main) (70 parameters),"","",26.46,1.302,23.93–29.00,<0.001,2.05 (1.93–2.17)
+Fruit less than once a day,Minimal (11 parameters),"","",12.43,0.833,10.79–14.05,<0.001,1.21 (1.18–1.24)
+Fruit less than once a day,Core (36 parameters),"","",12.60,0.829,10.96–14.27,<0.001,1.21 (1.18–1.24)
+Fruit less than once a day,Final (main effects) (36 parameters),"","",12.60,0.829,10.96–14.27,<0.001,1.21 (1.18–1.24)
+Fruit less than once a day,Flexible (main) (70 parameters),"","",13.09,1.058,10.98–15.09,<0.001,1.22 (1.18–1.26)
+Vegetables or salad less than once a day,Minimal (11 parameters),"","",10.12,0.928,8.32–11.92,<0.001,1.20 (1.16–1.24)
+Vegetables or salad less than once a day,Core (36 parameters),"","",10.58,0.942,8.76–12.40,<0.001,1.21 (1.17–1.25)
+Vegetables or salad less than once a day,Final (main effects) (36 parameters),"","",10.58,0.942,8.76–12.40,<0.001,1.21 (1.17–1.25)
+Vegetables or salad less than once a day,Flexible (main) (70 parameters),"","",11.76,1.223,9.25–14.08,<0.001,1.23 (1.18–1.28)
+Sensitivity analyses,"","","","","","","",""
+"Meat, chicken or fish less than once a week",NUTS-2 pseudo-strata,"","",26.46,1.320,23.94–28.99,<0.001,2.05 (1.92–2.17)
+"Meat, chicken or fish less than once a week",Log income spline,"","",24.73,1.436,22.22–27.89,<0.001,1.98 (1.86–2.12)
+"Meat, chicken or fish less than once a week",No household clustering (linearization SE),"","",26.46,0.873,24.75–28.17,<0.001,2.05 (1.97–2.13)
+"Meat, chicken or fish less than once a week",Vegetarians counted as less than weekly,"","",26.41,1.301,23.87–28.92,<0.001,2.04 (1.92–2.16)
+"Meat, chicken or fish less than once a week",Adults defined as FK070 ≥ 17,"","",26.41,1.294,23.90–28.88,<0.001,2.05 (1.93–2.17)
+"Meat, chicken or fish less than once a week",Standardization restricted to overlapping strata,"","",25.05,1.140,"",<0.001,""
+Fruit less than once a day,NUTS-2 pseudo-strata,"","",13.09,1.069,11.01–15.20,<0.001,1.22 (1.19–1.26)
+Fruit less than once a day,Log income spline,"","",12.67,1.296,10.07–15.20,<0.001,1.21 (1.17–1.26)
+Fruit less than once a day,No household clustering (linearization SE),"","",13.09,0.777,11.56–14.61,<0.001,1.22 (1.19–1.25)
+Fruit less than once a day,Adults defined as FK070 ≥ 17,"","",13.20,1.047,11.09–15.19,<0.001,1.22 (1.19–1.26)
+Fruit less than once a day,Standardization restricted to overlapping strata,"","",12.07,0.970,"",<0.001,""
+Vegetables or salad less than once a day,NUTS-2 pseudo-strata,"","",11.76,1.219,9.39–14.18,<0.001,1.23 (1.18–1.28)
+Vegetables or salad less than once a day,Log income spline,"","",11.84,1.503,9.02–14.80,<0.001,1.23 (1.18–1.29)
+Vegetables or salad less than once a day,No household clustering (linearization SE),"","",11.76,0.850,10.09–13.42,<0.001,1.23 (1.20–1.26)
+Vegetables or salad less than once a day,Adults defined as FK070 ≥ 17,"","",11.84,1.201,9.41–14.10,<0.001,1.23 (1.18–1.28)
+Vegetables or salad less than once a day,Standardization restricted to overlapping strata,"","",10.39,1.100,"",<0.001,""
+Ordinal models and proportional odds check,"","","","","","","",""
+"Meat, chicken or fish consumption frequency",Proportional odds model,"57,704","","",0.042,"",<0.001,2.98 (2.74–3.23)
+"Meat, chicken or fish consumption frequency","Cut-point logistic, ≤ Weekly, not daily","","54,367","",0.098,"",<0.001,2.36 (1.95–2.87)
+"Meat, chicken or fish consumption frequency","Cut-point logistic, ≤ Less than once a week","","19,564","",0.043,"",<0.001,3.01 (2.76–3.28)
+Fruit consumption frequency,Proportional odds model,"57,899","","",0.033,"",<0.001,1.74 (1.63–1.85)
+Fruit consumption frequency,"Cut-point logistic, ≤ Once a day","","56,220","",0.119,"",<0.001,1.52 (1.20–1.91)
+Fruit consumption frequency,"Cut-point logistic, ≤ 4–6 times a week","","36,725","",0.040,"",<0.001,1.79 (1.66–1.94)
+Fruit consumption frequency,"Cut-point logistic, ≤ 1–3 times a week","","24,841","",0.038,"",<0.001,1.74 (1.62–1.88)
+Fruit consumption frequency,"Cut-point logistic, ≤ Less than once a week","",5738,"",0.057,"",<0.001,1.71 (1.53–1.91)
+Fruit consumption frequency,"Cut-point logistic, ≤ Never","",942,"",0.109,"",<0.001,1.53 (1.24–1.90)
+Vegetables or salad consumption frequency,Proportional odds model,"57,899","","",0.035,"",<0.001,1.57 (1.47–1.69)
+Vegetables or salad consumption frequency,"Cut-point logistic, ≤ Once a day","","55,878","",0.117,"",<0.001,1.58 (1.26–1.99)
+Vegetables or salad consumption frequency,"Cut-point logistic, ≤ 4–6 times a week","","32,326","",0.040,"",<0.001,1.56 (1.45–1.69)
+Vegetables or salad consumption frequency,"Cut-point logistic, ≤ 1–3 times a week","","18,927","",0.040,"",<0.001,1.56 (1.44–1.68)
+Vegetables or salad consumption frequency,"Cut-point logistic, ≤ Less than once a week","",3484,"",0.078,"",<0.001,1.68 (1.44–1.95)
+Vegetables or salad consumption frequency,"Cut-point logistic, ≤ Never","",306,"",0.186,"",0.648,1.09 (0.76–1.57)
+Covariate overlap,"","","","","","","",""
+Outcome,Stratification,Strata,Sparse strata,"Weighted share in sparse strata, %","","","",""
+"Meat, chicken or fish less than once a week",Income quintile × region,60,5,2.6,"","","",""
+"",Income quintile × education (3 groups),15,0,0.0,"","","",""
+"",Income quintile × region × education (3 groups),180,50,18.9,"","","",""
+"",Income quintile × region × education (5 groups),300,109,22.3,"","","",""
+Fruit less than once a day,Income quintile × region,60,5,2.5,"","","",""
+"",Income quintile × education (3 groups),15,0,0.0,"","","",""
+"",Income quintile × region × education (3 groups),180,49,18.8,"","","",""
+"",Income quintile × region × education (5 groups),300,108,22.2,"","","",""
+Vegetables or salad less than once a day,Income quintile × region,60,5,2.5,"","","",""
+"",Income quintile × education (3 groups),15,0,0.0,"","","",""
+"",Income quintile × region × education (3 groups),180,49,18.8,"","","",""
+"",Income quintile × region × education (5 groups),300,108,22.2,"","","",""
+"Difference: standardized prevalence difference (unable minus able to afford); PR, standardized prevalence ratio; OR, odds ratio for a lower consumption-frequency category (SE and p refer to log OR). g-computation over the adult population (weight FB030, household clusters). Minimal: age, sex and income quintile; core: all sociodemographic covariates of the analysis plan; final: core plus the covariates selected by the change-in-estimate rule (none selected); flexible: final model with affordability interacted with every covariate."
+"SE, standard deviation of household-level bootstrap replicates (2000; flexible model 4000); 95% CI, percentile interval; p, two-sided Wald test with that SE. The row without household clustering and the ordinal models use linearization SEs; the overlapping-strata row has a point estimate only."
+"Odds ratios for less frequent consumption among adults in households unable to afford the meal. Cut-point models: binary logistic regression of consumption at or below the stated frequency; same covariates as the main-effects model. Proportional odds was judged violated if cut-point odds ratios differed by >30% or their CIs did not overlap (vegetables)."
+"Covariate overlap: strata in which the smallest affordability group has fewer than 20 adults are counted as sparse; the share is weighted (FB030)."
+"Strata and primary sampling units are not released with the data; intervals account for household clustering only and may be too narrow."
+"Abbreviations: NUTS, Nomenclature of Territorial Units for Statistics; pp, percentage points; SE, standard error."

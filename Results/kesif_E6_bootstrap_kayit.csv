@@ -1,0 +1,10 @@
+analiz,tekrar,B_toplam,basarisiz,yakinsamadi,bos_duzey,sonlu_degil,iter_medyan,iter_maks,sure_sn
+E6_ana,ana,4000,0,0,0,0,5,6,345.5
+E6_ic,alt_orneklem_ici,4000,0,0,0,0,5,6,354.5
+D1_bilesen,ana,4000,0,0,0,0,5,7,321.9
+D2_tam_kayit,ana,4000,0,0,0,0,5,6,197.6
+D3_tek_kronik,ana,4000,0,0,0,0,5,8,122
+D5_harcama_var,ana,4000,0,0,0,0,5,6,206.6
+D4_ortak_destek,ana,4000,0,0,0,0,5,6,181.2
+E1_bilesen_G,ana,4000,0,0,0,0,5,6,558.2
+E1_bilesen_W,ana,4000,0,0,0,0,5,6,610.5

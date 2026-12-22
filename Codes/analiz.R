@@ -19,10 +19,13 @@ set.seed(20251025)
 baslangic <- Sys.time()
 py <- Sys.getenv("PYTHON", "python3")
 dir.create("Results/log", showWarnings = FALSE, recursive = TRUE)
+kapsam_disi <- "Results/kapsam_disi"
+dir.create(kapsam_disi, showWarnings = FALSE)
 sink("Results/log/analiz_log.txt", split = TRUE)
 cat("analiz.R basladi:", format(baslangic), "\n")
 
 ddir <- "R_Data ve Python Data"
+dir.create(ddir, showWarnings = FALSE)
 pq <- file.path(ddir, "gyka_2023_2025.parquet")
 if (!file.exists(pq)) {
   t0 <- Sys.time()
@@ -202,35 +205,73 @@ degisken_tanimlari <- rbindlist(list(
   list("Y_ilac_yuk", "MODUL1_H_3", "1 = code 1 (heavy burden)", "2025 households", "No missing"),
   list("Y_saglik_yuk_genis", "MODUL1_H_1, MODUL1_H_3", "1 = heavy or some burden (code 1 or 2 in either)", "2025 households", "No missing"),
   list("Y_dis_yuk", "MODUL1_H_2", "1 = dental expenditure was a heavy burden; code 4 (no dental expenditure) analyzed separately", "2025 households", "No missing"),
-  list("meyve_siklik, sebze_siklik", "MODUL1_F_8, MODUL1_F_9", "Ordinal 0-5: never, <1/week, 1-3/week, 4-6/week, once a day, >=2 a day", "2025 adults", "No missing"),
-  list("et_tavuk_balik_siklik", "MODUL2_F_5", "Ordinal 0-3: never (vegetarian/vegan), <1/week, weekly not daily, daily", "2025 adults", "No missing"),
+  list("meyve_siklik, sebze_siklik", "MODUL1_F_8, MODUL1_F_9", "Ordinal 0\u20135: never, <1/week, 1\u20133/week, 4\u20136/week, once a day, \u22652 a day", "2025 adults", "No missing"),
+  list("et_tavuk_balik_siklik", "MODUL2_F_5", "Ordinal 0\u20133: never (vegetarian/vegan), <1/week, weekly not daily, daily", "2025 adults", "No missing"),
   list("meyve_gunluk_degil, sebze_gunluk_degil", "gunluk_meyve, gunluk_sebze", "1 = less than once a day", "2025 adults", "No missing"),
-  list("et_haftada_az", "et_tavuk_balik_siklik", "1 = less than once a week (code 1); 0 = weekly or daily (codes 2-3)", "2025 adults; vegetarians (code 0) excluded in main analysis", "Code 0 set to missing (sensitivity: counted as 1)"),
+  list("et_haftada_az", "et_tavuk_balik_siklik", "1 = less than once a week (code 1); 0 = weekly or daily (codes 2\u20133)", "2025 adults; vegetarians (code 0) excluded in main analysis", "Code 0 set to missing (sensitivity: counted as 1)"),
   list("B", "gunluk_meyve, gunluk_sebze", "1 = not both fruit and vegetables daily", "2025 adults", "No missing"),
-  list("diyet_skor", "meyve_siklik + sebze_siklik", "Sum 0-10", "2025 adults", "No missing"),
+  list("diyet_skor", "meyve_siklik + sebze_siklik", "Sum 0\u201310", "2025 adults", "No missing"),
   list("ihtiyac_var", "FS050", "1 = needed medical examination or treatment in past 12 months (FS050 = 1 or 2)", "Adults", "Universe of unmet-need analyses"),
   list("odeme_tibbi", "FS050, FS060", "1 = unmet medical need because of cost (FS050 = 1 and FS060 = 1)", "ihtiyac_var = 1", "Missing outside universe"),
   list("odeme_dis", "FS070, FS080", "1 = unmet dental need because of cost (FS070 = 1 and FS080 = 1)", "Dental need (FS070 = 1 or 2)", "Missing outside universe"),
   list("odeme_herhangi", "odeme_tibbi, odeme_dis", "1 = unmet medical or dental need because of cost", "Medical or dental need", "Missing outside universe"),
   list("neden_grubu", "FS060", "1 = cost (code 1); 2 = system (3 distance/transport, 5 late appointment); 3 = personal (2, 4, 6, 7, 8)", "FS050 = 1", "Missing outside universe"),
-  list("uzman_hic", "MODUL1_F_3", "1 = no specialist visit in past 12 months (code 6); 0 = codes 7-10", "Adults; analyzed among C_fert = 1", "Blanks (only FS050 = 3) missing; sensitivity: blanks = never"),
+  list("uzman_hic", "MODUL1_F_3", "1 = no specialist visit in past 12 months (code 6); 0 = codes 7\u201310", "Adults; analyzed among C_fert = 1", "Blanks (only FS050 = 3) missing; sensitivity: blanks = never"),
   list("karsilanamayan_tibbi_ihtiyac", "FS050, FS060", "Eurostat-compatible: cost or distance (FS060 = 1 or 3)", "Adults", "Provided in data"),
   list("gelir_dilim5", "esdeger_gelir", "Equivalized disposable income quintile, FK050-weighted within year (income reference year 2024)", "All", "No missing"),
-  list("egitim5 / egitim_max", "FE030", "1 = no diploma (0-1), 2 = primary (2-3), 3 = lower secondary (4), 4 = upper secondary (5-6), 5 = tertiary (7-10); household: highest among adults", "Adults with individual record", "Household without adult record: missing (1 household)"),
-  list("calisma7", "FI010", "1 = employed (1-4), 2 = seeking work (5), 3 = student (6), 4 = retired (7), 5 = unable to work (8), 6 = domestic tasks/care (9), 7 = other (10)", "Adults", "No missing"),
-  list("n_yetiskin, n_kronik, n_gali, n_calisan, n_gorusmesiz", "FK070, FS020, FS030, FI010, f_kayit", "Counts of adults (FK070 >= 18) in household: all, chronic, GALI-limited (FS030 = 1-2), employed (FI010 = 1-4), without individual record", "Households", "Computed from all 2025 rows"),
+  list("egitim5 / egitim_max", "FE030", "1 = no diploma (0\u20131), 2 = primary (2\u20133), 3 = lower secondary (4), 4 = upper secondary (5\u20136), 5 = tertiary (7\u201310); household: highest among adults", "Adults with individual record", "Household without adult record: missing (1 household)"),
+  list("calisma7", "FI010", "1 = employed (1\u20134), 2 = seeking work (5), 3 = student (6), 4 = retired (7), 5 = unable to work (8), 6 = domestic tasks/care (9), 7 = other (10)", "Adults", "No missing"),
+  list("n_yetiskin, n_kronik, n_gali, n_calisan, n_gorusmesiz", "FK070, FS020, FS030, FI010, f_kayit", "Counts of adults (FK070 \u226518) in household: all, chronic, GALI-limited (FS030 = 1\u20132), employed (FI010 = 1\u20134), without individual record", "Households", "Computed from all 2025 rows"),
   list("reis_yas, reis_cinsiyet", "FK070, FK090", "Age and sex of household reference person (hane_reisi = 1)", "Households", "No missing")
 ))
 setnames(degisken_tanimlari, c("ad", "kaynak_degisken", "kodlama", "evren", "eksik_kurali"))
 fwrite(degisken_tanimlari, "Results/degisken_tanimlari.csv")
 
 dir.create("Results/on_kontroller", showWarnings = FALSE)
+kucuk_hucre <- function(n) fcase(n < 20, "suppressed", n <= 50, "flag", default = "")
+kucuk_maskele <- function(d, say, ek = character(0), grup = NULL) {
+  d <- copy(as.data.table(d))
+  boyut <- do.call(pmin, c(lapply(say, function(v) as.numeric(d[[v]])), na.rm = TRUE))
+  m <- !is.na(boyut) & boyut < 20
+  if (length(grup)) {
+    # tamamlayıcı gizleme: grupta gizli hücre en az iki ve her sayım sütununda gizli toplam en az 20 olana kadar en küçük açık hücre eklenir;
+    # böylece grup toplamı bilinse de tek hücre ya da 20'den küçük birleşik hücre türetilemez
+    anahtar <- do.call(paste, c(lapply(grup, function(v) as.character(d[[v]])), sep = "|"))
+    for (ix in split(seq_len(nrow(d)), anahtar)) if (any(m[ix])) repeat {
+      gz <- ix[m[ix]]
+      tamam <- length(gz) >= 2L && all(vapply(say, function(v) sum(as.numeric(d[[v]][gz]), na.rm = TRUE) >= 20, TRUE))
+      ad <- ix[!m[ix] & !is.na(boyut[ix])]
+      if (tamam || !length(ad)) break
+      m[ad[which.min(boyut[ad])]] <- TRUE
+    }
+  }
+  for (v in c(say, ek)) set(d, which(m), v, NA)
+  d
+}
+# A × ikinci boyut hücre bloklarında tamamlayıcı gizleme A satırı içinde yapılır (grup'a "A" eklenir); tablolar da aynı hücreyi gizler.
+# 20'den az olaylı hücreye dayanan tahminler ve bloğun olay toplamı depo çıktılarında NA olur. Tahmin hesabı değişmez.
+kucuk_tahmin_maskele <- function(tah, hucre) {
+  tah <- copy(as.data.table(tah))
+  k <- as.data.table(hucre)[!is.na(olay) & pmin(n, olay) < 20]
+  sut <- grep("^(tahmin|se_|alt|ust)", names(tah), value = TRUE)
+  for (i in seq_len(nrow(k))) {
+    a0 <- k$A[i]
+    c0 <- k$ikinci[i]
+    bag <- c(paste0("p", a0, c0), "Delta", "RERI", "AP", "beklenti11", paste0("PD_C", c0), if (a0 == 0 && c0 == 0) c("PR10", "PR01", "PR11") else paste0("PR", a0, c0))
+    ix <- which(tah$analiz == k$analiz[i] & tah$olcu %in% bag)
+    for (v in sut) set(tah, ix, v, NA)
+    for (v in intersect(c("olay", "olay_parametre"), names(tah))) set(tah, which(tah$analiz == k$analiz[i]), v, NA)
+  }
+  tah
+}
 hane_m <- hane_2025[n_yetiskin > 0]
 des_h <- svydesign(ids = ~1, weights = ~HB040, data = hane_m)
 des_y <- svydesign(ids = ~hane_kimlik, weights = ~FB030, data = yetiskin_2025)
 z_mde <- qnorm(0.95) + qnorm(0.80)
 
-ok1 <- dcast(hane_2025[, .N, by = .(MODUL1_H_1, MODUL1_H_3)], MODUL1_H_1 ~ MODUL1_H_3, value.var = "N", fill = 0)
+# MODUL1_H_3 = 4 (toplam 20 hane) sütununun hücreleri 20'den küçük; "3" ile birleşik yazılır (Table S2 ile aynı birleştirme)
+ok1 <- dcast(hane_2025[, .N, by = .(MODUL1_H_1, MODUL1_H_3 = fifelse(MODUL1_H_3 %in% 3:4, "3_4", as.character(MODUL1_H_3)))], MODUL1_H_1 ~ MODUL1_H_3, value.var = "N", fill = 0)
+if (any(as.matrix(ok1[, -1]) < 20)) stop("ok1: 20'den küçük hücre")
 fwrite(ok1, "Results/on_kontroller/ok1_modul1_h1_h3.csv")
 ok1b <- rbindlist(lapply(c("Y_saglik_yuk", "Y_tibbi_yuk", "Y_ilac_yuk", "Y_saglik_yuk_genis", "Y_dis_yuk", "dis_harcama_yok"), function(v) {
   e <- svymean(as.formula(paste0("~", v)), des_h)
@@ -279,8 +320,8 @@ hab <- hucre_svy(des_ih, "odeme_tibbi", "A", "B", yetiskin_2025[ihtiyac_var == 1
 hucre_ab_n <- hab$hucre
 dham_ab <- hab$kontrast
 mde_ab <- data.table(duzey = "eski_hipotez", delta_ham = 100 * unname(coef(dham_ab)), se = 100 * as.numeric(SE(dham_ab)), mde = z_mde * 100 * as.numeric(SE(dham_ab)))
-fwrite(hucre_ab_n, "Results/on_kontroller/ok4_eski_hipotez_hucre.csv")
-print(hucre_ab_n)
+fwrite(kucuk_maskele(hucre_ab_n, c("n", "olay"), c("pay", "ham_yuzde", "se"), "A"), "Results/on_kontroller/ok4_eski_hipotez_hucre.csv")
+print(kucuk_maskele(hucre_ab_n, c("n", "olay"), c("pay", "ham_yuzde", "se"), "A"))
 
 ok5 <- sozluk[grepl("yanit|cevap|bilgi ver|respond", paste(aciklama, tanim), ignore.case = TRUE), .(degisken, aciklama)]
 fwrite(ok5, "Results/on_kontroller/ok5_yanitlayici_degisken_arama.csv")
@@ -322,11 +363,11 @@ ok9h <- rbindlist(lapply(c("gelir_dilim5", "n_yetiskin", "hane_0_17", "hane_65pl
 ok9y <- rbindlist(lapply(c("yas_grup", "FK090", "egitim5", "FB100", "calisma7", "HB050", "HB030", "gelir_dilim5", "HH020", "FS020", "FS030", "FS010", "wg_engellilik", "hane_buyuklugu", "hane_0_17"),
                          function(v) kat_say(yetiskin_2025, v, "Y_saglik_yuk", "FB030")))
 ok9y_et <- rbindlist(lapply(c("egitim5", "FB100", "calisma7", "HB050", "HB030", "gelir_dilim5", "HH020", "FS010"), function(v) kat_say(yetiskin_2025[!is.na(et_haftada_az)], v, "et_haftada_az", "FB030")))
-fwrite(ok9h, "Results/on_kontroller/ok9_kategori_hane.csv")
-fwrite(ok9y, "Results/on_kontroller/ok9_kategori_yetiskin.csv")
-fwrite(ok9y_et, "Results/on_kontroller/ok9_kategori_yetiskin_et.csv")
-print(ok9h[n < 100 | olay < 10])
-print(ok9y[n < 100 | olay < 10])
+fwrite(kucuk_maskele(ok9h, c("n", "olay"), "agirlikli_yuzde", "degisken"), "Results/on_kontroller/ok9_kategori_hane.csv")
+fwrite(kucuk_maskele(ok9y, c("n", "olay"), "agirlikli_yuzde", "degisken"), "Results/on_kontroller/ok9_kategori_yetiskin.csv")
+fwrite(kucuk_maskele(ok9y_et, c("n", "olay"), "agirlikli_yuzde", "degisken"), "Results/on_kontroller/ok9_kategori_yetiskin_et.csv")
+print(kucuk_maskele(ok9h, c("n", "olay"), "agirlikli_yuzde", "degisken")[ok9h$n < 100 | ok9h$olay < 10])
+print(kucuk_maskele(ok9y, c("n", "olay"), "agirlikli_yuzde", "degisken")[ok9y$n < 100 | ok9y$olay < 10])
 
 h2_ham <- rbindlist(lapply(c("et_haftada_az", "meyve_gunluk_degil", "sebze_gunluk_degil"), function(v) {
   dd <- subset(des_y, !is.na(get(v)))
@@ -335,6 +376,8 @@ h2_ham <- rbindlist(lapply(c("et_haftada_az", "meyve_gunluk_degil", "sebze_gunlu
   data.table(duzey = v, delta_ham = 100 * as.numeric(coef(k)), se = 100 * as.numeric(SE(k)), mde = z_mde * 100 * as.numeric(SE(k)), p0 = 100 * unname(coef(s)[s$A == 0]), p1 = 100 * unname(coef(s)[s$A == 1]))
 }))
 mde_tum <- rbindlist(list(mde_h, mde_y, mde_ab, h2_ham), fill = TRUE)
+# kaba Δ 20'den az olaylı hücreye dayanıyorsa gösterilmez; SE ve MDE de aynı dört hücreden
+if (min(hucre_ab_n$olay) < 20) mde_tum[duzey == "eski_hipotez", `:=`(delta_ham = NA_real_, se = NA_real_, mde = NA_real_)]
 fwrite(mde_tum, "Results/on_kontroller/mde_kaba.csv")
 print(mde_tum)
 
@@ -364,6 +407,7 @@ etiket <- list(
   gali4 = c("0" = "0", "1" = "1", "2" = "2", "3" = "\u22653"),
   MODUL1_H_1 = c("1" = "Heavy burden", "2" = "Some burden", "3" = "No burden", "4" = "No such expenditure"),
   MODUL1_H_3 = c("1" = "Heavy burden", "2" = "Some burden", "3" = "No burden", "4" = "No such expenditure"),
+  MODUL1_H_3_t = c("1" = "Heavy burden", "2" = "Some burden", "3" = "No burden or no such expenditure"),
   MODUL1_H_2 = c("1" = "Heavy burden", "2" = "Some burden", "3" = "No burden", "4" = "No such expenditure"),
   Y_saglik_yuk = c("0" = "No", "1" = "Yes")
 )
@@ -371,11 +415,12 @@ degisken_ad <- c(yas_grup = "Age group (years)", FK090 = "Sex", egitim5 = "Educa
                  HB030 = "Region (NUTS-1)", gelir_dilim5 = "Equivalized income quintile", FS020 = "Chronic illness", FS030 = "Activity limitation (GALI)", FS010 = "Self-rated health",
                  wg_engellilik = "Disability (WG-SS)", meyve_siklik = "Fruit consumption", sebze_siklik = "Vegetable or salad consumption", et_tavuk_balik_siklik = "Meat, chicken or fish consumption",
                  bki_grup = "Body mass index (kg/m\u00b2)", hane_boyut = "Household size", cocuk4 = "Members aged <18 years", yasli3 = "Members aged \u226565 years", HH020 = "Tenure status",
-                 C_hane = "Adult with chronic illness in household", gali4 = "Adults with activity limitation", MODUL1_H_1 = "Medical care expenditure", MODUL1_H_3 = "Medicine expenditure",
+                 C_hane = "Adult with chronic illness in household", gali4 = "Adults with activity limitation", MODUL1_H_1 = "Medical care expenditure", MODUL1_H_3 = "Medicine expenditure", MODUL1_H_3_t = "Medicine expenditure",
                  MODUL1_H_2 = "Dental care expenditure", Y_saglik_yuk = "Medical or medicine expenditure a heavy burden", egitim_max = "Highest education of adults")
 
 yetiskin_2025[, bki_grup_t := fifelse(bki_supheli == 1, NA_real_, bki_grup)]
-hane_m[, `:=`(hane_boyut = pmin(hane_buyuklugu, 6), cocuk4 = pmin(hane_0_17, 4), yasli3 = pmin(hane_65plus, 2), gali4 = pmin(n_gali, 3))]
+# Table S2: ilaç harcaması "No such expenditure" 20 hane, iki sütunda da 20'den az; sütun toplamından türetilmesin diye "No burden" ile birleşir
+hane_m[, `:=`(hane_boyut = pmin(hane_buyuklugu, 6), cocuk4 = pmin(hane_0_17, 4), yasli3 = pmin(hane_65plus, 2), gali4 = pmin(n_gali, 3), MODUL1_H_3_t = pmin(MODUL1_H_3, 3))]
 des_h <- svydesign(ids = ~1, weights = ~HB040, data = hane_m)
 des_y <- svydesign(ids = ~hane_kimlik, weights = ~FB030, data = yetiskin_2025)
 
@@ -392,19 +437,18 @@ kat_tablo <- function(dat, des, v, w, grup = "A", vk = v) {
   out[, `:=`(degisken = v, degisken_ad = degisken_ad[[vk]], kategori = unname(lab[k]), sira = match(k, names(lab)), p = as.numeric(p))]
   out[]
 }
-kucuk_hucre <- function(n) fcase(n < 20, "suppressed", n <= 50, "flag", default = "")
 
 t1_v <- c("yas_grup", "FK090", "egitim5", "calisma7", "FB100", "HB050", "HB030", "gelir_dilim5", "FS020", "FS030", "FS010", "wg_engellilik", "meyve_siklik", "sebze_siklik", "et_tavuk_balik_siklik", "bki_grup_t")
 t1 <- rbindlist(lapply(t1_v, function(v) kat_tablo(yetiskin_2025, des_y, v, "FB030", vk = sub("_t$", "", v))))
 t1[, kucuk := kucuk_hucre(n)]
 t1_n <- yetiskin_2025[, .(n = .N, ww = sum(FB030)), keyby = .(g = as.character(A))][, pct := 100 * ww / sum(ww)]
-fwrite(t1, "Results/table1_veri_uzun.csv")
+fwrite(kucuk_maskele(t1, "n", c("ww", "pct"), c("degisken", "g")), "Results/table1_veri_uzun.csv")
 print(t1[g == "Total" & sira == 1])
 
-ts1_v <- c("HB050", "hane_boyut", "cocuk4", "yasli3", "gelir_dilim5", "HB030", "HH020", "C_hane", "gali4", "MODUL1_H_1", "MODUL1_H_3", "MODUL1_H_2", "Y_saglik_yuk")
+ts1_v <- c("HB050", "hane_boyut", "cocuk4", "yasli3", "gelir_dilim5", "HB030", "HH020", "C_hane", "gali4", "MODUL1_H_1", "MODUL1_H_3_t", "MODUL1_H_2", "Y_saglik_yuk")
 ts1 <- rbindlist(lapply(ts1_v, function(v) kat_tablo(hane_m, des_h, v, "HB040")))
 ts1[, kucuk := kucuk_hucre(n)]
-fwrite(ts1, "Results/tableS1_veri_uzun.csv")
+fwrite(kucuk_maskele(ts1, "n", c("ww", "pct"), c("degisken", "g")), "Results/tableS1_veri_uzun.csv")
 
 dh <- d[hane_reisi == 1, .(yil, hane_kimlik, HB040, HE090, A = as.integer(HE090 == 2), gelir_dilim5, HB030, HB031, HB050)]
 dp <- d[, .(yil, hane_kimlik, FK050, A = as.integer(HE090 == 2), gelir_dilim5, HB030, HB031, HB050)]
@@ -435,7 +479,7 @@ baglam <- rbindlist(list(
 ), fill = TRUE)
 baglam[, kucuk := kucuk_hucre(N)]
 dir.create(file.path(ddir, "figur_verileri"), showWarnings = FALSE)
-fwrite(baglam, "Results/baglam_he090_2023_2025.csv")
+fwrite(baglam, file.path(kapsam_disi, "baglam_he090_2023_2025.csv"))
 print(baglam[kirilim == "Total"])
 print(baglam[duzey == "kisi" & kirilim == "gelir_dilim5" & tr63_haric == FALSE])
 
@@ -464,7 +508,7 @@ frek <- rbindlist(lapply(c("meyve_siklik", "sebze_siklik", "et_tavuk_balik_sikli
   r
 }))
 frek[, kucuk := kucuk_hucre(N)]
-fwrite(frek, "Results/tuketim_sikligi_dagilim.csv")
+fwrite(kucuk_maskele(frek, "N", c("oran", "se", "yuzde", "alt", "ust"), c("gida", "kirilim", "A", "gelir_dilim5"))[, N := NULL], "Results/tuketim_sikligi_dagilim.csv")
 
 ny <- d[f_kayit == 1 & FK070 >= 18 & FS050 %in% 1:2, .(yil, hane_kimlik, FB030, A = as.integer(HE090 == 2), FS050, FS060)]
 ny[, sonuc := fcase(FS050 == 2, "No unmet need", FS060 == 1, "Cost", FS060 %in% c(3, 5), "System (distance, waiting time)", FS060 %in% c(2, 4, 6, 7, 8), "Personal (time, fear, wait-and-see, other)")]
@@ -477,7 +521,7 @@ neden_l <- merge(neden_l, neden_n, by = c("yil", "A", "kategori"), all.x = TRUE)
 neden_l[is.na(N), N := 0L]
 neden_l[, `:=`(yuzde = 100 * oran, alt = pmax(0, 100 * (oran - 1.96 * se)), ust = 100 * (oran + 1.96 * se), kucuk = kucuk_hucre(N))]
 neden_tum <- as.data.table(svyby(~sonuc, ~yil, des_ny, svymean))
-fwrite(neden_l, "Results/karsilanmamis_ihtiyac_nedenleri_2023_2025.csv")
+fwrite(neden_l, file.path(kapsam_disi, "karsilanmamis_ihtiyac_nedenleri_2023_2025.csv"))
 print(neden_l[kategori != "No unmet need"])
 
 eurostat <- data.table(
@@ -494,7 +538,8 @@ fig2a <- baglam[duzey == "kisi" & kirilim %in% c("Total", "gelir_dilim5") & tr63
 fwrite(fig2a, file.path(ddir, "figur_verileri", "fig2a_he090_trend.csv"))
 
 Sys.setenv(VECLIB_MAXIMUM_THREADS = "1", OMP_NUM_THREADS = "1")
-plan(multisession, workers = 16)
+source("Codes/ortam.R")
+plan(multisession, workers = isci_sayisi)
 obdir <- file.path(ddir, "onbellek")
 dir.create(obdir, showWarnings = FALSE)
 
@@ -672,10 +717,45 @@ parca_sut <- split(seq_len(B_boot), cut(seq_len(B_boot), 16, labels = FALSE))
 M_parca_ek <- lapply(parca_sut, function(cc) M_boot_ek[, cc, drop = FALSE])
 M_parca <- lapply(parca_sut, function(cc) M_boot[, cc, drop = FALSE])
 M_parca_tab <- lapply(parca_sut, function(cc) M_boot_tab[, cc, drop = FALSE])
+# önbellek özeti çarpan matrisini (tohum) de kapsar
+attr(M_parca, "ozet") <- digest::digest(M_parca)
+attr(M_parca_ek, "ozet") <- digest::digest(M_parca_ek)
+attr(M_parca_tab, "ozet") <- digest::digest(M_parca_tab)
 
+# Önbellek özeti: model matrisi sütunları, satır sayısı, ağırlık toplamı, sonuç toplamı, ölçü işlevi, grup dağılımı, katsayılar ve tekrar sayısı.
+# Özet onbellek/boot_ozet.csv içinde tutulur; var olan bir önbellek dosyasının özeti tutmazsa koşu durur (eski tanımla hesaplanmış tekrar kullanılmaz).
+# Özeti kayıtlı olmayan eski önbellek dosyası bir kez kabul edilir ve özeti yazılır (ozet_kaynak = "eski_onbellek").
+ozet_dosya <- file.path(obdir, "boot_ozet.csv")
+boot_ozet <- function(m, w, olcu, grup, katsayi, Mp, b0, fac) {
+  if (is.null(attr(Mp, "ozet"))) stop("Çarpan matrisinin özeti yok")
+  # özgün ağırlıklarla nokta tahmini: veriyi, modeli ve ölçü fonksiyonunun kapanışını (alt grup indeksi gibi) birlikte yakalar
+  Xdeg <- m$X[, m$deg, drop = FALSE]
+  eta <- drop(m$X %*% b0)
+  bd <- b0[m$deg]
+  mus <- lapply(m$Xd, function(Z) plogis(eta + drop((Z - Xdeg) %*% bd)))
+  nokta <- signif(olc_cikar(p_hesap(mus, w, grup), setNames(as.numeric(b0), colnames(m$X)), olcu, katsayi), 9)
+  digest::digest(list(colnames(m$X), nrow(m$X), round(sum(w), 3), round(sum(m$y), 3), deparse(body(olcu)), deparse(formals(olcu)),
+                      if (is.null(grup)) NULL else as.vector(table(grup)), katsayi, sum(vapply(Mp, ncol, 1L)), names(m$Xd), attr(Mp, "ozet"), round(sum(fac), 6), nokta))
+}
+onbellek_ozet_yaz <- function(anahtar, oz, kaynak) {
+  a_ <- anahtar
+  tb <- if (file.exists(ozet_dosya)) fread(ozet_dosya, colClasses = "character") else data.table(anahtar = character(0), ozet = character(0), ozet_kaynak = character(0), tarih = character(0))
+  tb <- rbind(tb[anahtar != a_], data.table(anahtar = a_, ozet = oz, ozet_kaynak = kaynak, tarih = format(Sys.time(), "%Y-%m-%d %H:%M")))
+  fwrite(tb[order(anahtar)], ozet_dosya)
+}
 boot_gc <- function(anahtar, m, w, idx, olcu, b0, grup = NULL, katsayi = character(0), Mp = M_parca, fac = fac_hane) {
   f <- file.path(obdir, paste0("boot_", anahtar, ".rds"))
-  if (file.exists(f)) return(readRDS(f))
+  oz <- boot_ozet(m, w, olcu, grup, katsayi, Mp, b0, fac)
+  if (file.exists(f)) {
+    a_ <- anahtar
+    kayit <- if (file.exists(ozet_dosya)) fread(ozet_dosya, colClasses = "character")[anahtar == a_] else data.table()
+    if (!nrow(kayit)) {
+      onbellek_ozet_yaz(anahtar, oz, "eski_onbellek")
+    } else if (kayit$ozet[1] != oz) {
+      stop("Önbellek özeti tutmuyor: ", basename(f), " başka bir model tanımıyla hesaplanmış. Dosyayı silip yeniden çalıştırın.")
+    }
+    return(readRDS(f))
+  }
   t0 <- Sys.time()
   Xdeg <- m$X[, m$deg, drop = FALSE]
   res <- future_map(Mp, function(Mc) {
@@ -695,6 +775,7 @@ boot_gc <- function(anahtar, m, w, idx, olcu, b0, grup = NULL, katsayi = charact
   Bm <- do.call(rbind, res)
   attr(Bm, "sure_sn") <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
   saveRDS(Bm, f)
+  onbellek_ozet_yaz(anahtar, oz, "hesaplandi")
   Bm
 }
 
@@ -1009,7 +1090,7 @@ karsilastir <- function(a, b, olcu) {
              oran = ta / tb, oran_alt = quantile(oran, 0.025), oran_ust = quantile(oran, 0.975), p_boot = 2 * min(mean(fark <= 0), mean(fark >= 0)))
 }
 gida_kars <- rbindlist(lapply(list(c("et_haftada_az", "meyve_gunluk_degil"), c("et_haftada_az", "sebze_gunluk_degil"), c("meyve_gunluk_degil", "sebze_gunluk_degil")), function(z) rbind(karsilastir(z[1], z[2], "PR"), karsilastir(z[1], z[2], "PD"))))
-fwrite(gida_kars, "Results/H2_gida_gruplari_karsilastirma.csv")
+fwrite(gida_kars, file.path(kapsam_disi, "H2_gida_gruplari_karsilastirma.csv"))
 print(gida_kars)
 
 h2_gelir <- rbindlist(lapply(h2_y, function(v) {
@@ -1360,15 +1441,19 @@ olcu_ds <- function(p) setNames(100 * unname(p[paste0(names(ds_sen), "|T")]), na
 ikincil_calistir("eski_hipotez_A_x_diyet_skor", "odeme_tibbi", yt11, idx_y[k11], "FB030", paste(ds_form, "+", eski_kov), ds_sen, olcu_ds)
 ikincil <- rbindlist(ikincil, fill = TRUE)
 ikincil_hucre <- rbindlist(ikincil_hucre, fill = TRUE)
-fwrite(ikincil, "Results/ikincil_kesifsel_sonuclar.csv")
-fwrite(ikincil_hucre, "Results/ikincil_hucre_sayilari.csv")
+# depo çıktıları ve log maskeli nesnelerden yazılır; tablolar ham nesneden kurulur ve aynı hücreleri gizler
+ikincil_cikti <- kucuk_tahmin_maskele(ikincil, ikincil_hucre[, .(analiz, A, ikinci = fcoalesce(as.integer(C_fert), as.integer(B)), n, olay)])
+ikincil_hucre_cikti <- kucuk_maskele(ikincil_hucre, c("n", "olay"), grup = c("analiz", "A"))
+fwrite(ikincil_cikti[analiz != "eski_hipotez_A_x_diyet_skor"], "Results/ikincil_kesifsel_sonuclar.csv")
+fwrite(ikincil_hucre_cikti[analiz != "eski_hipotez_A_x_diyet_skor"], "Results/ikincil_hucre_sayilari.csv")
+fwrite(ikincil[analiz == "eski_hipotez_A_x_diyet_skor"], file.path(kapsam_disi, "eski_hipotez_diyet_skoru.csv"))
 figS3 <- ikincil[analiz == "eski_hipotez_A_x_diyet_skor", .(olcu, tahmin, alt, ust)]
 figS3[, `:=`(A = as.integer(sub("a(\\d)_d.*", "\\1", olcu)), diyet_skor = as.integer(sub(".*_d", "", olcu)))]
 fwrite(figS3, file.path(ddir, "figur_verileri", "figS3b_diyet_skor_egrisi.csv"))
 fwrite(merge(ikincil[analiz == "eski_hipotez_AxB" & olcu %in% c("p00", "p01", "p10", "p11"), .(olcu, tahmin, alt, ust)], ikincil_hucre[analiz == "eski_hipotez_AxB", .(olcu = paste0("p", A, B), n, olay, kucuk)], by = "olcu"),
        file.path(ddir, "figur_verileri", "figS3a_eski_hipotez_hucre.csv"))
-print(ikincil[olcu %in% c("p00", "p01", "p10", "p11", "Delta", "PD_A", "PR_A", "PD", "PR", "p0", "p1"), .(analiz, olcu, tahmin, alt, ust, n, olay, olay_parametre)])
-print(ikincil_hucre)
+print(ikincil_cikti[olcu %in% c("p00", "p01", "p10", "p11", "Delta", "PD_A", "PR_A", "PD", "PR", "p0", "p1"), .(analiz, olcu, tahmin, alt, ust, n, olay, olay_parametre)])
+print(ikincil_hucre_cikti)
 
 hane_m[, `:=`(f_he040 = factor(pmin(HE040, 5)), f_ckat = factor(C_hane_sayi), f_nkron = factor(pmin(n_kronik, 3)), f_ibbs2 = factor(HB031), f_he100 = factor(HE100), f_yoks6 = factor(pmin(hane_yoksunluk_6, 5)),
               f_konut = factor(fifelse(is.na(konut_maliyet_asiri_yuk), 9, konut_maliyet_asiri_yuk)), dis_kod4 = as.integer(MODUL1_H_1 == 4))]
@@ -1552,146 +1637,21 @@ fwrite(h2_bolge, "Results/H2_bolgeye_gore.csv")
 ETIKET_H2 <- c(et_haftada_az = "Meat, chicken or fish less than once a week", meyve_gunluk_degil = "Fruit less than once a day", sebze_gunluk_degil = "Vegetables or salad less than once a day")
 
 dir.create("Results/Supplementary", showWarnings = FALSE)
-f1 <- function(x) formatC(x, format = "f", digits = 1, big.mark = ",")
-f2 <- function(x) formatC(x, format = "f", digits = 2, big.mark = ",")
-nfmt <- function(n) formatC(n, format = "d", big.mark = ",")
-ga <- function(e, l, u, d = 1) paste0(formatC(e, format = "f", digits = d), " (", formatC(l, format = "f", digits = d), ", ", formatC(u, format = "f", digits = d), ")")
-pfmt <- function(p) fifelse(is.na(p), "", fifelse(p < 0.001, "<0.001", formatC(p, format = "f", digits = 3)))
-yazi_tipi_t <- "Times New Roman"
-tablo_bicim <- function(ft, notlar = character(0), grup_satir = integer(0)) {
-  ft <- font(ft, fontname = yazi_tipi_t, part = "all")
-  ft <- fontsize(ft, size = 9, part = "all")
-  ft <- border_remove(ft)
-  ust <- fp_border(color = "black", width = 1)
-  ince <- fp_border(color = "black", width = 0.5)
-  ft <- hline_top(ft, border = ust, part = "header")
-  ft <- hline_bottom(ft, border = ince, part = "header")
-  ft <- hline_bottom(ft, border = ust, part = "body")
-  ft <- bold(ft, part = "header")
-  ft <- align(ft, align = "center", part = "header")
-  ft <- align(ft, j = 1, align = "left", part = "all")
-  ft <- valign(ft, valign = "center", part = "header")
-  ft <- padding(ft, padding.top = 1, padding.bottom = 1, part = "all")
-  if (length(grup_satir)) ft <- bold(ft, i = grup_satir, j = 1, part = "body")
-  for (k in seq_along(notlar)) ft <- add_footer_lines(ft, values = notlar[k])
-  if (length(notlar)) {
-    ft <- fontsize(ft, size = 8, part = "footer")
-    ft <- font(ft, fontname = yazi_tipi_t, part = "footer")
-  }
-  ft <- autofit(ft)
-  ft
-}
-simge_re <- "(_|\\^)\\{([^}]*)\\}"
-duz <- function(x) gsub(simge_re, "\\2", x)
-parcala <- function(s) {
-  m <- gregexpr(simge_re, s, perl = TRUE)[[1]]
-  bas <- c(1, m + attr(m, "match.length"))
-  out <- list()
-  for (k in seq_along(m)) {
-    if (m[k] > bas[k]) out[[length(out) + 1]] <- as_chunk(substr(s, bas[k], m[k] - 1))
-    tok <- substr(s, m[k], m[k] + attr(m, "match.length")[k] - 1)
-    ic <- sub(simge_re, "\\2", tok)
-    out[[length(out) + 1]] <- if (substr(tok, 1, 1) == "_") as_sub(ic) else as_sup(ic)
-  }
-  if (bas[length(bas)] <= nchar(s)) out[[length(out) + 1]] <- as_chunk(substr(s, bas[length(bas)], nchar(s)))
-  out
-}
-simge_uygula <- function(ft, disp, notlar) {
-  for (j in seq_len(ncol(disp))) for (i in which(grepl(simge_re, disp[[j]]))) ft <- compose(ft, i = i, j = j, part = "body", value = do.call(as_paragraph, parcala(disp[[j]][i])))
-  for (k in which(grepl(simge_re, notlar))) ft <- compose(ft, i = k, j = 1, part = "footer", value = do.call(as_paragraph, parcala(notlar[k])))
-  ft
-}
-tablo_yaz <- function(ft, dosya, baslik, yatay = FALSE) {
-  doc <- read_docx()
-  doc <- body_set_default_section(doc, prop_section(page_size = page_size(orient = if (yatay) "landscape" else "portrait"), page_margins = page_mar(top = 0.8, bottom = 0.8, left = 0.8, right = 0.8)))
-  doc <- body_add_fpar(doc, fpar(ftext(baslik, prop = fp_text(font.family = yazi_tipi_t, font.size = 10, bold = TRUE))))
-  doc <- body_add_flextable(doc, ft)
-  print(doc, target = dosya)
-}
-wb <- createWorkbook()
-xl_stil <- list(
-  govde = createStyle(fontName = yazi_tipi_t, fontSize = 10, valign = "center"),
-  baslik = createStyle(fontName = yazi_tipi_t, fontSize = 10, textDecoration = "bold", halign = "center", valign = "center", wrapText = TRUE),
-  ust = createStyle(border = "top", borderStyle = "medium"),
-  alt_ince = createStyle(border = "bottom", borderStyle = "thin"),
-  alt_kalin = createStyle(border = "bottom", borderStyle = "medium"),
-  not = createStyle(fontName = yazi_tipi_t, fontSize = 8),
-  kalin = createStyle(textDecoration = "bold"),
-  tbaslik = createStyle(fontName = yazi_tipi_t, fontSize = 10, textDecoration = "bold")
-)
+source("Codes/sayi_bicim.R", encoding = "UTF-8")
+sinama_py <- system2(py, c("-I", shQuote(normalizePath("Codes/sayi_bicim.py"))), stdout = TRUE)
+Encoding(sinama_py) <- "UTF-8"
+if (!identical(sinama_py, sinama_metni())) stop("sayi_bicim: R ve Python biçimleyicisi sınama değerlerinde aynı metni vermiyor")
+f1 <- function(x) sayi(x, 1)
+f2 <- function(x) sayi(x, 2)
+nfmt <- function(n) tam_sayi(n)
+ga <- function(e, l, u, d = 1, bos = 0) tahmin_ga(e, l, u, d, bos)
+bos_deger <- function(o) if (grepl("^(PR|OR)", o)) 1 else 0
+pfmt <- function(p) fifelse(is.na(p), "", fifelse(p < 0.001, "<0.001", sayi(p, 3)))
 tablo_listesi <- list()
 tablo_cikar <- function(disp, ad, baslik, ust = NULL, notlar = character(0), grup_satir = integer(0), girinti = integer(0), yatay = FALSE, klasor = "Results", kalin = list()) {
   disp <- as.data.frame(disp, stringsAsFactors = FALSE, check.names = FALSE)
-  disp[] <- lapply(disp, function(x) gsub("(^|[ (\\[,;])-([0-9.])", "\\1\u2212\\2", x))
-  ft <- flextable(disp)
-  jj_cizgi <- integer(0)
-  if (!is.null(ust)) {
-    seg <- rep(ust$degerler, ust$genislik)
-    alt_lab <- trimws(names(disp))
-    alt_lab[ust$dikey] <- seg[ust$dikey]
-    ft <- set_header_df(ft, mapping = data.frame(col_keys = names(disp), ust = seg, alt = alt_lab, stringsAsFactors = FALSE), key = "col_keys")
-    ft <- merge_h(ft, i = 1, part = "header")
-    ft <- merge_v(ft, part = "header")
-    bas_j <- cumsum(c(1, head(ust$genislik, -1)))
-    jj_cizgi <- unlist(lapply(which(ust$cizgi), function(k) bas_j[k]:(bas_j[k] + ust$genislik[k] - 1)))
-  } else {
-    ft <- set_header_labels(ft, values = setNames(as.list(trimws(names(disp))), names(disp)))
-  }
-  ft <- tablo_bicim(ft, duz(notlar), grup_satir)
-  ft <- simge_uygula(ft, disp, notlar)
-  ft <- font(ft, fontname = yazi_tipi_t, part = "all")
-  ft <- fontsize(ft, size = 8, part = "footer")
-  if (length(girinti)) ft <- padding(ft, i = girinti, j = 1, padding.left = 12, part = "body")
-  for (kh in kalin) ft <- bold(ft, i = kh[1], j = kh[2], part = "body")
-  if (length(jj_cizgi)) ft <- hline(ft, i = 1, j = jj_cizgi, border = fp_border(color = "black", width = 0.5), part = "header")
-  ft <- align(ft, j = 1, align = "left", part = "header")
-  tablo_yaz(ft, file.path(klasor, paste0(ad, ".docx")), baslik, yatay)
-  disp_x <- disp
-  notlar_x <- notlar
-  disp[] <- lapply(disp, duz)
-  notlar <- duz(notlar)
-  fwrite(disp, file.path(klasor, paste0(ad, ".csv")))
-  sayfa <- ad
-  addWorksheet(wb, sayfa)
-  writeData(wb, sayfa, baslik, startRow = 1, startCol = 1)
-  addStyle(wb, sayfa, xl_stil$tbaslik, rows = 1, cols = 1)
-  r0 <- 3
-  nc <- ncol(disp)
-  if (!is.null(ust)) {
-    bas <- unlist(mapply(function(v, w) c(v, rep("", w - 1)), ust$degerler, ust$genislik))
-    writeData(wb, sayfa, t(bas), startRow = r0, startCol = 1, colNames = FALSE)
-    cc <- 1
-    for (k in seq_along(ust$genislik)) {
-      if (ust$genislik[k] > 1) mergeCells(wb, sayfa, cols = cc:(cc + ust$genislik[k] - 1), rows = r0)
-      cc <- cc + ust$genislik[k]
-    }
-    for (j in ust$dikey) {
-      mergeCells(wb, sayfa, cols = j, rows = r0:(r0 + 1))
-      writeData(wb, sayfa, trimws(names(disp)[j]), startRow = r0, startCol = j)
-    }
-    addStyle(wb, sayfa, xl_stil$baslik, rows = r0, cols = 1:nc, gridExpand = TRUE)
-    addStyle(wb, sayfa, xl_stil$ust, rows = r0, cols = 1:nc, gridExpand = TRUE, stack = TRUE)
-    r0 <- r0 + 1
-    hdr <- trimws(names(disp))
-    hdr[ust$dikey] <- ""
-    writeData(wb, sayfa, t(hdr), startRow = r0, startCol = 1, colNames = FALSE)
-  } else {
-    writeData(wb, sayfa, t(trimws(names(disp))), startRow = r0, startCol = 1, colNames = FALSE)
-    addStyle(wb, sayfa, xl_stil$ust, rows = r0, cols = 1:nc, gridExpand = TRUE, stack = TRUE)
-  }
-  addStyle(wb, sayfa, xl_stil$baslik, rows = r0, cols = 1:nc, gridExpand = TRUE, stack = TRUE)
-  addStyle(wb, sayfa, xl_stil$alt_ince, rows = r0, cols = 1:nc, gridExpand = TRUE, stack = TRUE)
-  writeData(wb, sayfa, disp_x, startRow = r0 + 1, startCol = 1, colNames = FALSE)
-  addStyle(wb, sayfa, xl_stil$govde, rows = (r0 + 1):(r0 + nrow(disp)), cols = 1:nc, gridExpand = TRUE, stack = TRUE)
-  addStyle(wb, sayfa, xl_stil$alt_kalin, rows = r0 + nrow(disp), cols = 1:nc, gridExpand = TRUE, stack = TRUE)
-  if (length(grup_satir)) addStyle(wb, sayfa, xl_stil$kalin, rows = r0 + grup_satir, cols = 1, stack = TRUE)
-  if (length(notlar)) {
-    writeData(wb, sayfa, notlar_x, startRow = r0 + nrow(disp) + 1, startCol = 1)
-    addStyle(wb, sayfa, xl_stil$not, rows = r0 + nrow(disp) + seq_along(notlar), cols = 1, stack = TRUE)
-  }
-  setColWidths(wb, sayfa, cols = 1:nc, widths = c(46, rep(15, nc - 1)))
-  tablo_listesi[[ad]] <<- disp
-  invisible(ft)
+  tablo_listesi[[ad]] <<- list(disp = disp, baslik = baslik, ust = ust, notlar = notlar, grup_satir = grup_satir, girinti = girinti, yatay = yatay, kalin = kalin)
+  invisible(NULL)
 }
 
 kat_disp <- function(tt, toplam_satir, gruplar = c("Total", "0", "1"), birim_ad) {
@@ -1762,12 +1722,12 @@ t2 <- rbindlist(lapply(h2_y, function(v) {
 }))
 tablo_cikar(t2, "Table2", "Table 2. Standardized prevalence of low-frequency consumption among adults by household food affordability, Income and Living Conditions Survey 2025.",
             notlar = c("Standardized prevalences from survey-weighted logistic regression with g-computation over the adult population (weight FB030); the model includes affordability interacted with age (natural spline, 4 df), sex, education, equivalized income quintile, region (NUTS-1), household size and number of members aged <18 years.",
-                       "95% CI, percentile intervals from 4,000 household-level Rao\u2013Wu\u2013Yue\u2013Beaumont bootstrap replicates. pp, percentage points. Meat outcome excludes vegetarian or vegan adults (n = 195).",
+                       "95% CI, percentile intervals from 4000 household-level Rao\u2013Wu\u2013Yue\u2013Beaumont bootstrap replicates. pp, percentage points. Meat outcome excludes vegetarian or vegan adults (n = 195).",
                        "Ordinal OR, odds ratio for a lower consumption-frequency category from survey-weighted proportional odds models with the same covariates (main effects). ^{a} Proportional odds assumption not met for vegetables; cut-point-specific odds ratios in Supplementary Table S14."), yatay = TRUE)
 
 h1_ana_tab <- h1_tab[model == h1_ana]
 h1y_ana_tab <- h1y_tab[model == h1y_ana]
-sat <- function(tb, k, d = 1) if (nrow(tb[olcu == k])) ga(tb[olcu == k, tahmin], tb[olcu == k, alt], tb[olcu == k, ust], d) else ""
+sat <- function(tb, k, d = 1) if (nrow(tb[olcu == k])) ga(tb[olcu == k, tahmin], tb[olcu == k, alt], tb[olcu == k, ust], d, bos_deger(k)) else ""
 t3_modeller <- c(minimal = "Minimal", cekirdek = "Core", cekirdek_ihtiyac = "Core + need (main)", nihai = "Fully adjusted", nihai_esnek = "Flexible")
 t3_blok <- function(tab, hc, cv, ad, nn, modeller = t3_modeller, et = NULL, olc_ek = NULL) {
   if (is.null(et)) et <- c("00" = "Can afford, no adult with chronic illness", "01" = "Can afford, adult with chronic illness", "10" = "Cannot afford, no adult with chronic illness", "11" = "Cannot afford, adult with chronic illness")
@@ -1802,7 +1762,7 @@ tablo_cikar(t3, "Table3", "Table 3. Household subjective burden of medical or me
             ust = list(degerler = c("Group", "n", "Events", "Crude %", "Standardized % or estimate (95% CI)"), genislik = c(1, 1, 1, 1, 5), dikey = 1:4, cizgi = c(FALSE, FALSE, FALSE, FALSE, TRUE)),
             notlar = c("Outcome: medical care or medicine expenditure in the past 12 months was a heavy burden for the household (MODUL1_H_1 = 1 or MODUL1_H_3 = 1); in the adult block the household outcome is linked to each adult and the modifier is the adult's own chronic illness. n and events unweighted; crude % weighted.",
                        "Standardized prevalences from survey-weighted logistic regression with g-computation (households: weight HB040; adults: weight FB030, household clusters). Minimal: affordability \u00d7 chronic illness, age and sex (households: of the reference person) and equivalized income quintile. Core: adds to the minimal model the number of adults, members aged <18 and \u226565 years, highest education of adults and region (households) or education, region, household size and members aged <18 years (adults). Core + need (main model): adds to the core model the number of adults with activity limitation (households) or the adult's own activity limitation (adults). Fully adjusted: adds the numbers of adults with disability (WG-SS) and with bad self-rated health (households) or self-rated health (adults), which may lie on the pathway from chronic illness. Flexible: fully adjusted model with affordability interacted with every covariate.",
-                       "\u0394 = p_{11} \u2212 p_{10} \u2212 p_{01} + p_{00} (first subscript affordability, second chronic illness); RERI = \u0394/p_{00}; AP = \u0394/p_{11}. 95% CI, percentile intervals from household-level bootstrap replicates (main model 4,000; other columns 2,000). pp, percentage points. The product-term odds ratio is shown for comparison only."),
+                       "\u0394 = p_{11} \u2212 p_{10} \u2212 p_{01} + p_{00} (first subscript affordability, second chronic illness); RERI = \u0394/p_{00}; AP = \u0394/p_{11}. 95% CI, percentile intervals from household-level bootstrap replicates (main model 4000; other columns 2000). pp, percentage points. The product-term odds ratio is shown for comparison only."),
             grup_satir = c(1L, nrow(t3a) + 1L), yatay = TRUE)
 
 bos_satir <- function(ad, nc) as.data.table(as.list(setNames(c(ad, rep("", nc - 1)), paste0("V", seq_len(nc)))))
@@ -1839,11 +1799,11 @@ for (cc in list(list("odeme_tibbi_AxC", "Unmet medical need because of cost (adu
     v0 <- hc[A == 0 & C_fert == ci]
     v1 <- hc[A == 1 & C_fert == ci]
     lab <- paste0("Difference within stratum: ", if (ci == 0) "no chronic illness" else "chronic illness", " (events ", v0$olay, " / ", v1$olay, ")")
-    pdc <- paste0(sat(t, paste0("PD_C", ci), 2), if (ci == 0 && ref_az) "\u2021" else "")
+    pdc <- if (ci == 0 && ref_az) "not estimated (<20 events)" else sat(t, paste0("PD_C", ci), 2)
     s5_satir[[length(s5_satir) + 1]] <- s5r(lab, if (v0$olay < 20) "<20 events" else sat(t, paste0("p0", ci), 2), if (v1$olay < 20) "<20 events" else sat(t, paste0("p1", ci), 2), pdc)
     s5_kalin[[length(s5_kalin) + 1]] <- c(length(s5_satir), 4L)
   }
-  s5_satir[[length(s5_satir) + 1]] <- s5r(paste0("Additive interaction \u0394 with chronic illness, pp (exploratory", if (ref_az) "; reference cell <20 events)" else ")"), "", "", paste0(sat(t, "Delta", 2), if (ref_az) "\u2021" else ""))
+  s5_satir[[length(s5_satir) + 1]] <- s5r("Additive interaction \u0394 with chronic illness, pp (exploratory)", "", "", if (ref_az) "not estimated (<20 events)" else sat(t, "Delta", 2))
 }
 for (cc in list(list("uzman_hic_kronik_A", "No specialist visit in past 12 months, adults with chronic illness"), list("uzman_hic_kronik_A_boslar_hic", "No specialist visit, routing blanks counted as no visit"),
                 list("dis_yuk_A", "Dental expenditure a heavy burden, households"), list("dis_yuk_A_harcama_var", "Dental expenditure a heavy burden, households with dental expenditure"),
@@ -1855,7 +1815,7 @@ s5 <- rbindlist(s5_satir)
 gir5 <- setdiff(seq_len(nrow(s5)), c(grp, alt_bas))
 tablo_cikar(s5, "TableS5", "Table S5. Unmet need for medical and dental care, reasons, specialist visits and dental expenditure burden by household food affordability.",
             notlar = c("Reasons: adults aged 18+ reporting a medical care need in each survey year (FS050 = 1 or 2); cost = FS060 code 1; system = distance or transport (3) and late appointment (5); personal = time, fear, waiting for the problem to resolve, not knowing a good doctor, other (2, 4, 6, 7, 8). Weighted % with 95% CI (household clusters).",
-                       "Standardized prevalences (2025) from survey-weighted logistic models with g-computation; covariates for unmet need: age spline, sex, income quintile, region, education; specialist visits: core adult covariates and activity limitation; dental burden: household main-model covariates (core + need) and chronic illness. Differences within chronic-illness strata (bold) are the primary contrasts for unmet need; \u0394 is exploratory. 95% CI, bootstrap percentiles (2,000 replicates). Cells with <20 events are not shown separately; their model-based values enter the contrasts. \u2020 20\u201350 observations. \u2021 Uses the reference cell (can afford, no chronic illness) with 19 events."),
+                       "Standardized prevalences (2025) from survey-weighted logistic models with g-computation; covariates for unmet need: age spline, sex, income quintile, region, education; specialist visits: core adult covariates and activity limitation; dental burden: household main-model covariates (core + need) and chronic illness. Differences within chronic-illness strata (bold) are the primary contrasts for unmet need; \u0394 is exploratory. 95% CI, bootstrap percentiles (2000 replicates). Cells with fewer than 20 events are not shown, and contrasts that require such a cell (difference within the stratum, \u0394) are not estimated (analysis plan, stage 5). \u2020 20\u201350 observations."),
             grup_satir = grp, girinti = gir5, klasor = "Results/Supplementary", yatay = TRUE, kalin = s5_kalin)
 
 s6h <- orman[, .(Analysis = aciklama, Level = fifelse(grepl("^10", analiz), "Adults", "Households"), n = nfmt(n), Events = nfmt(olay), `Estimate (95% CI)` = ga(tahmin, alt, ust, 2))]
@@ -1866,7 +1826,7 @@ s6 <- rbind(data.table(Analysis = "Hypothesis 1: additive interaction between af
             data.table(Analysis = "Hypothesis 2: standardized prevalence difference, cannot vs can afford", Level = "", n = "", Events = "", `Estimate (95% CI)` = "", Measure = ""), s6d)
 setcolorder(s6, c("Analysis", "Level", "Measure", "n", "Events", "Estimate (95% CI)"))
 tablo_cikar(s6, "TableS6", "Table S6. Sensitivity analyses.",
-            notlar = c("Unless stated otherwise, each row re-estimates the main model with one change (Hypothesis 1: main-effects logistic g-computation with core and need covariates; Hypothesis 2: flexible logistic g-computation). In the two activity-limitation modifier rows the number of adults with activity limitation is removed from the covariates; the second row adds the number of adults with chronic illness (0, 1, 2, \u22653). 95% CI, bootstrap percentiles (main estimates 4,000, other rows 2,000 household-level replicates). The overlapping-strata row restricts standardization to income \u00d7 region \u00d7 education strata in which every cell had \u226520 observations; for Hypothesis 2 only linearization-based uncertainty is computed for that row and is not shown.",
+            notlar = c("Unless stated otherwise, each row re-estimates the main model with one change (Hypothesis 1: main-effects logistic g-computation with core and need covariates; Hypothesis 2: flexible logistic g-computation). In the two activity-limitation modifier rows the number of adults with activity limitation is removed from the covariates; the second row adds the number of adults with chronic illness (0, 1, 2, \u22653). 95% CI, bootstrap percentiles (main estimates 4000, other rows 2000 household-level replicates). The overlapping-strata row restricts standardization to income \u00d7 region \u00d7 education strata in which every cell had \u226520 observations; for Hypothesis 2 only linearization-based uncertainty is computed for that row and is not shown.",
                        "No household clustering: linearization standard errors treating adults as independent (shown to document the clustering effect only)."),
             grup_satir = c(1L, nrow(s6h) + 2L), girinti = setdiff(seq_len(nrow(s6)), c(1L, nrow(s6h) + 2L)), klasor = "Results/Supplementary", yatay = TRUE)
 
@@ -1882,9 +1842,9 @@ s9 <- rbindlist(lapply(c("00", "01", "10", "11"), function(k) {
              n = nfmt(x$n), Events = nfmt(x$olay), `Standardized % (95% CI)` = if (x$olay < 20) "<20 events" else paste0(sat(eht, paste0("p", k), 2), if (x$olay <= 50) "\u2020" else ""))
 }))
 s9 <- rbind(s9, data.table(Group = c("Additive interaction \u0394, pp", "Difference cannot vs can afford (pp)", "Prevalence ratio cannot vs can afford", "Events per model parameter"),
-                           n = "", Events = "", `Standardized % (95% CI)` = c(sat(eht, "Delta", 2), sat(eht, "PD_A", 2), sat(eht, "PR_A", 2), f1(eh_epv))))
+                           n = "", Events = "", `Standardized % (95% CI)` = c(if (any(ehc$olay < 20)) "not estimated (<20 events)" else sat(eht, "Delta", 2), sat(eht, "PD_A", 2), sat(eht, "PR_A", 2), f1(eh_epv))))
 tablo_cikar(s9, "TableS9", "Table S9. Exploratory analysis: unmet medical need because of cost by food affordability and fruit and vegetable consumption (adults reporting a medical care need).",
-            notlar = c("Survey-weighted logistic model with affordability \u00d7 fruit and vegetable consumption, age spline, sex, income quintile and region; g-computation; 95% CI from 2,000 household bootstrap replicates. The cell with <20 events is not shown separately; \u0394 uses its model-based value and is exploratory. \u2020 20\u201350 events.",
+            notlar = c("Survey-weighted logistic model with affordability \u00d7 fruit and vegetable consumption, age spline, sex, income quintile and region; g-computation; 95% CI from 2000 household bootstrap replicates. Cells with fewer than 20 events are not shown; \u0394 requires such a cell and is not estimated (analysis plan, stage 5). \u2020 20\u201350 events.",
                        paste0("Log odds ratio of the product term: survey-weighted ", f2(coef(sg_eh)["A:B"]), "; unweighted maximum likelihood ", f2(coef(ml_eh)["A:B"]), "; unweighted Firth ", f2(coef(firth_eh)["A:B"]), ".")),
             klasor = "Results/Supplementary")
 
@@ -1896,7 +1856,7 @@ s10 <- rbindlist(lapply(list(c("odeme_tibbi", "Unmet medical need because of cos
   }))
 }))
 tablo_cikar(s10, "TableS10", "Table S10. Household-respondent check: associations of household food affordability with outcomes reported by each adult in the individual questionnaire.",
-            notlar = c("The affordability item is answered for the household; the outcomes come from each adult's individual interview. Adults who are not the household reference person are less likely to have answered the household questionnaire themselves, so their associations are less exposed, but not immune, to same-respondent reporting; the household respondent is not identified in the data. Standardized prevalences from survey-weighted logistic models with g-computation (cost outcomes: age, sex and income quintile because of few events; specialist visits: age spline, sex, income quintile, region, education, activity limitation); 95% CI, 2,000 household bootstrap replicates."),
+            notlar = c("The affordability item is answered for the household; the outcomes come from each adult's individual interview. Adults who are not the household reference person are less likely to have answered the household questionnaire themselves, so their associations are less exposed, but not immune, to same-respondent reporting; the household respondent is not identified in the data. Standardized prevalences from survey-weighted logistic models with g-computation (cost outcomes: age, sex and income quintile because of few events; specialist visits: age spline, sex, income quintile, region, education, activity limitation); 95% CI, 2000 household bootstrap replicates."),
             klasor = "Results/Supplementary", yatay = TRUE)
 
 mk_ad <- c(minimal = "Minimal", cekirdek_ihtiyac = "Core + need", cekirdek = "Core", nihai = "Final (main effects)", nihai_esnek = "Final, flexible (main)")
@@ -1941,7 +1901,7 @@ s13k <- gida_kars[, .(Outcome = paste0("Comparison: ", sub("et_haftada_az", "mea
                       `Difference, pp (95% CI)` = paste0(ga(fark, fark_alt, fark_ust, 2), "; p = ", pfmt(p_boot)), `PR (95% CI)` = ga(oran, oran_alt, oran_ust, 2))]
 setnames(s13k, "n can / cannot afford", "n can / cannot afford")
 tablo_cikar(rbind(s13, s13k), "TableS13", "Table S13. Standardized prevalence of low-frequency consumption by food affordability within equivalized income quintiles, and comparison between food groups.",
-            notlar = c("Standardized prevalences from the flexible survey-weighted logistic model (affordability interacted with all covariates, including income quintile), standardized to the adults of each quintile. 95% CI, bootstrap percentiles (4,000 replicates).",
+            notlar = c("Standardized prevalences from the flexible survey-weighted logistic model (affordability interacted with all covariates, including income quintile), standardized to the adults of each quintile. 95% CI, bootstrap percentiles (4000 replicates).",
                        "Comparison rows: difference and ratio of the prevalence ratios (or prevalence differences) of two food groups computed within each paired bootstrap replicate; p, two-sided bootstrap p value. Exploratory."),
             klasor = "Results/Supplementary", yatay = TRUE)
 
@@ -1967,7 +1927,7 @@ tablo_cikar(s15, "TableS15", "Table S15. Share unable to afford a meal with meat
 s16 <- h2_bolge[, .(Outcome = ETIKET_H2[sonuc], Region = bolge_ad, `n can / cannot afford` = paste0(nfmt(n_A0), " / ", nfmt(n_A1)),
                     `Difference, pp (95% CI)` = paste0(ga(PD, PD_alt, PD_ust), fifelse(kucuk == "flag", "\u2020", "")), `PR (95% CI)` = ga(PR, PR_alt, PR_ust, 2))]
 tablo_cikar(s16, "TableS16", "Table S16. Standardized prevalence difference of low-frequency consumption by food affordability within NUTS-1 regions (exploratory).",
-            notlar = c("Effect-modification screen (protocol step 6): affordability \u00d7 region interaction Wald p < 0.01 for all three outcomes. Estimates from the flexible survey-weighted logistic model standardized to the adults of each region; 95% CI, bootstrap percentiles (2,000 replicates). The national estimate remains the main result. \u2020 20\u201350 adults in a group."),
+            notlar = c("Effect-modification screen (protocol step 6): affordability \u00d7 region interaction Wald p < 0.01 for all three outcomes. Estimates from the flexible survey-weighted logistic model standardized to the adults of each region; 95% CI, bootstrap percentiles (2000 replicates). The national estimate remains the main result. \u2020 20\u201350 adults in a group."),
             klasor = "Results/Supplementary", yatay = TRUE)
 
 hg <- hucre_svy(des_h, "Y_saglik_yuk", "A", "C_hane_gali", hane_m, "HB040")
@@ -1982,25 +1942,41 @@ s17 <- t3_blok(gali_tab, hucre_g_n, "C_hane_gali", "Households", nrow(hane_m),
 tablo_cikar(s17, "TableS17", "Table S17. Household subjective burden of medical or medicine expenditure by food affordability and activity limitation (exploratory).",
             ust = list(degerler = c("Group", "n", "Events", "Crude %", "Standardized % or estimate (95% CI)"), genislik = c(1, 1, 1, 1, 2), dikey = 1:4, cizgi = c(FALSE, FALSE, FALSE, FALSE, TRUE)),
             notlar = c("Exploratory analysis. Modifier: at least one adult in the household with a long-standing limitation in usual activities because of health problems (GALI, FS030 = 1 or 2). Outcome as in Table 3. n and events unweighted; crude % weighted (HB040).",
-                       "Standardized prevalences from survey-weighted main-effects logistic regression with g-computation. Core covariates: equivalized income quintile, number of adults, members aged <18 and \u226565 years, age and sex of the reference person, highest education of adults and region; the number of adults with activity limitation is not included because it defines the modifier. Second column: additionally adjusted for the number of adults with chronic illness (0, 1, 2, \u22653); this column was added after the first had been inspected.",
-                       "\u0394 = p_{11} \u2212 p_{10} \u2212 p_{01} + p_{00} (first subscript affordability, second activity limitation); RERI = \u0394/p_{00}; AP = \u0394/p_{11}. 95% CI, percentile intervals from 2,000 household-level bootstrap replicates. pp, percentage points."),
+                       "Standardized prevalences from survey-weighted main-effects logistic regression with g-computation. Core covariates: equivalized income quintile, number of adults, members aged <18 and \u226565 years, age and sex of the reference person, highest education of adults and region; the number of adults with activity limitation is not included because it defines the modifier. Second column: additionally adjusted for the number of adults with chronic illness (0, 1, 2, \u22653).",
+                       "\u0394 = p_{11} \u2212 p_{10} \u2212 p_{01} + p_{00} (first subscript affordability, second activity limitation); RERI = \u0394/p_{00}; AP = \u0394/p_{11}. 95% CI, percentile intervals from 2000 household-level bootstrap replicates. pp, percentage points."),
             grup_satir = 1L, klasor = "Results/Supplementary")
-lca_gerekli <- c(file.path(ddir, "lca_siniflar.parquet"), "Results/lca_uyum.csv", "Results/lca_madde_olasiliklari.csv", "Results/lca_bch_uzak_sonuclar.csv")
-if (!all(file.exists(lca_gerekli))) {
+dis_kos <- function(komut, arg, gunluk) {
+  plan(sequential)
   t0 <- Sys.time()
-  system2(py, "Codes/lca.py", stdout = "Results/log/lca_konsol.txt", stderr = "Results/log/lca_konsol.txt")
-  cat("lca.py suresi (dk):", round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 2), "\n")
+  durum <- system2(komut, arg, stdout = gunluk, stderr = gunluk)
+  plan(multisession, workers = isci_sayisi)
+  cat(basename(arg[1]), "suresi (dk):", round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 2), "\n")
+  if (!identical(as.integer(durum), 0L)) stop(basename(arg[1]), " basarisiz (cikis kodu ", durum, "); ayrinti: ", gunluk)
+  invisible(durum)
 }
+lca_gerekli <- c(file.path(ddir, "lca_siniflar.parquet"), "Results/lca_uyum.csv", "Results/lca_madde_olasiliklari.csv", "Results/lca_bch_uzak_sonuclar.csv")
+if (!all(file.exists(lca_gerekli))) dis_kos(py, "Codes/lca.py", "Results/log/lca_konsol.txt")
 lca_uyum <- fread("Results/lca_uyum.csv")
 lca_madde <- fread("Results/lca_madde_olasiliklari.csv")
+if (any(lca_madde$model != "ortak")) {
+  fwrite(lca_madde[model != "ortak"], file.path(kapsam_disi, "lca_dort_gosterge_madde_olasiliklari.csv"))
+  fwrite(lca_madde[model == "ortak"], "Results/lca_madde_olasiliklari.csv")
+}
+lca_madde <- rbind(fread("Results/lca_madde_olasiliklari.csv"), fread(file.path(kapsam_disi, "lca_dort_gosterge_madde_olasiliklari.csv")))
 lca_pay <- fread("Results/lca_sinif_paylari.csv")
+if (any(lca_pay$kirilim != "Total")) {
+  fwrite(lca_pay[kirilim != "Total"], file.path(kapsam_disi, "lca_sinif_paylari_gelir_bolge.csv"))
+  fwrite(lca_pay[kirilim == "Total"], "Results/lca_sinif_paylari.csv")
+}
+lca_pay <- rbind(fread("Results/lca_sinif_paylari.csv"), fread(file.path(kapsam_disi, "lca_sinif_paylari_gelir_bolge.csv")))
 lca_bch <- fread("Results/lca_bch_uzak_sonuclar.csv")
-lca_mn <- fread("Results/lca_multinomial.csv")
+if (file.exists("Results/lca_multinomial.csv")) file.rename("Results/lca_multinomial.csv", file.path(kapsam_disi, "lca_multinomial.csv"))
+lca_mn <- fread(file.path(kapsam_disi, "lca_multinomial.csv"))
 lca_ana <- "ortak"
 lca_K <- lca_madde[model == lca_ana & K == 4L, K[1]]
 s2 <- lca_uyum[, .(Model = model, Classes = K, `Log-likelihood` = f1(LL), Parameters = npar, BIC = f1(BIC), aBIC = f1(aBIC), CAIC = f1(CAIC),
                    Entropy = fifelse(is.na(rel_entropi), "\u2013", f2(rel_entropi)), `Smallest class, %` = f1(en_kucuk_sinif_yuzde),
-                   `Best LL replicated, %` = f1(en_iyi_tekrar_yuzde), `BLRT p` = fifelse(is.na(BLRT_p), "\u2013", formatC(BLRT_p, format = "f", digits = 3)))]
+                   `Best LL replicated, %` = f1(en_iyi_tekrar_yuzde), `BLRT p` = fifelse(is.na(BLRT_p), "\u2013", sayi(BLRT_p, 3)))]
 tablo_cikar(s2, "TableS2", "Table S2. Fit statistics of latent class models with 1 to 6 classes, adults aged 18 years and older.",
             notlar = c("Weighted (FB030) latent class models estimated with StepMix; LL, log-likelihood of the best of the random starts; BIC, Bayesian information criterion; aBIC, sample-size adjusted BIC; CAIC, consistent Akaike information criterion; entropy, relative entropy; best LL replicated, share of random starts reaching the best log-likelihood; BLRT, bootstrap likelihood ratio test of K vs K \u2212 1 classes.",
                        "Model labels as in the analysis log; the main model is described in the Methods notes."),
@@ -2026,21 +2002,17 @@ tablo_cikar(s4b, "TableS4b", "Table S4b. Class membership by covariates: multino
 lca_sayilar <- list(model = lca_ana, K = lca_K, siniflar = sinif_ad, uyum = lca_uyum[model == lca_ana], uzak = lb[, .(sonuc, ayar, sinif, sinif_ad, olcu, tahmin, alt, ust)])
 
 sim_dosya <- file.path(ddir, "simulasyon", "simulasyon_ozet.csv")
-if (!file.exists(sim_dosya)) {
-  t0 <- Sys.time()
-  system2("Rscript", c("Codes/simulasyon.R", "tam"), stdout = "Results/log/simulasyon_konsol.txt", stderr = "Results/log/simulasyon_konsol.txt")
-  cat("simulasyon.R suresi (dk):", round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 2), "\n")
-}
-sim_ozet <- fread(sim_dosya)
+if (!file.exists(sim_dosya)) dis_kos("Rscript", c("Codes/simulasyon.R", "tam"), "Results/log/simulasyon_konsol.txt")
+sim_ozet <- fread(file = sim_dosya)
 tah_ad <- c(lojistik_esnek = "Flexible logistic g-computation", lojistik_ana_etki = "Main-effects logistic g-computation (H1 main estimator)", dogrusal_olasilik = "Linear probability product term", ana_delta_yontemi = "Main-effects, delta-method CI", ana_bootstrap_yuzdelik = "Main-effects, percentile bootstrap CI",
             kumeli_se = "Household-clustered SE", kumesiz_se = "SE ignoring clustering", esnek_delta_yontemi = "Flexible, delta-method CI", esnek_bootstrap_yuzdelik = "Flexible, percentile bootstrap CI")
 yan_ad <- c(yok = "None", toplamsal = "Additive false positives (0.02)", carpimsal = "Multiplicative (\u00d71.3)")
 s7 <- sim_ozet[, .(Level = c(hane = "Households", yetiskin = "Adults", hane_bootstrap = "Households (bootstrap)")[duzey], True_Delta = f1(gercek_Delta), `Response bias` = yan_ad[yanlilik_turu],
                    ICC = fifelse(is.na(rho), "", f1(rho)), Estimator = tah_ad[tahminci], R = nfmt(R), Bias = f2(yanlilik), `Empirical SE` = f2(ampirik_se), `Model SE / empirical SE` = f2(se_orani),
-                   Coverage = formatC(kapsama, format = "f", digits = 3), `Rejection rate` = formatC(red_iki_yonlu, format = "f", digits = 3), `Product-term rejection` = fifelse(is.na(red_carpim), "", formatC(red_carpim, format = "f", digits = 3)))]
+                   Coverage = sayi(kapsama, 3), `Rejection rate` = sayi(red_iki_yonlu, 3), `Product-term rejection` = fifelse(is.na(red_carpim), "", sayi(red_carpim, 3)))]
 setnames(s7, "True_Delta", "True \u0394")
 tablo_cikar(s7, "TableS7", "Table S7. Plasmode simulation: performance of estimators of the additive interaction \u0394 on the 2025 household and adult samples.",
-            notlar = c("Outcome generated on the additive scale on the real 2025 data (covariates, exposure, modifier and weights fixed): p = baseline + \u03b2A\u00b7A + \u03b2C\u00b7C + \u0394\u00b7A\u00b7C, truncated to [0.005, 0.95]. Bias and SE in percentage points; coverage of nominal 95% intervals; rejection rate of two-sided 5% tests (type I error when \u0394 = 0, power otherwise); product-term rejection: Wald test of the logistic product term (or of the LPM product term). Adult scenarios induce household dependence via a Gaussian copula with latent intraclass correlation (ICC). Replicates: 2,000 (\u0394 = 0), 1,000 otherwise; bootstrap rows 200 data sets \u00d7 200 replicates."),
+            notlar = c("Outcome generated on the additive scale on the real 2025 data (covariates, exposure, modifier and weights fixed): p = baseline + \u03b2A\u00b7A + \u03b2C\u00b7C + \u0394\u00b7A\u00b7C, truncated to [0.005, 0.95]. Bias and SE in percentage points; coverage of nominal 95% intervals; rejection rate of two-sided 5% tests (type I error when \u0394 = 0, power otherwise); product-term rejection: Wald test of the logistic product term (or of the LPM product term). Adult scenarios induce household dependence via a Gaussian copula with latent intraclass correlation (ICC). Replicates: 2000 (\u0394 = 0), 1000 otherwise; bootstrap rows 200 data sets \u00d7 200 replicates."),
             klasor = "Results/Supplementary", yatay = TRUE)
 lca_post <- as.data.table(read_parquet(file.path(ddir, "lca_siniflar.parquet")))
 pg <- yetiskin_2025[, .(fert_kimlik, ortak = as.integer(A * 3L + fcase(et_tavuk_balik_siklik <= 1, 1L, et_tavuk_balik_siklik == 2, 2L, default = 3L)),
@@ -2063,9 +2035,9 @@ fwrite(polca_ozet, "Results/log/polca_capraz_kontrol.csv")
 ozet_yaz("LCA capraz kontrol: poLCA (agirliksiz, 4 sinif, 10 baslangic) ile StepMix ana model modal sinif uyumu", list(capraz_tablo = ct, ozet = polca_ozet))
 prot_ekle("10. LCA capraz kontrol", "Agirliksiz poLCA ile StepMix modal siniflarinin uyumu", paste0("Eslestirilmis modal uyum %", fm(max(uyum) / sum(ct) * 100, 1), "; poLCA sinif paylari ", paste(fm(100 * pl$P[eslesme], 1), collapse = " / ")),
           "StepMix cozumu poLCA ile yeniden uretildi (agirliksiz; agirlikli paylardan fark beklenir)", "LCA ana model")
+source("Codes/kesif.R", encoding = "UTF-8")
+source("Codes/kesif_ek2.R", encoding = "UTF-8")
 fwrite(rbindlist(protokol), "Results/model_protokolu.csv")
-saveWorkbook(wb, "Results/tablolar_tumu.xlsx", overwrite = TRUE)
-system2(py, c("-I", "Codes/xlsx_simge.py", shQuote("Results/tablolar_tumu.xlsx")))
 sj <- function(tb, k) {
   x <- tb[olcu == k]
   if (!nrow(x)) return(NULL)
@@ -2106,7 +2078,7 @@ sayilar <- list(
            gelir = h2_gelir[sonuc == v, .(gelir, PD = round(PD, 3), PD_alt = round(PD_alt, 3), PD_ust = round(PD_ust, 3), PR = round(PR, 4))]))
   }), h2_y),
   H2_gida_karsilastirma = gida_kars[, .(karsilastirma, olcu, fark = round(fark, 4), fark_alt = round(fark_alt, 4), fark_ust = round(fark_ust, 4), oran = round(oran, 4), p_boot)],
-  ikincil = ikincil[olcu %in% c("p0", "p1", "PD", "PR", "p00", "p01", "p10", "p11", "Delta", "PD_A", "PR_A"), .(analiz, olcu, tahmin = round(tahmin, 4), alt = round(alt, 4), ust = round(ust, 4), n, olay)],
+  ikincil = ikincil_cikti[olcu %in% c("p0", "p1", "PD", "PR", "p00", "p01", "p10", "p11", "Delta", "PD_A", "PR_A"), .(analiz, olcu, tahmin = round(tahmin, 4), alt = round(alt, 4), ust = round(ust, 4), n, olay)],
   duyarlilik_H1 = orman[, .(analiz, olcu, tahmin = round(tahmin, 3), alt = round(alt, 3), ust = round(ust, 3), n, olay)],
   agirlik = ok8[, .(agirlik, max_medyan = round(max_medyan, 3), kish_neff = round(kish_neff, 1))],
   ortusme = rbindlist(kaba_ortusme)[, .(model, tabakalama, tabaka, seyrek_tabaka, seyrek_nufus_payi = round(seyrek_nufus_payi, 2))],
@@ -2116,7 +2088,28 @@ sayilar <- list(
 )
 if (exists("lca_sayilar")) sayilar$LCA <- lca_sayilar
 if (exists("sim_ozet")) sayilar$simulasyon <- sim_ozet[, .(sid, duzey, Delta_nominal, yanlilik_turu, rho, tahminci, R, gercek_Delta = round(gercek_Delta, 4), yanlilik = round(yanlilik, 4), ampirik_se = round(ampirik_se, 4), ort_model_se = round(ort_model_se, 4), kapsama, red_iki_yonlu, red_carpim)]
+if (exists("sim_ozet")) {
+  g80 <- sim_ozet[duzey == "hane" & yanlilik_turu == "yok" & tahminci == "lojistik_ana_etki"][order(gercek_Delta)]
+  i80 <- which(g80$red_iki_yonlu >= 0.8)[1]
+  mde80 <- g80$gercek_Delta[i80 - 1] + (0.8 - g80$red_iki_yonlu[i80 - 1]) * (g80$gercek_Delta[i80] - g80$gercek_Delta[i80 - 1]) / (g80$red_iki_yonlu[i80] - g80$red_iki_yonlu[i80 - 1])
+  sayilar$simulasyon_ana_metin <- list(mde_80_guc_puan = round(mde80, 2), carpim_terimi_red_toplamsal_sifir = g80[gercek_Delta == min(gercek_Delta), red_carpim],
+                                       tahminci = "lojistik_ana_etki", duzey = "hane", yanit_yanliligi = "yok",
+                                       not = "mde: iki yonlu %5 testte %80 guce ulasilan gercek Delta, dogrusal ara deger; red: toplamsal sifirda (Delta = 0) lojistik carpim terimi testinin ret orani")
+}
+sayilar$kesif <- kesif_sayilar
+sayilar$kesif_ek2 <- kesif_ek2_sayilar
+source("Codes/tablolar.R", encoding = "UTF-8")
+sayilar$yazim_kapsami <- yazim_kapsami
+if (!word_var) sayilar$yazim_kapsami$word_dogal_hata <- NULL
 writeLines(toJSON(sayilar, auto_unbox = TRUE, pretty = TRUE, digits = NA, na = "null"), "Results/sayilar.json")
+source("Codes/kucuk_denetim.R", encoding = "UTF-8")
+kd <- kucuk_denetim()
+if (length(kd)) stop("Küçük hücre denetimi: ", paste(unique(kd), collapse = "; "))
+cat("Küçük hücre denetimi: HATA 0
+")
+fig_kaynak <- c("Results/sayilar.json", "Results/H1_hane_gcomp_sonuclari.csv", "Results/H2_gcomp_sonuclari.csv", "Results/duyarlilik_H1.csv",
+                "Results/kesif_E1_esdegerlik.csv", file.path(ddir, "simulasyon", "simulasyon_ozet.csv"))
+if (!all(file.copy(fig_kaynak, file.path(ddir, "figur_verileri"), overwrite = TRUE))) stop("Figür girdileri figur_verileri klasörüne kopyalanamadı")
 
 writeLines(capture.output(sessionInfo()), "Results/sessionInfo.txt")
 pk <- c("base", "data.table", "arrow", "readxl", "survey", "splines", "flextable", "officer", "future", "furrr", "jsonlite", "car", "logistf", "poLCA", "openxlsx", "MASS")
@@ -2131,37 +2124,43 @@ py_atif <- c("==== Python kutuphaneleri ====", paste("Surumler:", py_surum),
              "Matplotlib: Hunter JD. Matplotlib: A 2D graphics environment. Computing in Science & Engineering 2007;9(3):90-95. doi:10.1109/MCSE.2007.55",
              "scikit-learn: Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: Machine learning in Python. Journal of Machine Learning Research 2011;12:2825-2830.",
              "Apache Arrow (pyarrow): Apache Software Foundation. Apache Arrow. https://arrow.apache.org",
-             "Not: StepMix icin hakemli dergi surumu cikmis olabilir; gonderimden once paketin README atif onerisiyle karsilastirin.")
+             "Not: StepMix icin dergide yayimlanmis bir surum cikmis olabilir; paketin README atif onerisiyle karsilastirin.")
 writeLines(c(atif, py_atif), "Results/paket_atiflari.txt")
 py_env <- tryCatch(system2(py, c("-I", "-c", shQuote("import importlib.metadata as m;print('\\n'.join(sorted(d.metadata['Name'] + '==' + d.version for d in m.distributions())))")), stdout = TRUE, stderr = TRUE), error = function(e) "paket listesi alinamadi")
 writeLines(c(system2(py, "--version", stdout = TRUE, stderr = TRUE), "Paketler (importlib.metadata):", "", py_env), "Results/python_ortam.txt")
 cat("analiz.R bitti. Toplam sure (dk):", round(as.numeric(difftime(Sys.time(), baslangic, units = "mins")), 2), "\n")
 sink()
 an <- setNames(akis$n, akis$adim)
+fno <- function(k) {
+  r <- oge$figurler[[k]]
+  if (is.null(r)) stop("Codes/oge_sirasi.json içinde figür yok: ", k)
+  r
+}
+# Örnek ve görüşülemeyen hane sayıları veride yok; TÜİK GYKA 2025 kesit belgesi, s. 9 (Rapor §9).
 strobe <- c("# Sample flow and STROBE notes (generated by analiz.R)", "",
   "## Flow", "",
-  paste0("- ILCS cross-sections 2023-2025: ", nfmt(an[["kaynak"]]), " persons in ", nfmt(an[["kaynak_hane"]]), " households (2023: ", nfmt(an[["yil_2023_kisi"]]), "; 2024: ", nfmt(an[["yil_2024_kisi"]]), "; 2025: ", nfmt(an[["yil_2025_kisi"]]), " persons)."),
-  "- 2023 and 2024 used only for the context analyses (each year separately; no pooling, no linkage across years).",
-  paste0("- 2025 cross-section: ", nfmt(an[["k2025_hane"]]), " households, ", nfmt(an[["k2025_kisi"]]), " persons, ", nfmt(an[["k2025_fkayit"]]), " individual questionnaires (aged 15+)."),
+  "- ILCS 2025 cross-section: 27,490 sampled households, of which 1654 were not interviewed (TurkStat 2025 cross-section documentation, p. 9).",
+  paste0("- Interviewed: ", nfmt(an[["k2025_hane"]]), " households, ", nfmt(an[["k2025_kisi"]]), " persons, ", nfmt(an[["k2025_fkayit"]]), " individual questionnaires (aged ≥15 years)."),
   paste0("- Household analytic sample: ", nfmt(an[["analitik_hane"]]), " (excluded: ", an[["dis_hane_yetiskinsiz"]], " household without an adult member). Events (heavy medical or medicine burden): ", nfmt(an[["Y_olay_hane"]]), "."),
-  paste0("- Adult analytic sample (FK070 >= 18, individual record): ", nfmt(an[["analitik_yetiskin"]]), ". Excluded persons: ", nfmt(an[["dis_0_14"]]), " aged <15; ", nfmt(an[["dis_15_17"]]), " aged 15-17 with record; ", nfmt(an[["dis_15plus_kayitsiz"]]), " aged 15+ without individual record (", an[["dis_18plus_kayitsiz"]], " of them aged 18+)."),
-  paste0("- Meat outcome: ", an[["et_vejetaryen_dislandi"]], " vegetarian or vegan adults excluded (sensitivity: included). BMI description: ", an[["bki_supheli_dislandi"]], " implausible values excluded."),
-  paste0("- Unmet medical need universe: ", nfmt(an[["ihtiyac_var"]]), " adults reporting a medical care need; dental: ", nfmt(an[["dis_ihtiyac_var"]]), "; specialist visits: ", nfmt(an[["kronik_yetiskin"]]), " adults with chronic illness."),
-  paste0("- Exposure groups: households ", nfmt(an[["hane_A0"]]), " can afford / ", nfmt(an[["hane_A1"]]), " cannot afford; adults ", nfmt(an[["yetiskin_A0"]]), " / ", nfmt(an[["yetiskin_A1"]]), ". Households with an adult with chronic illness: ", nfmt(an[["hane_C1"]]), "."),
+  paste0("- Adult analytic sample (FK070 ≥ 18, individual record): ", nfmt(an[["analitik_yetiskin"]]), ". Excluded persons: ", nfmt(an[["dis_0_14"]]), " aged <15 years; ", nfmt(an[["dis_15_17"]]), " aged 15–17 years with record; ", nfmt(an[["dis_15plus_kayitsiz"]]), " aged ≥15 years without individual record (", an[["dis_18plus_kayitsiz"]], " of them aged ≥18 years)."),
+  paste0("- Meat, chicken or fish outcome: ", an[["et_vejetaryen_dislandi"]], " vegetarian or vegan adults excluded (sensitivity analysis: included; ", tno("ek_tuketim_duyarlilik"), "). BMI description: ", an[["bki_supheli_dislandi"]], " implausible values excluded."),
+  paste0("- Secondary outcomes (", tno("ek_ikincil"), "): ", nfmt(an[["ihtiyac_var"]]), " adults reporting a medical care need; dental care: ", nfmt(an[["dis_ihtiyac_var"]]), "; specialist visits: ", nfmt(an[["kronik_yetiskin"]]), " adults with chronic illness."),
+  paste0("- Exposure groups: households ", nfmt(an[["hane_A0"]]), " able to afford / ", nfmt(an[["hane_A1"]]), " unable to afford; adults ", nfmt(an[["yetiskin_A0"]]), " / ", nfmt(an[["yetiskin_A1"]]), ". Households with an adult with chronic illness: ", nfmt(an[["hane_C1"]]), "."),
   "- Missing data in model covariates: adults 0%; households 0.05% (marital status of the reference person, 13 households). Complete-case analysis.", "",
   "## STROBE checklist notes (cross-sectional)", "",
   "- Title/abstract (1): state cross-sectional design and data source (TurkStat ILCS 2025).",
-  "- Setting (5): fieldwork February-June 2025; income reference year 2024; age at 31 December 2024.",
-  "- Participants (6): non-institutional household population; stratified two-stage cluster sample; analytic inclusion as above.",
-  "- Variables (7): exposure HE090; modifier C (adult with chronic illness, FS020); outcomes MODUL1_H_1/H_3 (household), dietary frequency (MODUL1_F_8, MODUL1_F_9, MODUL2_F_5), unmet need (FS050/FS060, FS070/FS080); covariates per protocol (Rapor section 4).",
+  "- Setting (5): fieldwork February to June 2025; income reference year 2024; age at 31 December 2024.",
+  paste0("- Participants (6): non-institutional household population; stratified two-stage cluster sample; analytic inclusion as above; flow in ", fno("akis_ortusme"), "."),
+  paste0("- Variables (7): exposure HE090; modifier C (adult with chronic illness, FS020); outcomes MODUL1_H_1/H_3 (household), consumption frequency (MODUL1_F_8, MODUL1_F_9, MODUL2_F_5), secondary outcomes unmet need (FS050/FS060, FS070/FS080); definitions in ", tno("ek_tanimlar"), "; covariates per protocol (", tno("ek_kovaryat_secimi"), ")."),
   "- Data sources/measurement (8): self-reported household and individual questionnaires (CAPI); burden items are subjective; household items answered by one respondent (no respondent identifier; reference person used as proxy).",
-  "- Bias (9): same-respondent check (Table S10); response-bias simulation (Figure 5b).",
-  "- Study size (10): fixed by survey; precision and minimum detectable Delta reported (Rapor sections 7-8).",
+  paste0("- Bias (9): household-respondent check (", tno("ek_ikincil"), "); response-bias simulation (", tno("ek_simulasyon"), ", ", fno("simulasyon"), ")."),
+  "- Study size (10): fixed by survey; precision and minimum detectable Δ reported (Rapor sections 7–8).",
   "- Quantitative variables (11): age spline; income quintiles; counts top-coded.",
-  "- Statistical methods (12): survey-weighted logistic models with g-computation; household-cluster bootstrap; sensitivity analyses (Table S6); missing data negligible; design without strata/PSU (household clustering).",
-  "- Descriptive data (14): Table 1, Table S1, Table S15. Outcome data (15): event counts in Tables 2, 3, S5, S9.",
-  "- Main results (16): adjusted estimates with 95% CI; minimal, core and final models (Table S11).",
-  "- Other analyses (17): effect-modification screen, latent class profiles, simulation.",
-  "- Limitations (19): cross-sectional; subjective burden; single household respondent; no stratum/PSU identifiers; TR63 absent in 2023; income refers to previous year.")
+  paste0("- Statistical methods (12): survey-weighted logistic models with g-computation; household-cluster bootstrap; strata and primary sampling units not released (household clustering only; intervals may be too narrow); covariate selection (", tno("ek_kovaryat_secimi"), "); sensitivity analyses (", tno("ek_tuketim_duyarlilik"), ", ", tno("ek_yuk_merdiven_duyarlilik"), ", ", fno("merdiven"), "); missing data negligible."),
+  paste0("- Descriptive data (14): ", tno("tablo_ornek"), ", ", tno("ek_ozellikler"), ", ", fno("kirilganlik_ortusme"), ". Outcome data (15): event counts in ", paste(tno("tablo_hipotezler"), tno("tablo_siddet"), tno("ek_tuketim_duyarlilik"), tno("ek_yuk_merdiven_duyarlilik"), tno("ek_E2"), tno("ek_E3"), tno("ek_E1"), tno("ek_ikincil"), sep = ", "), "."),
+  paste0("- Main results (16): adjusted estimates with SE, 95% CI and p (", tno("tablo_hipotezler"), ", ", fno("yuk_kronik"), "); model coefficients (", tno("ek_katsayilar"), "); minimal, core and core + need models (", tno("ek_yuk_merdiven_duyarlilik"), ", ", fno("merdiven"), ")."),
+  paste0("- Other analyses (17): heterogeneity screen by income quintile and region (", tno("ek_tuketim_gelir_bolge"), "); exploratory analyses (", fno("diyet_kirilgan"), ", ", fno("siddet"), ", ", fno("yiyememek_yememek"), ", ", fno("ozgulluk"), ", ", fno("gelir_yuk"), ", ", fno("kisitlilik_baglam"), "; ", paste(tno("tablo_tuketim_gruplar"), tno("tablo_siddet"), tno("ek_E2"), tno("ek_E3"), tno("ek_E1"), tno("ek_E4"), tno("ek_siddet_duyarlilik"), tno("ek_baglam"), sep = ", "), "); bootstrap stability and missing records (", tno("ek_bootstrap_eksik"), "); latent class profiles (", tno("ek_lca"), ", ", fno("lca_profil"), "); simulation (", tno("ek_simulasyon"), ", ", fno("simulasyon"), ")."),
+  "- Limitations (19): cross-sectional; subjective burden; single household respondent; no stratum/PSU identifiers; income refers to previous year.",
+  paste0("- STROBE-nut: dietary items are frequency questions without portion size (categories in ", tno("ek_tanimlar"), "); the STROBE and STROBE-nut checklists are completed at the writing stage."))
 writeLines(strobe, "Results/strobe_akis.md")
 

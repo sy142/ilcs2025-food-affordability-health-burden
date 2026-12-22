@@ -1,28 +1,35 @@
 cff-version: 1.2.0
-message: "If you use this code or these outputs, please cite the manuscript and this repository."
-title: "Food affordability, chronic illness and the household-reported burden of medicine and medical care costs in Türkiye: analysis code and aggregated outputs"
+message: "If you use this code or these outputs, please cite this repository."
+title: "Meal Affordability, Food Consumption Frequency and Health Care Cost Burden in Türkiye: Analysis Code, Analysis Plan and Aggregated Outputs (ILCS 2025)"
 type: software
 authors:
   - family-names: "Yılmaz"
     given-names: "Salim"
-    affiliation: "Acıbadem Mehmet Ali Aydınlar University, Istanbul, Türkiye"
+    affiliation: "Acibadem Mehmet Ali Aydinlar University, Istanbul, Türkiye"
     orcid: "https://orcid.org/0000-0003-2405-5084"
   - family-names: "Günal"
     given-names: "Ahmet Murat"
     affiliation: "Haliç University, Istanbul, Türkiye"
     orcid: "https://orcid.org/0000-0001-9109-1080"
-version: "1.1.0"
-date-released: "2026-11-04"
+version: "2.0.0"
+date-released: "2026-12-22"
+doi: "10.5281/zenodo.23653714"
 repository-code: "https://github.com/sy142/ilcs2025-food-affordability-health-burden"
 license: MIT
 keywords:
   - EU-SILC
+  - ILCS
   - food affordability
+  - food insecurity
+  - fruit and vegetable consumption
   - material deprivation
   - out-of-pocket health expenditure
+  - financial protection
+  - chronic illness
+  - activity limitation
+  - older adults
   - additive interaction
   - g-computation
   - latent class analysis
+  - plasmode simulation
   - Türkiye
-  - real-world data
-  - medicine affordability

@@ -1,0 +1,82 @@
+﻿Group,n,Events,Crude %,Standardized %,"Difference, pp",SE,95% CI,p,Ratio (95% CI)
+"Three-level modifier (n = 25,835)","","","","","","","","",""
+"Able to afford, no adult with chronic illness or activity limitation",6550,276,4.4,3.7,"",0.27,3.2–4.2,"",""
+"Able to afford, adult with chronic illness, none with activity limitation",3145,165,6.0,5.6,"",0.49,4.7–6.6,"",""
+"Able to afford, adult with activity limitation",6076,431,7.6,8.4,"",0.47,7.6–9.4,"",""
+"Unable to afford, no adult with chronic illness or activity limitation",2856,244,8.4,8.2,"",0.66,6.9–9.5,"",""
+"Unable to afford, adult with chronic illness, none with activity limitation",1755,158,9.2,9.9,"",0.87,8.3–11.6,"",""
+"Unable to afford, adult with activity limitation",5453,756,13.8,16.7,"",0.80,15.3–18.3,"",""
+Unable minus able to afford: no adult with chronic illness or activity limitation,"","","","",4.5,0.70,3.1–5.9,<0.001,""
+"Unable minus able to afford: adult with chronic illness, none with activity limitation","","","","",4.4,1.00,2.4–6.3,<0.001,""
+Unable minus able to afford: adult with activity limitation,"","","","",8.3,0.92,6.6–10.2,<0.001,""
+Difference in differences: chronic illness only minus none,"","","","",−0.2,1.14,−2.4 to 2.1,0.893,""
+Difference in differences: activity limitation minus none,"","","","",3.8,1.05,1.8–5.9,<0.001,""
+Difference in differences: activity limitation minus chronic illness only,"","","","",3.9,1.23,1.6–6.3,0.00140,""
+Modifier: adult with chronic illness (core covariates),"","","","","","","","",""
+"Able to afford, adult with chronic illness absent",6593,283,4.5,3.7,"",0.28,3.2–4.3,"",""
+"Able to afford, adult with chronic illness present",9178,589,7.0,7.3,"",0.35,6.6–8.0,"",""
+"Unable to afford, adult with chronic illness absent",2880,249,8.5,8.3,"",0.66,7.0–9.6,"",""
+"Unable to afford, adult with chronic illness present",7184,909,12.6,14.5,"",0.65,13.2–15.8,"",""
+"Unable minus able to afford, adult with chronic illness absent","","","","",4.5,0.70,3.2–6.0,<0.001,""
+"Unable minus able to afford, adult with chronic illness present","","","","",7.2,0.75,5.7–8.7,<0.001,""
+Expected p11 under additivity,"","","",11.8,"",0.75,10.3–13.3,"",""
+Additive interaction Δ,"","","","",2.6,0.91,0.9–4.5,0.00374,""
+"Unable minus able to afford, all households","","","","",6.1,0.58,5.0–7.2,<0.001,2.05 (1.82–2.31)
+RERI,"","","","","","","","",0.71 (0.24–1.19)
+Attributable proportion (AP),"","","","","","","","",0.18 (0.07–0.29)
+Modifier: adult with activity limitation (same covariates),"","","","","","","","",""
+"Able to afford, adult with activity limitation absent",9695,441,5.0,4.3,"",0.24,3.8–4.8,"",""
+"Able to afford, adult with activity limitation present",6076,431,7.6,8.3,"",0.46,7.4–9.2,"",""
+"Unable to afford, adult with activity limitation absent",4611,402,8.7,8.9,"",0.56,7.8–10.0,"",""
+"Unable to afford, adult with activity limitation present",5453,756,13.8,16.5,"",0.79,15.0–18.1,"",""
+"Unable minus able to afford, adult with activity limitation absent","","","","",4.6,0.62,3.4–5.8,<0.001,""
+"Unable minus able to afford, adult with activity limitation present","","","","",8.2,0.91,6.5–10.1,<0.001,""
+Expected p11 under additivity,"","","",12.9,"",0.74,11.5–14.4,"",""
+Additive interaction Δ,"","","","",3.6,0.97,1.8–5.6,<0.001,""
+"Unable minus able to afford, all households","","","","",6.0,0.58,4.9–7.2,<0.001,2.04 (1.81–2.30)
+RERI,"","","","","","","","",0.84 (0.42–1.30)
+Attributable proportion (AP),"","","","","","","","",0.22 (0.11–0.32)
+Difference between the two modifiers (paired),"","","","","","","","",""
+Δ with activity limitation minus Δ with chronic illness,"","","","",0.9,0.75,−0.5 to 2.4,0.204,""
+"Modifier: adult with activity limitation, additionally adjusted for the number of adults with chronic illness","","","","","","","","",""
+"Able to afford, adult with activity limitation absent",9695,441,5.0,4.7,"",0.28,4.2–5.3,"",""
+"Able to afford, adult with activity limitation present",6076,431,7.6,7.4,"",0.44,6.6–8.3,"",""
+"Unable to afford, adult with activity limitation absent",4611,402,8.7,9.5,"",0.60,8.3–10.6,"",""
+"Unable to afford, adult with activity limitation present",5453,756,13.8,14.7,"",0.78,13.2–16.3,"",""
+"Unable minus able to afford, adult with activity limitation absent","","","","",4.8,0.65,3.5–6.0,<0.001,""
+"Unable minus able to afford, adult with activity limitation present","","","","",7.3,0.85,5.7–9.0,<0.001,""
+Expected p11 under additivity,"","","",12.1,"",0.76,10.7–13.6,"",""
+Additive interaction Δ,"","","","",2.5,0.94,0.8–4.4,0.00733,""
+"Unable minus able to afford, all households","","","","",5.8,0.57,4.7–7.0,<0.001,2.00 (1.77–2.25)
+RERI,"","","","","","","","",0.54 (0.16–0.95)
+Attributable proportion (AP),"","","","","","","","",0.17 (0.05–0.28)
+Members aged ≥65 years: heavy medical or medicine burden,"","","","","","","","",""
+"Able to afford, member aged ≥65 years absent","12,251",697,6.1,5.6,"",0.26,5.1–6.1,"",""
+"Able to afford, member aged ≥65 years present",3520,175,5.5,6.1,"",0.60,5.1–7.4,"",""
+"Unable to afford, member aged ≥65 years absent",6886,821,11.8,12.1,"",0.56,11.1–13.1,"",""
+"Unable to afford, member aged ≥65 years present",3178,337,10.6,12.7,"",1.04,10.8–14.9,"",""
+"Unable minus able to afford, member aged ≥65 years absent","","","","",6.5,0.63,5.3–7.8,<0.001,""
+"Unable minus able to afford, member aged ≥65 years present","","","","",6.5,1.04,4.6–8.6,<0.001,""
+Expected p11 under additivity,"","","",12.6,"",0.85,11.0–14.4,"",""
+Additive interaction Δ,"","","","",0.0,1.09,−2.0 to 2.3,0.984,""
+"Unable minus able to afford, all households","","","","",6.5,0.59,5.3–7.7,<0.001,2.14 (1.90–2.41)
+RERI,"","","","","","","","",0.00 (−0.37 to 0.41)
+Attributable proportion (AP),"","","","","","","","",0.00 (−0.18 to 0.16)
+Members aged ≥65 years: heavy medicine burden,"","","","","","","","",""
+"Able to afford, member aged ≥65 years absent","12,251",418,3.4,3.3,"",0.20,2.9–3.7,"",""
+"Able to afford, member aged ≥65 years present",3520,103,3.1,3.2,"",0.40,2.5–4.0,"",""
+"Unable to afford, member aged ≥65 years absent",6886,601,8.4,8.4,"",0.47,7.5–9.4,"",""
+"Unable to afford, member aged ≥65 years present",3178,255,8.0,8.4,"",0.86,6.8–10.3,"",""
+"Unable minus able to afford, member aged ≥65 years absent","","","","",5.1,0.54,4.1–6.2,<0.001,""
+"Unable minus able to afford, member aged ≥65 years present","","","","",5.2,0.85,3.7–7.0,<0.001,""
+Expected p11 under additivity,"","","",8.3,"",0.65,7.1–9.7,"",""
+Additive interaction Δ,"","","","",0.1,0.90,−1.6 to 1.9,0.921,""
+"Unable minus able to afford, all households","","","","",5.1,0.49,4.2–6.1,<0.001,2.58 (2.19–3.01)
+RERI,"","","","","","","","",0.03 (−0.50 to 0.59)
+Attributable proportion (AP),"","","","","","","","",0.01 (−0.22 to 0.20)
+"Exploratory analysis; no adjustment for multiplicity."
+"Survey-weighted logistic regression with g-computation over all households (weight HB040); core covariates: income quintile, numbers of adults, members aged <18 and ≥65 years, age and sex of the reference person, highest education of adults and region; no need indicator (the three-level modifier contains activity limitation). Models for members aged ≥65 years omit the number of members aged ≥65 years."
+"Δ = p11 − p10 − p01 + p00 (first subscript affordability, second modifier); RERI = Δ/p00; AP = Δ/p11. The two conditions overlap: of the 11,529 households with an adult with activity limitation, 11,462 (99.4%) also have an adult with chronic illness, and 11,462 of the 16,362 households with an adult with chronic illness (70.1%) have an adult with activity limitation."
+"SE and 95% CI refer to the percentage in cell rows and to the difference in contrast rows. SE, standard deviation of 2000 household-level bootstrap replicates; 95% CI, percentile interval; p, two-sided Wald test with the bootstrap SE; differences between estimates are paired within replicates. n and events unweighted; crude % weighted."
+"Strata and primary sampling units are not released with the data; intervals account for household clustering only and may be too narrow."
+"Abbreviations: pp, percentage points; RERI, relative excess risk due to interaction; SE, standard error."

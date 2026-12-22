@@ -1,0 +1,13 @@
+﻿Indicator,Activity limitation,"Türkiye, Eurostat 2025, %","EU-27, Eurostat 2025, %",n,"Survey estimate, %",SE,95% CI
+"Unable to afford a meal with meat, chicken or fish (or vegetarian equivalent) every second day (hlth_dm030)",Not limited,29.8,7.1,"44,211",29.8,0.41,29.0–30.6
+"","Limited, not severely",44.2,11.1,"13,391",44.2,0.63,43.0–45.5
+"",Severely limited,51.1,18.1,2898,51.2,1.30,48.6–53.7
+Heavy financial burden of medical care (ilc_hch21),Not limited,5.5,10.9,"43,113",5.5,0.22,5.1–6.0
+"","Limited, not severely",7.2,16.6,"13,265",7.2,0.34,6.5–7.8
+"",Severely limited,14.1,27.2,2876,14.1,0.94,12.3–16.0
+Heavy financial burden of medicines (ilc_hch21),Not limited,4.3,8.8,"44,188",4.3,0.18,3.9–4.7
+"","Limited, not severely",6.3,16.0,"13,388",6.3,0.32,5.7–7.0
+"",Severely limited,11.2,25.9,2898,11.2,0.80,9.7–12.8
+"Eurostat values as published (tables hlth_dm030 and ilc_hch21, last update 20 October 2026, downloaded 13 December 2026; persons aged ≥16 years, both sexes); they are shown next to the survey estimates and are neither adjusted nor combined across tables. Survey estimates: 2025 microdata, persons aged ≥16 years with an individual questionnaire and a valid activity-limitation answer (FS030), weight FB030, linearization SE and logit 95% CI with household clusters; burden rows exclude persons in households without the expenditure, as in ilc_hch21. Activity limitation levels correspond to Eurostat's none, some and severe. The Eurostat burden indicators refer to persons aged ≥16 years in households with the expenditure, separately for medical care and for medicines; the burden outcome of this study is household-level, combines medical care and medicines and covers all households, including those without the expenditure. Eurostat values and survey estimates may differ because of weighting, imputation and the release used."
+"Strata and primary sampling units are not released with the data; intervals account for household clustering only and may be too narrow."
+"Abbreviations: EU-27, the 27 member states of the European Union; SE, standard error."

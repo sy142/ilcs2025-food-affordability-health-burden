@@ -1,724 +1,1214 @@
+"""Makale figürleri. İçerik adıyla üretilir; numara ve dosya adı Codes/oge_sirasi.json'dan gelir.
+
+Kullanım (proje kökünden): python Codes/figurler.py [içerik_adı ...]
+Figür kodu veri hesaplamaz: yalnız analiz.R ve kesif.R'nin yazdığı toplulaştırılmış dosyaları okur.
+Stil (yazı ailesi, palet, boyutlar) Codes/figur_stili.py, figür içi metin Codes/etiketler.json.
+"""
+import json
+import math
 import sys
 
-import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 from matplotlib.lines import Line2D
+from matplotlib.patches import Rectangle
 
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from figur_stili import (VERI, SIM, SONUC, TAM, TEK, CM, MUREKKEP, IKINCIL, SOLUK, IZGARA, RENK_A, ETIKET_A, RENK_GIDA, ETIKET_GIDA,
-                         ETIKET_GIDA_KISA, RENK_GELIR, ETIKET_GELIR, RENK_SINIF, stil_kur, panel_etiketi, panel_etiketi_fig, kaydet)
+import figur_stili as st
 
-stil_kur()
-
-
-def sayi(n):
-    return f"{int(n):,}"
+ET = st.ET
+plt = st.plt
 
 
-def kutu(ax, x, y, w, h, metin, kenar, dolgu, boyut=7.2, agirlik="normal", hiza="center", lw=0.8):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.012", linewidth=lw, edgecolor=kenar, facecolor=dolgu, transform=ax.transAxes))
-    tx = x + w / 2 if hiza == "center" else x + 0.012
-    ax.text(tx, y + h / 2, metin, ha=hiza, va="center", fontsize=boyut, fontweight=agirlik, color=MUREKKEP, transform=ax.transAxes, linespacing=1.35)
+def oku(ad):
+    return pd.read_csv(st.VERI / ad)
 
 
-def ok(ax, x0, y0, x1, y1, renk=IKINCIL, lw=0.9, stil="-|>", ls="-", rad=0.0):
-    ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle=stil, mutation_scale=7, linewidth=lw, color=renk, transform=ax.transAxes,
-                                 linestyle=ls, connectionstyle=f"arc3,rad={rad}", shrinkA=0, shrinkB=0))
+def var_mi(ad):
+    return (st.VERI / ad).exists()
 
 
-from matplotlib.path import Path
-from matplotlib.patches import PathPatch, Ellipse
-
-KAGIT = "#F4F1EC"
-KISI_R = "#3D6E8C"
-SON_R = "#1F7A5C"
-DIS_R = "#C7B5A3"
-GRI_R = "#C9CDD2"
+def sayilar():
+    return json.loads((st.VERI / "sayilar.json").read_text(encoding="utf-8"))
 
 
-def serit(ax, x0, y0a, y0b, x1, y1a, y1b, renk, alfa=0.38, z=1):
-    xm = (x0 + x1) / 2
-    v = [(x0, y0a), (xm, y0a), (xm, y1a), (x1, y1a), (x1, y1b), (xm, y1b), (xm, y0b), (x0, y0b), (x0, y0a)]
-    k = [Path.MOVETO, Path.CURVE4, Path.CURVE4, Path.CURVE4, Path.LINETO, Path.CURVE4, Path.CURVE4, Path.CURVE4, Path.CLOSEPOLY]
-    ax.add_patch(PathPatch(Path(v, k), facecolor=renk, edgecolor="none", alpha=alfa, transform=ax.transAxes, zorder=z))
+def eksen_cm(fig, W, H, x, y, w, h):
+    return fig.add_axes([x / W, y / H, w / W, h / H])
 
 
-def cubuk(ax, x, ya, yb, renk, w=0.016):
-    ax.add_patch(plt.Rectangle((x, yb), w, ya - yb, facecolor=renk, edgecolor="none", transform=ax.transAxes, zorder=3))
+def sade(ax, sol=True, alt=True):
+    ax.spines["left"].set_visible(sol)
+    ax.spines["bottom"].set_visible(alt)
+    if not sol:
+        ax.tick_params(axis="y", length=0)
+    if not alt:
+        ax.tick_params(axis="x", length=0)
 
 
-def etiket2(ax, x, y, ust, alt_, renk=MUREKKEP, ha="left", boyut=7.2):
-    ax.text(x, y, ust, ha=ha, va="bottom", fontsize=boyut, fontweight="bold", color=renk, transform=ax.transAxes, zorder=5)
-    ax.text(x, y - 0.006, alt_, ha=ha, va="top", fontsize=5.9, color=IKINCIL, transform=ax.transAxes, zorder=5, linespacing=1.2)
+def x_eksen(ax, ticks, etiket=None, baslik=None, ondalik=0):
+    ax.set_xticks(ticks)
+    ax.set_xticklabels(etiket if etiket is not None else [st.eksi(t, ondalik) for t in ticks])
+    ax.spines["bottom"].set_bounds(ticks[0], ticks[-1])
+    if baslik:
+        ax.set_xlabel(baslik)
 
 
-def egri_ok(ax, p0, p1, p2, renk, lw=1.1, z=4):
-    yol = Path([p0, p1, p2], [Path.MOVETO, Path.CURVE3, Path.CURVE3])
-    ax.add_patch(FancyArrowPatch(path=yol, arrowstyle="-|>", mutation_scale=7, linewidth=lw, color=renk, transform=ax.transAxes, zorder=z))
+def y_eksen(ax, ticks, etiket=None, baslik=None, ondalik=0):
+    ax.set_yticks(ticks)
+    ax.set_yticklabels(etiket if etiket is not None else [st.eksi(t, ondalik) for t in ticks])
+    ax.spines["left"].set_bounds(ticks[0], ticks[-1])
+    if baslik:
+        ax.set_ylabel(baslik)
 
 
-def elips(ax, x, y, w, h, dolgu, kenar, z=3):
-    ax.add_patch(Ellipse((x, y), w, h, facecolor=dolgu, edgecolor=kenar, linewidth=0.8, transform=ax.transAxes, zorder=z))
+def adim_sec(ust, hedef=5):
+    for a in (1, 2, 2.5, 5, 10, 20, 25, 50):
+        if ust / a <= hedef:
+            return a
+    return 100
 
 
-def figure1():
-    a = pd.read_csv(VERI / "fig1_akis.csv").set_index("adim")["n"]
-    fig = plt.figure(figsize=(TAM, 18.0 * CM))
-    axa = fig.add_axes([0.0, 0.53, 1.0, 0.45])
-    axb = fig.add_axes([0.0, 0.0, 1.0, 0.48])
-    for ax in (axa, axb):
-        ax.set_axis_off()
-        ax.set_xlim(0, 1)
-        ax.set_ylim(0, 1)
-    panel_etiketi_fig(fig, "a", 0.006, 0.995)
-    panel_etiketi_fig(fig, "b", 0.006, 0.508)
+def tick_dizi(alt, ust, adim):
+    a = math.floor(alt / adim) * adim
+    b = math.ceil(ust / adim) * adim
+    return [round(a + i * adim, 6) for i in range(int(round((b - a) / adim)) + 1)]
 
-    toplam = a["kaynak"]
-    sk = 0.56 / toplam
-    xA, xB, xC, xD = 0.035, 0.235, 0.515, 0.765
-    yA = 0.93
-    cubuk(axa, xA, yA, yA - toplam * sk, "#55606B")
-    axa.text(xA, yA + 0.018, f"{sayi(toplam)} persons", ha="left", va="bottom", fontsize=7.4, fontweight="bold", color=MUREKKEP, transform=axa.transAxes)
-    axa.text(xA + 0.135, yA + 0.019, "ILCS cross-sections 2023–2025", ha="left", va="bottom", fontsize=5.9, color=IKINCIL, transform=axa.transAxes)
-    yillar = [(2023, a["yil_2023_kisi"]), (2024, a["yil_2024_kisi"]), (2025, a["yil_2025_kisi"])]
-    bos = 0.035
-    yb_ust = 0.93
-    ya_ust = yA
-    bloklar = {}
-    for yil, n in yillar:
-        h = n * sk
-        renk = KISI_R if yil == 2025 else GRI_R
-        serit(axa, xA + 0.016, ya_ust, ya_ust - h, xB, yb_ust, yb_ust - h, renk, alfa=0.30 if yil == 2025 else 0.45)
-        cubuk(axa, xB, yb_ust, yb_ust - h, renk)
-        bloklar[yil] = (yb_ust, yb_ust - h)
-        xm, ym = (xA + 0.016 + xB) / 2, (ya_ust + yb_ust - h) / 2
-        if yil != 2025:
-            etiket2(axa, xm, ym + 0.006, f"{yil} · {sayi(n)}", "context analyses only", renk=SOLUK, ha="center", boyut=6.6)
+
+def yatay_ga(ax, y, t, a, u, renk, dolu=True, boyut=None, z=4, lw=None, isaret="o"):
+    ax.plot([a, u], [y, y], color=renk, lw=lw or st.CIZGI, zorder=z - 1, solid_capstyle="butt")
+    ax.plot([t], [y], marker=isaret, ms=boyut or st.ISARET, mfc=renk if dolu else "white", mec=renk, mew=st.ISARET_KENAR, zorder=z, ls="none")
+
+
+def dikey_ga(ax, x, t, a, u, renk, dolu=True, boyut=None, z=4, lw=None, isaret="o", kenar=None):
+    ax.plot([x, x], [a, u], color=kenar or renk, lw=lw or st.CIZGI, zorder=z - 1, solid_capstyle="butt")
+    ax.plot([x], [t], marker=isaret, ms=boyut or st.ISARET, mfc=renk if dolu else "white", mec=kenar or renk, mew=st.ISARET_KENAR, zorder=z, ls="none")
+
+
+def olcu(df, o, sutun="olcu"):
+    x = df[df[sutun] == o]
+    if len(x) != 1:
+        raise SystemExit("ölçü bulunamadı ya da birden çok: %s (%d satır)" % (o, len(x)))
+    r = x.iloc[0]
+    return float(r.tahmin), float(r.alt), float(r.ust)
+
+
+UST = 0.43
+SATIR = st.S_KUCUK * 1.2 / 72 * 2.54
+_OLCUM = {}
+
+
+def metin_gen(metin, boyut=None, agir="normal"):
+    if "fig" not in _OLCUM:
+        _OLCUM["fig"] = plt.figure(figsize=(4, 4), dpi=600)
+        _OLCUM["r"] = _OLCUM["fig"].canvas.get_renderer()
+    f = _OLCUM["fig"]
+    t = f.text(0, 0, metin, fontsize=boyut or st.S_KUCUK, fontweight=agir)
+    w = t.get_window_extent(_OLCUM["r"]).width / f.dpi * 2.54
+    t.remove()
+    return w
+
+
+def sar(metin, gen_cm, boyut=None):
+    out, satir = [], ""
+    for k in metin.split():
+        aday = (satir + " " + k).strip()
+        if satir and metin_gen(aday, boyut) > gen_cm:
+            out.append(satir)
+            satir = k
         else:
-            etiket2(axa, xm, ym + 0.006, f"{yil} · {sayi(n)} persons", f"in {sayi(a['k2025_hane'])} households", ha="center", boyut=6.8)
-        ya_ust -= h
-        yb_ust -= h + bos
-    u25, a25 = bloklar[2025]
-    n_gor = a["k2025_fkayit"]
-    n_15 = a["dis_0_14"]
-    n_kay = a["dis_15plus_kayitsiz"]
-    hc = n_gor * sk
-    yC = 0.80
-    serit(axa, xB + 0.016, u25, u25 - hc, xC, yC, yC - hc, KISI_R, alfa=0.30)
-    cubuk(axa, xC, yC, yC - hc, KISI_R)
-    etiket2(axa, xC + 0.026, yC - 0.004, f"{sayi(n_gor)}", "aged ≥15 with an\nindividual questionnaire", boyut=7.0)
-    y_alt = u25 - hc
-    h15 = n_15 * sk
-    hkay = max(n_kay * sk, 0.0015)
-    yk = 0.31
-    serit(axa, xB + 0.016, y_alt, y_alt - hkay, xC - 0.07, yk, yk - hkay, DIS_R, alfa=0.9)
-    axa.text(xC - 0.065, yk - 0.002, f"{sayi(n_kay)} aged ≥15 without an individual interview", fontsize=5.9, color=IKINCIL, va="center", ha="left", transform=axa.transAxes)
-    y15 = 0.27
-    serit(axa, xB + 0.016, y_alt - hkay, y_alt - hkay - h15, xC - 0.07, y15, y15 - h15, DIS_R, alfa=0.55)
-    axa.text(xC - 0.065, y15 - h15 / 2, f"{sayi(n_15)} aged <15 years", fontsize=5.9, color=IKINCIL, va="center", ha="left", transform=axa.transAxes)
-    n_y = a["analitik_yetiskin"]
-    n_1517 = a["dis_15_17"]
-    hd = n_y * sk
-    yD = 0.84
-    serit(axa, xC + 0.016, yC, yC - hd, xD, yD, yD - hd, SON_R, alfa=0.30)
-    cubuk(axa, xD, yD, yD - hd, SON_R)
-    etiket2(axa, xD + 0.026, yD - 0.004, f"{sayi(n_y)} adults", f"aged ≥18 · adult analytic sample\nin {sayi(a['analitik_hane'])} households", renk=SON_R, boyut=7.4)
-    h1517 = n_1517 * sk
-    y1517 = 0.60
-    serit(axa, xC + 0.016, yC - hd, yC - hd - h1517, xD - 0.04, y1517, y1517 - h1517, DIS_R, alfa=0.7)
-    axa.text(xD - 0.035, y1517 - h1517 / 2, f"{sayi(n_1517)} aged 15–17 years", fontsize=5.9, color=IKINCIL, va="center", ha="left", transform=axa.transAxes)
-    hh = a["k2025_hane"] * sk
-    yh = 0.165
-    cubuk(axa, xB, yh, yh - hh, "#6F8F7E")
-    axa.text(xB - 0.012, yh - hh / 2, f"{sayi(a['k2025_hane'])} households (2025)", ha="right", va="center", fontsize=6.8, fontweight="bold", color=MUREKKEP, transform=axa.transAxes)
-    serit(axa, xB + 0.016, yh, yh - hh, xD, yh, yh - hh, SON_R, alfa=0.18)
-    cubuk(axa, xD, yh, yh - hh, SON_R)
-    etiket2(axa, xD + 0.026, yh - 0.004, f"{sayi(a['analitik_hane'])} households", f"household analytic sample;\n{sayi(a['Y_olay_hane'])} with a heavy burden;\n{sayi(a['dis_hane_yetiskinsiz'])} without an adult excluded", renk=SON_R, boyut=7.4)
-    axa.text(0.035, 0.0, f"Band widths are proportional to the number of persons or households. The meat outcome excludes {sayi(a['et_vejetaryen_dislandi'])} vegetarian or vegan adults;\nunmet-need analyses use the {sayi(a['ihtiyac_var'])} adults reporting a medical care need.",
-             transform=axa.transAxes, ha="left", va="bottom", fontsize=5.5, color=SOLUK, linespacing=1.3)
-
-    zemin = FancyBboxPatch((0.012, 0.305), 0.976, 0.685, boxstyle="round,pad=0,rounding_size=0.06", facecolor=KAGIT, edgecolor="none", transform=axb.transAxes, zorder=0)
-    axb.add_patch(zemin)
-    axb.text(0.035, 0.33, "Adjusted throughout for income quintile, household composition, age, sex, education, region and health need",
-             transform=axb.transAxes, fontsize=5.9, color=IKINCIL, style="italic", va="bottom")
-    ek, mk, ok_ = "#C8551A", "#5B3F99", "#1F7A5C"
-    elips(axb, 0.175, 0.66, 0.27, 0.44, "#F8DFCF", ek)
-    axb.text(0.175, 0.80, "EXPOSURE", ha="center", fontsize=5.6, fontweight="bold", color=ek, transform=axb.transAxes, zorder=5)
-    axb.text(0.175, 0.645, "Household cannot\nafford a meal with\nmeat, chicken or fish\nevery second day", ha="center", va="center", fontsize=6.6, color=MUREKKEP, transform=axb.transAxes, linespacing=1.2, zorder=5)
-    axb.text(0.175, 0.475, r"$A$  (HE090)", ha="center", fontsize=6.4, color=ek, transform=axb.transAxes, zorder=5)
-    elips(axb, 0.47, 0.875, 0.235, 0.17, "#E8E2F2", mk)
-    axb.text(0.47, 0.905, "MODIFIER", ha="center", fontsize=5.6, fontweight="bold", color=mk, transform=axb.transAxes, zorder=5)
-    axb.text(0.47, 0.855, "adult with chronic illness\nin the household  " + r"$C$", ha="center", va="center", fontsize=6.3, color=MUREKKEP, transform=axb.transAxes, linespacing=1.2, zorder=5)
-    hedefler = [(0.785, 0.80, 0.30, r"PRIMARY · $\mathbf{H}_\mathbf{1}$ · households", "medical or medicine spending\na heavy burden  " + r"$Y$"),
-                (0.815, 0.585, 0.325, r"$\mathbf{H}_\mathbf{2}$ · adults", "low-frequency consumption of\nmeat, chicken or fish, fruit, vegetables"),
-                (0.785, 0.40, 0.30, "SECONDARY · adults", "unmet medical or dental\nneed because of cost")]
-    for x, y, gen, bas, met in hedefler:
-        elips(axb, x, y, gen, 0.165, "#D9ECE3", ok_)
-        axb.text(x, y + 0.045, bas, ha="center", fontsize=5.5, fontweight="bold", color=ok_, transform=axb.transAxes, zorder=5)
-        axb.text(x, y - 0.012, met, ha="center", va="center", fontsize=6.2, color=MUREKKEP, transform=axb.transAxes, linespacing=1.2, zorder=5)
-    p0 = (0.305, 0.72)
-    y_kontrol = (0.47, 0.77)
-    y_son = (0.636, 0.805)
-    egri_ok(axb, p0, y_kontrol, y_son, ek, lw=1.3)
-    egri_ok(axb, (0.31, 0.64), (0.50, 0.60), (0.653, 0.588), ek, lw=1.1)
-    egri_ok(axb, (0.296, 0.56), (0.45, 0.42), (0.636, 0.405), ek, lw=1.1)
-    t = 0.5
-    mx = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * y_kontrol[0] + t ** 2 * y_son[0]
-    my = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * y_kontrol[1] + t ** 2 * y_son[1]
-    axb.plot([0.47, mx], [0.79, my], color=mk, lw=1.2, transform=axb.transAxes, zorder=5, solid_capstyle="butt")
-    axb.add_patch(Ellipse((mx, my), 0.013, 0.022, facecolor=mk, edgecolor="white", linewidth=0.8, transform=axb.transAxes, zorder=6))
-    axb.text(0.025, 0.245, "Estimands", fontsize=6.6, fontweight="bold", color=MUREKKEP, transform=axb.transAxes, va="center")
-    axb.text(0.14, 0.245, r"$\mathrm{H}_1$   $\Delta = p_{11} - p_{10} - p_{01} + p_{00}$   and   RERI $= \Delta / p_{00}$", fontsize=7.4, color=MUREKKEP, transform=axb.transAxes, va="center")
-    axb.text(0.62, 0.245, r"$\mathrm{H}_2$   PD $= p_1 - p_0$,   PR $= p_1 / p_0$", fontsize=7.4, color=MUREKKEP, transform=axb.transAxes, va="center")
-    axb.text(0.14, 0.205, "standardized prevalences from survey-weighted models with g-computation; household bootstrap intervals", fontsize=5.7, color=IKINCIL, transform=axb.transAxes, va="center")
-    xs = np.linspace(0.04, 0.96, 300)
-    ys = 0.115 + 0.018 * np.sin((xs - 0.04) / 0.92 * 2 * np.pi * 1.25)
-    axb.plot(xs, ys, color="#B9B2A8", lw=1.2, transform=axb.transAxes, zorder=1)
-    duraklar = [("Describe", "2025 profile,\n2023–2025 context"), ("Model", "weighted logistic,\ng-computation"), ("Profile", "latent classes,\nthree-step BCH"),
-                ("Stress-test", "sensitivity\nanalyses"), ("Simulate", "plasmode precision,\nbias, clustering")]
-    for k, (bas, alt_) in enumerate(duraklar):
-        xx = 0.05 + k * 0.188
-        yy = 0.115 + 0.018 * np.sin((xx - 0.04) / 0.92 * 2 * np.pi * 1.25)
-        aralik = ys[(xs >= xx + 0.02) & (xs <= xx + 0.16)]
-        axb.add_patch(Ellipse((xx, yy), 0.034, 0.06, facecolor="white", edgecolor=MUREKKEP, linewidth=0.9, transform=axb.transAxes, zorder=3))
-        axb.text(xx, yy, str(k + 1), ha="center", va="center", fontsize=6.6, fontweight="bold", color=MUREKKEP, transform=axb.transAxes, zorder=4)
-        axb.text(xx + 0.026, aralik.max() + 0.01, bas, ha="left", va="bottom", fontsize=6.6, fontweight="bold", color=MUREKKEP, transform=axb.transAxes)
-        axb.text(xx + 0.026, aralik.min() - 0.012, alt_, ha="left", va="top", fontsize=5.7, color=IKINCIL, transform=axb.transAxes, linespacing=1.2)
-    return kaydet(fig, "Figure1")
+            satir = aday
+    out.append(satir)
+    return out
 
 
-KISA = {"Never": "Never", "Less than once a week": "<1/week", "1–3 times a week": "1–3/week", "4–6 times a week": "4–6/week", "Once a day": "Once a day",
-        "Twice a day or more": "≥2/day", "Never (vegetarian or vegan)": "Never (vegetarian)", "Weekly, not daily": "Weekly, not daily", "Daily": "Daily"}
-RAMP6 = ["#E4EAF1", "#C4D0DE", "#9CB0C8", "#7290B1", "#486D97", "#244A7C"]
+KISA_SOZ = {"of", "in", "by", "to", "and", "or", "with", "for", "the", "a", "an", "at", "on", "from", "vs", "not"}
 
 
-def figure2():
-    a = pd.read_csv(VERI / "fig2a_he090_trend.csv")
-    eu = pd.read_csv(VERI / "eurostat_ilc_mdes03.csv")
-    b = pd.read_csv(VERI / "fig2b_tuketim_sikligi_A.csv")
-    c = pd.read_csv(VERI / "fig2c_standardize_fark_gelir.csv")
-    fig = plt.figure(figsize=(TAM, 17.0 * CM))
-    ax = fig.add_axes([0.085, 0.555, 0.30, 0.41])
-    yillar = [2023, 2024, 2025]
-    for q in range(1, 6):
-        d = a[a.kategori == str(q)].sort_values("yil")
-        ax.fill_between(d.yil, d.alt, d.ust, color=RENK_GELIR[q - 1], alpha=0.18, linewidth=0)
-        ax.plot(d.yil, d.yuzde, color=RENK_GELIR[q - 1], lw=1.4, marker="o", ms=3.0, mec="white", mew=0.5)
-        ax.text(2025.1, d.yuzde.iloc[-1], ETIKET_GELIR[q - 1], va="center", fontsize=6.4, color=MUREKKEP)
-    d = a[a.kategori == "Total"].sort_values("yil")
-    ax.plot(d.yil, d.yuzde, color=MUREKKEP, lw=1.8, marker="o", ms=3.2, mec="white", mew=0.5)
-    ax.text(2025.1, d.yuzde.iloc[-1] + 2.6, "All persons", va="center", fontsize=6.4, color=MUREKKEP, fontweight="bold")
-    e = eu[(eu.geo == "EU27_2020") & (eu.yil.isin(yillar))].sort_values("yil")
-    ax.plot(e.yil, e.yuzde, color=SOLUK, lw=1.0, ls=(0, (3, 2)))
-    ax.text(2025.1, e.yuzde.iloc[-1], "EU-27", va="center", fontsize=6.4, color=IKINCIL)
-    ax.set_xticks(yillar)
-    ax.set_xlim(2022.8, 2025.95)
-    ax.set_ylim(0, 80)
-    ax.set_ylabel("Persons unable to afford the meal (%)")
-    ax.grid(axis="x", visible=False)
-    ax.spines["bottom"].set_bounds(2023, 2025)
-    panel_etiketi(ax, "a", x=-0.16, y=1.0)
-
-    gidalar = [("et_tavuk_balik_siklik", "Meat, chicken or fish"), ("meyve_siklik", "Fruit"), ("sebze_siklik", "Vegetables or salad")]
-    for i, (g, ad) in enumerate(gidalar):
-        axi = fig.add_axes([0.62, 0.875 - i * 0.135, 0.36, 0.072])
-        d = b[b.gida == g]
-        kodlar = sorted(d.k.unique())
-        renkler = RAMP6 if len(kodlar) == 6 else [RAMP6[0], RAMP6[2], RAMP6[4], RAMP6[5]]
-        for j, aa in enumerate([0, 1]):
-            sol = 0.0
-            for kk, rr in zip(kodlar, renkler):
-                v = d[(d.A == aa) & (d.k == kk)].yuzde
-                v = float(v.iloc[0]) if len(v) else 0.0
-                axi.barh(1 - j, v, left=sol, height=0.66, color=rr, edgecolor="white", linewidth=0.8)
-                if v >= 8:
-                    axi.text(sol + v / 2, 1 - j, f"{v:.0f}", ha="center", va="center", fontsize=5.8, color="white" if rr in RAMP6[3:] else MUREKKEP)
-                sol += v
-        axi.set_yticks([1, 0])
-        axi.set_yticklabels([ETIKET_A[0], ETIKET_A[1]], fontsize=6.6)
-        for t, aa in zip(axi.get_yticklabels(), [0, 1]):
-            t.set_color(RENK_A[aa])
-        axi.set_xlim(0, 100)
-        axi.set_ylim(-0.5, 1.5)
-        axi.grid(False)
-        for sp in ("left", "bottom"):
-            axi.spines[sp].set_visible(False)
-        axi.set_xticks([])
-        axi.tick_params(axis="y", length=0)
-        axi.set_title(ad, loc="left", fontsize=7.2, fontweight="bold", pad=2)
-        etiketler = [KISA.get(d[d.k == kk].kategori.iloc[0], d[d.k == kk].kategori.iloc[0]) for kk in kodlar]
-        tutamak = [plt.Rectangle((0, 0), 1, 1, color=rr) for rr in renkler]
-        if i != 1:
-            axi.legend(tutamak, etiketler, ncol=len(kodlar) if len(kodlar) == 4 else 3, fontsize=5.8, loc="upper left", bbox_to_anchor=(-0.01, -0.02), handlelength=0.8, handleheight=0.8,
-                       columnspacing=0.9, handletextpad=0.3, borderaxespad=0, title="Fruit and vegetables:" if i == 2 else None, title_fontsize=5.8, alignment="left")
-        if i == 0:
-            panel_etiketi(axi, "b", x=-0.30, y=1.28)
-
-    axc = fig.add_axes([0.14, 0.075, 0.84, 0.37])
-    satirlar = ["T", "1", "2", "3", "4", "5"]
-    satir_ad = ["All adults"] + ETIKET_GELIR
-    ofset = {"et_haftada_az": -0.22, "meyve_gunluk_degil": 0.0, "sebze_gunluk_degil": 0.22}
-    for g in ["et_haftada_az", "meyve_gunluk_degil", "sebze_gunluk_degil"]:
-        for yi, s_ in enumerate(satirlar):
-            r = c[(c.sonuc == g) & (c.gelir.astype(str) == s_)]
-            if not len(r):
-                continue
-            r = r.iloc[0]
-            yy = yi + ofset[g]
-            axc.plot([r.PD_alt, r.PD_ust], [yy, yy], color=RENK_GIDA[g], lw=1.3, solid_capstyle="round")
-            axc.plot(r.PD, yy, "o", ms=4.0 if s_ != "T" else 5.0, color=RENK_GIDA[g], mec="white", mew=0.6)
-    axc.axhline(0.5, color=IZGARA, lw=0.8)
-    axc.axvline(0, color=IKINCIL, lw=0.6)
-    axc.set_yticks(range(len(satirlar)))
-    axc.set_yticklabels(satir_ad)
-    axc.get_yticklabels()[0].set_fontweight("bold")
-    axc.set_ylim(5.5, -0.9)
-    axc.grid(axis="y", visible=False)
-    axc.set_xlim(-2, 46)
-    axc.set_xlabel("Standardized prevalence difference, cannot afford vs can afford (percentage points, 95% CI)")
-    axc.set_ylabel("Equivalized income quintile", labelpad=4)
-    tut = [Line2D([0], [0], color=RENK_GIDA[g], marker="o", lw=1.3, ms=4, mec="white") for g in RENK_GIDA]
-    adlar = ["Meat, chicken or fish less than weekly", "Fruit less than daily", "Vegetables or salad less than daily"]
-    axc.legend(tut, adlar, loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=3, fontsize=6.6, handlelength=1.6, borderaxespad=0.2)
-    panel_etiketi(axc, "c", x=-0.105, y=1.07)
-    return kaydet(fig, "Figure2")
+def kirma_cezasi(k, i):
+    onceki, sonraki = k[i - 1], k[i]
+    if (i == len(k) - 1 and len(sonraki) <= 3) or (i == 1 and len(onceki) <= 3):
+        return 3
+    if onceki.endswith(",") or sonraki.startswith("("):
+        return 0
+    if onceki.lower() in KISA_SOZ or onceki[-1].isdigit():
+        return 2
+    return 1
 
 
-def hucre_paneli(ax, d, baslik, c_etiket):
-    d = d.set_index("olcu")
-    xs = {"p00": 0 - 0.13, "p10": 0 + 0.13, "p01": 1 - 0.13, "p11": 1 + 0.13}
-    for k, x in xs.items():
-        a_ = int(k[1])
-        ax.plot([x, x], [d.loc[k, "alt"], d.loc[k, "ust"]], color=RENK_A[a_], lw=1.4, zorder=4)
-        ax.plot(x, d.loc[k, "tahmin"], "o", color=RENK_A[a_], ms=5.5, mec="white", mew=0.7, zorder=5)
-    be = d.loc["beklenti11"]
-    ax.plot(1 + 0.27, be.tahmin, marker="D", ms=5.2, mfc="white", mec=MUREKKEP, mew=0.9, zorder=2)
-    ax.set_xticks([0, 1])
-    ax.set_xticklabels(c_etiket)
-    ax.set_xlim(-0.45, 1.45)
-    ax.set_ylim(0, 18)
-    ax.set_yticks([0, 5, 10, 15])
-    ax.set_ylabel("Standardized prevalence (%)")
-    ax.grid(axis="x", visible=False)
-    D = d.loc["Delta"]
-    R = d.loc["RERI"]
-    ax.text(0.02, 0.98, f"Δ = {D.tahmin:.1f} pp ({D.alt:.1f}, {D.ust:.1f})\nRERI = {R.tahmin:.2f} ({R.alt:.2f}, {R.ust:.2f})".replace("-", "−"),
-            transform=ax.transAxes, va="top", ha="left", fontsize=6.6, color=MUREKKEP)
-    ax.set_title(baslik, loc="left", fontsize=7.4, fontweight="bold", pad=3)
+def dengeli_sar(metin, gen_cm, boyut=None):
+    satirlar = sar(metin, gen_cm, boyut)
+    if len(satirlar) != 2:
+        return satirlar
+    k = metin.split()
+    adaylar = [(kirma_cezasi(k, i), max(metin_gen(" ".join(k[:i]), boyut), metin_gen(" ".join(k[i:]), boyut)), i) for i in range(1, len(k))]
+    uygun = [a for a in adaylar if a[1] <= gen_cm]
+    if not uygun:
+        return satirlar
+    i = min(uygun)[2]
+    return [" ".join(k[:i]), " ".join(k[i:])]
 
 
-KISA_DUY = {"00a_minimal": "Minimal", "00b_cekirdek": "Core (sociodemographic, no need indicator)", "00_ana": "Core + need (main)", "00b_tam": "Fully adjusted", "00c_esnek_tam": "Flexible, fully adjusted",
-            "00d_esnek_cekirdek": "Flexible, core + need", "00e_lpm": "Linear probability model", "01_HE040": "Adding ability to make ends meet",
-            "13_yoksunluk_kovaryatlari": "Adding deprivation indicators", "09_log_gelir_spline": "Log income spline", "11a_bolgesiz": "Without region",
-            "11b_ibbs2_sabit_etki": "NUTS-2 region effects", "08_ibbs2_sozde_tabaka": "NUTS-2 pseudo-strata", "02_genis_sonuc": "Outcome: heavy or some burden",
-            "15_tibbi_bilesen": "Component: medical care", "16_ilac_bilesen": "Component: medicine", "03_harcamasiz_dislandi": "Excluding no medical expenditure",
-            "04b_kronik_oran": "Modifier: proportion chronic", "04c_gali": "Modifier: activity limitation", "04d_gali_kronik": "Modifier: activity limitation, adj. chronic", "05_yas17": "Chronic illness from age 17",
-            "12_kronik_bilinmeyen_dislandi": "Excluding unknown chronic status", "14_ortusen_tabakalar": "Overlapping fine strata only",
-            "10m_yetiskin_minimal": "Minimal", "10n_yetiskin_cekirdek": "Core (sociodemographic, no need indicator)", "10a_yetiskin_ana": "Core + need (main)", "10b_yetiskin_tam": "Fully adjusted", "10c_yetiskin_esnek": "Flexible, fully adjusted"}
-ORMAN_GRUP = [("Households: adjustment ladder", ["00a_minimal", "00b_cekirdek", "00_ana", "00b_tam", "00c_esnek_tam"]),
-              ("Households: model form", ["00d_esnek_cekirdek", "00e_lpm"]),
-              ("Households: sensitivity (main model)", ["01_HE040", "13_yoksunluk_kovaryatlari", "09_log_gelir_spline", "11a_bolgesiz", "11b_ibbs2_sabit_etki", "08_ibbs2_sozde_tabaka",
-                                                        "02_genis_sonuc", "15_tibbi_bilesen", "16_ilac_bilesen", "03_harcamasiz_dislandi", "04a_1v0", "04b_kronik_oran", "04c_gali", "04d_gali_kronik", "05_yas17",
-                                                        "12_kronik_bilinmeyen_dislandi", "14_ortusen_tabakalar"]),
-              ("Adults: adjustment ladder", ["10m_yetiskin_minimal", "10n_yetiskin_cekirdek", "10a_yetiskin_ana", "10b_yetiskin_tam", "10c_yetiskin_esnek"])]
+def yuk_ust():
+    s = sayilar()
+    h1 = pd.read_csv(st.VERI / "H1_hane_gcomp_sonuclari.csv")
+    h1 = h1[h1.model == s["H1_hane"]["model"]]
+    ust = [olcu(h1, o)[2] for o in ("p00", "p01", "p10", "p11", "pA0", "pA1")]
+    e2 = oku("kesif_E2.csv")
+    ust += list(e2[e2.analiz.isin(["E2_M3", "E2_65_Y_saglik_yuk"]) & e2.olcu.str.match(r"^p[01](_M\d|\d)$")].ust)
+    e1 = oku("kesif_E1.csv")
+    ust += list(e1[(e1.analiz == "E1_ana") & e1.olcu.str.match(r"^p[01][01]$")].ust)
+    e3 = oku("kesif_E3.csv")
+    ust += list(e3[(e3.analiz == "E3_Y_saglik_yuk") & e3.olcu.str.match(r"^p[01](_Q\d)?$")].ust)
+    duy = pd.read_csv(st.VERI / "duyarlilik_H1.csv")
+    ust += list(duy[duy.analiz.isin(["15_tibbi_bilesen", "16_ilac_bilesen"]) & duy.olcu.isin(["pA0", "pA1"])].ust)
+    c = oku("fig4c_lca_yuk.csv")
+    ust += list(c[(c.model == "ortak") & (c.sonuc == "Y_saglik_yuk") & (c.olcu == "prevalence") & c.ayar.isin(["adjusted", "adjusted + A"])].ust)
+    m = max(float(u) for u in ust)
+    return tick_dizi(0, m, adim_sec(m, 5))
 
 
-def sinif_etiketi(ad, pay=None, sarma=26):
-    import textwrap
-    t = textwrap.fill(str(ad), sarma)
-    return t if pay is None else f"{t}\n({pay:.1f}%)"
+def isaret_cizgi(fig, W, H, x, yc, renk, ls="-", gen=0.38, lw=None, dolu=True, isaret="o", kenar=None):
+    fig.lines.append(Line2D([x / W, (x + gen) / W], [yc / H, yc / H], transform=fig.transFigure, color=kenar or renk, lw=lw or st.CIZGI, ls=ls))
+    fig.lines.append(Line2D([(x + gen / 2) / W], [yc / H], transform=fig.transFigure, marker=isaret, ms=st.ISARET, mfc=renk if dolu else "white",
+                            mec=kenar or renk, mew=st.ISARET_KENAR, ls="none", zorder=3))
 
 
-def figure3():
-    a = pd.read_csv(VERI / "fig3a_lca_profil.csv")
-    b = pd.read_csv(VERI / "fig3b_lca_gelir.csv")
-    c = pd.read_csv(VERI / "fig3c_lca_bolge.csv")
+def isaret_anahtar(fig, W, H, x0, y_taban, ogeler, cizgi=True):
+    x = x0
+    for og in ogeler:
+        renk, ad = og[0], og[1]
+        dolu = og[2] if len(og) > 2 else True
+        isaret = og[3] if len(og) > 3 else "o"
+        kenar = og[4] if len(og) > 4 else None
+        yc = y_taban + 0.07
+        if cizgi:
+            isaret_cizgi(fig, W, H, x, yc, renk, dolu=dolu, isaret=isaret, kenar=kenar)
+        else:
+            fig.lines.append(Line2D([(x + 0.19) / W], [yc / H], transform=fig.transFigure, marker="o", ms=st.ISARET, mfc=renk, mec=renk,
+                                    mew=st.ISARET_KENAR, ls="none"))
+        fig.text((x + 0.5) / W, y_taban / H, ad, ha="left", va="baseline", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+        x += 0.5 + metin_gen(ad) + 0.4
+    return x - 0.4
+
+
+def anahtar_gen(ogeler):
+    return sum(0.5 + metin_gen(og[1]) + 0.4 for og in ogeler) - 0.4
+
+
+def model_anahtar(fig, W, H, x0, y_taban, ara=0.32):
+    son = x0
+    for k, (oran, ad) in enumerate(((0.45, ET["e4"]["tek"]), (1.0, ET["e4"]["karsilikli"]))):
+        yb = y_taban - k * ara
+        for j, renk in enumerate((st.A1, st.MUREKKEP)):
+            isaret_cizgi(fig, W, H, x0 + 0.4 * j, yb + 0.07, st.karistir(renk, oran) if oran < 1 else renk, gen=0.32)
+        fig.text((x0 + 0.86) / W, yb / H, ad, ha="left", va="baseline", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+        son = max(son, x0 + 0.86 + metin_gen(ad))
+    return son
+
+
+def harf_gen():
+    return metin_gen("(a)", st.S_ORTA, st.AGIR) + 0.12
+
+
+def harf_baslik(fig, W, H, x_cm, y_cm, harf, satirlar=(), ad=None):
+    st.panel_harfi(fig, x_cm / W, y_cm / H, harf)
+    if ad:
+        fig.text((x_cm + harf_gen()) / W, y_cm / H, ad, ha="left", va="baseline", fontsize=st.S_KUCUK, color=st.IKINCIL)
+    for i, s in enumerate(satirlar):
+        fig.text((x_cm + harf_gen()) / W, (y_cm - i * SATIR) / H, s, ha="left", va="baseline", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+
+
+def kirilganlik_ortusme():
+    e0 = oku("kesif_E0.csv")
+    g = e0[e0.bolum == "E0_grup"].set_index("grup")
+    eu = oku("kesif_E0_eurostat.csv") if var_mi("kesif_E0_eurostat.csv") else None
+    gr, kr, E = ET["gruplar"], ET["kirilganlik"], ET["e0"]
+    ad_renk = {gr[k]: v for k, v in st.GRUP_RENK.items()}
+    girinti = 0.35
+    bloklar = [(None, [(gr["tum"], gr["tum"])]),
+               (E["grup_baslik"], [(E["veri_anahtari"].get(k, gr[k]), gr[k]) for k in ("yas1", "yas2", "yas3", "kronik", "gali", "gelir1")]),
+               (kr["baslik_kisa"], [(f"Vulnerability markers: {k}", kr[str(k)]) for k in range(4)])]
+    eu_adlar = [E["eu_satir"][k] for k in ("1", "0")] if eu is not None else []
+    girintili = [ad for bas, og in bloklar if bas for _, ad in og] + eu_adlar
+    sol = max([0.15 + metin_gen(gr["tum"])] + [0.15 + girinti + metin_gen(ad) for ad in girintili]) + 0.4
+    satirlar, basliklar, eu_satir = [], [], []
+    y = 0.0
+
+    def baslik_ekle(metin, y):
+        sat = dengeli_sar(metin, sol + 1.0)
+        y += 0.45
+        basliklar.append(("\n".join(sat), y + 0.36 * (len(sat) - 1)))
+        return y + 1.0 + 0.72 * (len(sat) - 1)
+
+    for bas, ogeler in bloklar:
+        if bas:
+            y = baslik_ekle(bas, y)
+        for anahtar, ad in ogeler:
+            if anahtar not in g.index:
+                raise SystemExit("E0 grubu yok: %s" % anahtar)
+            satirlar.append((ad, g.loc[anahtar], y, 0.15 if bas is None else 0.15 + girinti, ad_renk.get(ad, st.MUREKKEP)))
+            y += 1.0
+    if eu is not None:
+        y = baslik_ekle(E["eu_baslik"], y)
+        for _, r in eu.sort_values("kisitli").iterrows():
+            eu_satir.append((E["eu_satir"][str(int(r.kisitli))], r, y, 0.15 + girinti, st.GRUP_RENK["gali"] if int(r.kisitli) == 1 else st.MUREKKEP))
+            y += 1.0
+    ymax = y - 1.0
+    W = st.TAM_CM
+    satir_h = 0.42
+    alt, ust_bos = 1.02, 0.75
+    eks_h = (ymax + 1.1) * satir_h
+    H = alt + eks_h + ust_bos
+    fig = plt.figure(figsize=(W * st.CM, H * st.CM))
+    gen_a = 6.6
+    x_b = sol + gen_a + 0.85
+    ax = eksen_cm(fig, W, H, sol, alt, gen_a, eks_h)
+    bx = eksen_cm(fig, W, H, x_b, alt, W - x_b - 0.15, eks_h)
+    for a_ in (ax, bx):
+        a_.set_ylim(ymax + 0.6, -0.6)
+        a_.set_yticks([])
+    sade(ax, sol=False)
+    sade(bx, sol=False, alt=False)
+    bx.set_xticks([])
+    tum = g.loc[gr["tum"]]
+    xmax = math.ceil(max([float(s[1].A1_ust) for s in satirlar] + [float(s[1].ust) for s in eu_satir] + [float(s[1].AB27_2025) for s in eu_satir]) / 10) * 10
+    ax.plot([tum.A1_yuzde, tum.A1_yuzde], [basliklar[0][1] + 0.3, satirlar[-1][2] + 0.5], color=st.REFERANS, lw=st.INCE, ls=st.KESIK, zorder=1)
+    for ad, r, yy, _, renk in satirlar:
+        yatay_ga(ax, yy, r.A1_yuzde, r.A1_alt, r.A1_ust, renk)
+    for i, (ad, r, yy, _, renk) in enumerate(eu_satir):
+        yatay_ga(ax, yy, r.yuzde, r.alt, r.ust, renk)
+        ax.plot([r.AB27_2025], [yy], marker="D", ms=st.ISARET * 0.9, mfc="white", mec=st.IKINCIL, mew=st.ISARET_KENAR, ls="none", zorder=2)
+    for ad, _, yy, xl, _r in satirlar + eu_satir:
+        fig.text(xl / W, ax.transData.transform((0, yy))[1] / fig.bbox.height, ad, ha="left", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+    for bas, yy in basliklar:
+        fig.text(0.15 / W, ax.transData.transform((0, yy))[1] / fig.bbox.height, bas, ha="left", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP,
+                 fontweight=st.AGIR, linespacing=1.05)
+    ax.set_xlim(0, xmax)
+    x_eksen(ax, tick_dizi(0, xmax, adim_sec(xmax, 6)), baslik=ET["eksen"]["pay_karsilayamayan"])
+    if eu_satir:
+        ab_ad = ET["isaret"]["ab27"]
+        kx = sol + gen_a - 0.45 - metin_gen(ab_ad)
+        if kx < 0.15 + metin_gen(E["eu_baslik"], st.S_KUCUK, st.AGIR) + 0.4:
+            raise SystemExit("kirilganlik_ortusme: AB anahtarı başlığa çarpıyor")
+        ky = ax.transData.transform((0, basliklar[-1][1]))[1] / fig.bbox.height
+        fig.lines.append(Line2D([(kx + 0.15) / W], [ky], transform=fig.transFigure, marker="D", ms=st.ISARET * 0.9, mfc="white", mec=st.IKINCIL,
+                                mew=st.ISARET_KENAR, ls="none"))
+        fig.text((kx + 0.45) / W, ky, ab_ad, ha="left", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+    gri = st.karistir(st.REFERANS, 0.5)
+    m_max = max(float(s[1].temsil_milyon) for s in satirlar)
+    etiketler = []
+    for i, (ad, r, yy, _, _r) in enumerate(satirlar):
+        et = f"{st.sayi(r.A1_milyon, 1)} {E['milyon_ara']} {st.sayi(r.temsil_milyon, 1)}" + (f" {ET['eksen']['milyon']}" if i == 0 else "")
+        etiketler.append(et)
+        cb = st.CUBUK_CM / satir_h
+        bx.add_patch(Rectangle((0, yy - cb / 2), float(r.temsil_milyon), cb, facecolor=gri, edgecolor="none", zorder=2))
+        bx.add_patch(Rectangle((0, yy - cb / 2), float(r.A1_milyon), cb, facecolor=st.A1, edgecolor="none", zorder=3))
+        bx.text(float(r.temsil_milyon) + 0.02 * m_max, yy, et, ha="left", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+    bx_gen = W - x_b - 0.15
+    lab_gen = max(metin_gen(et) for et in etiketler)
+    bx.set_xlim(0, m_max / (1 - (lab_gen + 0.4) / bx_gen))
+    harf_baslik(fig, W, H, 0.15, H - UST, "a")
+    harf_baslik(fig, W, H, x_b - 0.6, H - UST, "b")
+    xx = x_b + 0.3
+    for renk, ad in ((st.A1, E["milyon_A1"]), (gri, E["milyon_tum"])):
+        fig.patches.append(Rectangle((xx / W, (H - UST - 0.02) / H), 0.3 / W, 0.2 / H, transform=fig.transFigure, facecolor=renk, edgecolor="none"))
+        fig.text((xx + 0.4) / W, (H - UST) / H, ad, ha="left", va="baseline", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+        xx += 0.4 + metin_gen(ad) + 0.4
+    return st.kaydet(fig, "kirilganlik_ortusme")
+
+
+GIDA_SONUC = [("et_tavuk_balik_siklik", "et_haftada_az"), ("meyve_siklik", "meyve_gunluk_degil"), ("sebze_siklik", "sebze_gunluk_degil")]
+E5_GRUP = [("tum", None, None), ("yas3", "E5_yas", "PD_G3"), ("kronik", "E5_kronik", "PD_G1"), ("gali", "E5_gali", "PD_G1")]
+
+
+def satir_anahtar(fig, W, H, x0, y_taban, ogeler):
+    x = x0
+    for renk, ad in ogeler:
+        fig.patches.append(Rectangle((x / W, (y_taban - 0.02) / H), 0.3 / W, 0.2 / H, transform=fig.transFigure, facecolor=renk, edgecolor="none"))
+        fig.text((x + 0.4) / W, y_taban / H, ad, ha="left", va="baseline", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+        x += 0.4 + metin_gen(ad) + 0.45
+    return x
+
+
+def seri_ek():
+    return max(metin_gen(t) for t in st.A_AD.values()) + 0.3
+
+
+def hucre_paneli(ax, xs, hucreler, bek=None, xetiket=None, ymax=None, ybaslik=None, seri_etiket=True, ysayi=True, bek_etiket=False):
+    w_cm = ax.get_position().width * ax.figure.get_figwidth() * 2.54
+    ek = seri_ek() if seri_etiket else 0.0
+    sol_x, sag_x = xs[0] - 0.4, xs[-1] + 0.4
+    birim = (w_cm - ek) / (sag_x - sol_x)
+    for a in (0, 1):
+        pts = [(x, *hucreler[(a, i)]) for i, x in enumerate(xs)]
+        renk = st.A_RENK[a]
+        dx = 0.06 if a == 1 else -0.06
+        ax.plot([p[0] + dx for p in pts], [p[1] for p in pts], color=st.karistir(renk, 0.4), lw=st.BAGLANTI, zorder=2)
+        for x, t, lo, hi in pts:
+            dikey_ga(ax, x + dx, t, lo, hi, renk, dolu=st.A_DOLU[a])
+        if seri_etiket:
+            # son sütunda beklenti çizgisi etiketle aynı yükseklikteyse lejant işareti gibi okunur:
+            # etiket çizginin üstüne ya da altına alınır
+            y_et, va_et = pts[-1][1], "center"
+            for x, v in (bek or []):
+                if x == xs[-1] and abs(y_et - v) < 0.06 * ymax:
+                    y_et, va_et = (max(y_et, v) + 0.03 * ymax, "bottom") if y_et >= v else (min(y_et, v) - 0.03 * ymax, "top")
+            ax.text(sag_x + 0.15 / birim, y_et, st.A_AD[a], ha="left", va=va_et, fontsize=st.S_KUCUK, color=st.MUREKKEP, clip_on=False)
+    if bek:
+        for x, v in bek:
+            ax.plot([x + 0.06 + 0.09, x + 0.06 + 0.31], [v, v], color=st.REFERANS, lw=st.CIZGI, zorder=1, solid_capstyle="butt")
+        if bek_etiket:
+            x, v = bek[0]
+            ust_ga = hucreler[(1, xs.index(x))][1]
+            y_et = min(v, ust_ga) - 0.012 * ymax
+            ax.text(x + 0.06 + 0.31, y_et, ET["isaret"]["beklenen"].replace(" if ", " if\n", 1), ha="right", va="top", fontsize=st.S_KUCUK, color=st.IKINCIL,
+                    linespacing=1.0, zorder=5)
+    ax.set_xlim(sol_x, sag_x + ek / birim)
+    ax.set_xticks(xs)
+    ax.set_xticklabels(xetiket)
+    ax.tick_params(axis="x", length=0, labelcolor=st.MUREKKEP)
+    ax.spines["bottom"].set_bounds(sol_x, sag_x)
+    yt = tick_dizi(0, ymax, adim_sec(ymax, 5))
+    ax.set_ylim(0, yt[-1])
+    y_eksen(ax, yt, baslik=ybaslik)
+    if not ysayi:
+        ax.set_yticklabels([])
+        sade(ax, sol=False)
+
+
+def diyet_kirilgan():
+    fr = oku("kesif_E0_tuketim_sikligi_figur.csv")
+    e5 = oku("kesif_E5.csv")
+    h2 = pd.read_csv(st.VERI / "H2_gcomp_sonuclari.csv")
+    h2 = h2[h2.model == "nihai"]
+    gr = ET["gruplar"]
+    for g, _, _ in E5_GRUP:
+        if gr[g] not in set(fr.grup):
+            raise SystemExit("sıklık verisinde grup yok: %s" % gr[g])
+    fr = fr[fr.grup.isin([gr[g] for g, _, _ in E5_GRUP])]
+    if (fr.kucuk == "suppressed").any():
+        raise SystemExit("sıklık figüründe n < 20 dilim var; figür çizilmedi")
+    duzen, y = [], 0.0
+    for g, _, _ in E5_GRUP:
+        duzen.append((g, y, y + 1.0, y + 1.9))
+        y += 1.9 + 1.3
+    ymax = duzen[-1][3]
+    pd_ = {}
+    for gida, v in GIDA_SONUC:
+        for g, an, ol in E5_GRUP:
+            if an is None:
+                pd_[(gida, g)] = olcu(h2[h2.sonuc == v], "PD")
+            else:
+                pd_[(gida, g)] = olcu(e5[(e5.analiz == an) & (e5.sonuc == v)], ol)
+    pd_ust = max(max(v[2] for v in pd_.values()), 0)
+    pd_alt = min(min(v[1] for v in pd_.values()), 0)
+    adim = next(a for a in (1, 2, 5, 10, 15, 20, 25, 50) if math.ceil(pd_ust / a) - math.floor(pd_alt / a) <= 2)
+    pd_t = tick_dizi(pd_alt, pd_ust, adim)
+    W = st.TAM_CM
+    lab, s_w, ara1, d_w, ara2 = 3.1, 2.0, 0.75, 1.5, 0.6
+    birim = 0.36
+    alt = 1.3
+    eks_h = (ymax + 1.15) * birim
+    W_kul = lab + 3 * (s_w + ara1 + d_w) + 2 * ara2
+    if W_kul > W - 0.3:
+        raise SystemExit("diyet_kirilgan genişliği aşıyor: %.2f cm" % W_kul)
+    baslik_y = alt + eks_h + 0.3
+    H = baslik_y + 0.55 + UST
+    fig = plt.figure(figsize=(W * st.CM, H * st.CM))
+    for i, (gida, v) in enumerate(GIDA_SONUC):
+        x0 = lab + i * (s_w + ara1 + d_w + ara2)
+        ax = eksen_cm(fig, W, H, x0, alt, s_w, eks_h)
+        dx = eksen_cm(fig, W, H, x0 + s_w + ara1, alt, d_w, eks_h)
+        for g, yb, y0, y1 in duzen:
+            for a, yy in ((0, y0), (1, y1)):
+                d = fr[(fr.grup == gr[g]) & (fr.gida == gida) & (fr.A == a)].sort_values("k")
+                if d.empty:
+                    raise SystemExit("sıklık satırı yok: %s %s %s" % (g, gida, a))
+                sol = 0.0
+                cb = st.CUBUK_CM / birim
+                for _, r in d.iterrows():
+                    ax.add_patch(Rectangle((sol, yy - cb / 2), r.yuzde, cb, facecolor=st.siklik_renk(gida, int(r.k)), edgecolor="none"))
+                    sol += r.yuzde
+            t, lo, hi = pd_[(gida, g)]
+            yatay_ga(dx, (y0 + y1) / 2, t, lo, hi, st.GRUP_RENK.get(g, st.MUREKKEP))
+        tum_pd = pd_[(gida, "tum")][0]
+        dx.plot([tum_pd, tum_pd], [duzen[1][1] + 0.3, ymax + 0.5], color=st.REFERANS, lw=st.INCE, ls=st.KESIK, zorder=1)
+        dx.axvline(0, color=st.IKINCIL, lw=st.EKSEN, zorder=1)
+        for a_ in (ax, dx):
+            a_.set_ylim(ymax + 0.65, -0.5)
+            a_.set_yticks([])
+            sade(a_, sol=False)
+        ax.set_xlim(0, 100)
+        x_eksen(ax, [0, 50, 100], baslik=ET["eksen"]["yuzde_yetiskin"] if i == 0 else None)
+        dx.set_xlim(pd_t[0], pd_t[-1])
+        x_eksen(dx, pd_t, baslik="\n".join(dengeli_sar(ET["eksen"]["fark"], d_w + 0.6)) if i == 0 else None)
+        harf_baslik(fig, W, H, 0.15 if i == 0 else x0, H - UST, "abc"[i], ad=ET["gida"][gida])
+    ax0 = fig.axes[0]
+    for g, yb, y0, y1 in duzen:
+        yf = ax0.transData.transform((0, yb))[1] / fig.bbox.height
+        fig.text(0.15 / W, yf, gr[g], ha="left", va="center", fontsize=st.S_KUCUK, fontweight=st.AGIR, color=st.MUREKKEP)
+        for a, yy in ((0, y0), (1, y1)):
+            yf = ax0.transData.transform((0, yy))[1] / fig.bbox.height
+            fig.text(0.5 / W, yf, st.A_AD[a], ha="left", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+    kat = ET["siklik_figur"]["et_tavuk_balik_siklik"]
+    for gida, _ in GIDA_SONUC:
+        if ET["siklik_figur"][gida] != kat:
+            raise SystemExit("sıklık kategorileri gıdalar arasında farklı; tek anahtar kullanılamaz")
+    x = lab
+    for k, ad in kat.items():
+        for j, (gida, _) in enumerate(GIDA_SONUC):
+            fig.patches.append(Rectangle(((x + 0.2 * j) / W, (baslik_y - 0.02) / H), 0.2 / W, 0.2 / H, transform=fig.transFigure,
+                                         facecolor=st.siklik_renk(gida, int(k)), edgecolor="none"))
+        fig.text((x + 0.7) / W, baslik_y / H, ad, ha="left", va="baseline", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+        x += 0.7 + metin_gen(ad) + 0.5
+    return st.kaydet(fig, "diyet_kirilgan")
+
+
+def iki_satir(metin):
+    k = metin.split()
+    if len(k) < 2:
+        return metin
+    en_iyi = min(range(1, len(k)), key=lambda i: abs(len(" ".join(k[:i])) - len(" ".join(k[i:]))))
+    return " ".join(k[:en_iyi]) + "\n" + " ".join(k[en_iyi:])
+
+
+def gelir_yuk():
+    e3 = oku("kesif_E3.csv")
+    e3 = e3[e3.analiz == "E3_Y_saglik_yuk"]
+    s = sayilar()
+    h1 = pd.read_csv(st.VERI / "H1_hane_gcomp_sonuclari.csv")
+    h1 = h1[h1.model == s["H1_hane"]["model"]]
+    duy = pd.read_csv(st.VERI / "duyarlilik_H1.csv")
+    G = ET["gelir_yuk"]
+    dil = [q for q in range(1, 6) if (e3.olcu == f"p0_Q{q}").any()]
+    gad = ET["gelir"]
+    birlesik = len(dil) == 4
+    satir_a = []
+    for q in dil:
+        ad = gad["4_5"] if birlesik and q == 4 else gad[str(q)]
+        if q == 1:
+            ad += f" ({gad['uclar'][0]})"
+        if q == dil[-1]:
+            ad += f" ({gad['uclar'][1]})"
+        satir_a.append((ad, olcu(e3, f"p0_Q{q}"), olcu(e3, f"p1_Q{q}")))
+    satir_b = []
+    for k, an in (("tibbi", "15_tibbi_bilesen"), ("ilac", "16_ilac_bilesen")):
+        x = duy[duy.analiz == an]
+        satir_b.append((G["bilesen"][k], olcu(x, "pA0"), olcu(x, "pA1")))
+    girinti = 0.35
+    hc = pd.read_csv(st.VERI / "kesif_hucre_sayilari.csv")
+    hc = hc[(hc.analiz == "E3_Y_saglik_yuk") & (hc.A == 1)]
+    isaretli = {gad["4_5"] if birlesik and q == 4 else gad[str(q)] for q in hc.loc[hc.kucuk == "flag", "gelir_E3"].astype(int)}
+    if (hc.kucuk == "suppressed").any():
+        raise SystemExit("gelir dilimi figüründe n < 20 hücre var; figür çizilmedi")
+    satirlar = [(G["tum"], olcu(h1, "pA0"), olcu(h1, "pA1"), 0.0, 0.15)]
+    basliklar, y = [], 1.0
+    for bas, blok in ((G["blok_gelir"], satir_a), (G["blok_bilesen"], satir_b)):
+        y += 0.45
+        basliklar.append((bas, y))
+        y += 1.0
+        for r in blok:
+            satirlar.append((*r, y, 0.15 + girinti))
+            y += 1.0
+    ymax = y - 1.0
+    xt = yuk_ust()
+    W = st.SUTUN_CM
+    birim = 0.5
+    alt = 1.02
+    eks_h = (ymax + 1.0) * birim
+    H = alt + eks_h + 0.3
+    sol = max(xl + metin_gen(ad) for ad, _, _, _, xl in satirlar) + 0.4
+    fig = plt.figure(figsize=(W * st.CM, H * st.CM))
+    ax_w = W - sol - 0.35
+    ax = eksen_cm(fig, W, H, sol, alt, ax_w, eks_h)
+    ax.set_ylim(ymax + 0.5, -0.5)
+    for ad, p0, p1, yy, xl in satirlar:
+        yatay_ga(ax, yy - 0.16, *p0, st.A0, dolu=st.A_DOLU[0])
+        yatay_ga(ax, yy + 0.16, *p1, st.A1, dolu=st.A_DOLU[1])
+        if any(ad.startswith(k) for k in isaretli) and yy > 0:
+            ax.text(p1[2] + 0.12, yy + 0.16, G["kucuk"], ha="left", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+        fig.text(xl / W, ax.transData.transform((0, yy))[1] / fig.bbox.height, ad, ha="left", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+    for bas, yy in basliklar:
+        fig.text(0.15 / W, ax.transData.transform((0, yy))[1] / fig.bbox.height, bas, ha="left", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP,
+                 fontweight=st.AGIR)
+    ax.set_xlim(0, xt[-1])
+    ax.set_yticks([])
+    sade(ax, sol=False)
+    x_eksen(ax, xt, baslik=G["eksen"])
+    # doğrudan etiket: ilk satırda karşılayabilenin solunda, karşılayamayanın sağında
+    _, p0, p1, yy, _ = satirlar[0]
+    cm_birim = xt[-1] / ax_w
+    bos = 0.15 * cm_birim
+    sol_et = p0[1] - bos - metin_gen(st.A_AD[0]) * cm_birim
+    sag_et = p1[2] + bos + metin_gen(st.A_AD[1]) * cm_birim
+    if sol_et < 0 or sag_et > xt[-1]:
+        raise SystemExit("gelir_yuk: doğrudan etiketlere yer yok")
+    ax.text(p0[1] - bos, yy - 0.16, st.A_AD[0], ha="right", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+    ax.text(p1[2] + bos, yy + 0.16, st.A_AD[1], ha="left", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+    return st.kaydet(fig, "gelir_yuk")
+
+
+E4_SIRA = st.ET["e4"]["sira"]
+E4_TUKETIM = ["et_haftada_az", "meyve_gunluk_degil", "sebze_gunluk_degil"]
+
+
+def e4_etiket(gv):
+    return "\n".join(dengeli_sar(ET["e4"][gv], 2.9))
+
+
+def ozgulluk_aralik(d, yv):
+    x = d[d.analiz.isin(["E4_tek", "E4_karsilikli"]) & (d.sonuc == yv) & d.olcu.isin([f"PD_{gv}" for gv in E4_SIRA])]
+    return min(float(x.alt.min()), 0.0), max(float(x.ust.max()), 0.0)
+
+
+def ozgulluk_paneli(ax, d, yv, satir_etiketi=None, baslik=None, xt=None):
+    tek = d[(d.analiz == "E4_tek") & (d.sonuc == yv)]
+    kar = d[(d.analiz == "E4_karsilikli") & (d.sonuc == yv)]
+    degerler = []
+    for j, gv in enumerate(E4_SIRA):
+        renk = st.A1 if gv == "A" else st.MUREKKEP
+        t1 = olcu(tek[tek.gosterge == gv], f"PD_{gv}")
+        t2 = olcu(kar, f"PD_{gv}")
+        yatay_ga(ax, j - 0.17, *t1, st.karistir(renk, 0.45))
+        yatay_ga(ax, j + 0.17, *t2, renk)
+        degerler += [t1[1], t1[2], t2[1], t2[2]]
+        if satir_etiketi:
+            w_cm = ax.get_position().width * ax.figure.get_figwidth() * 2.54
+            ax.text(-0.25 / w_cm, j, satir_etiketi(gv), transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=st.S_KUCUK,
+                    color=st.MUREKKEP, linespacing=1.05)
+    ax.axvline(0, color=st.IKINCIL, lw=st.EKSEN, zorder=1)
+    if xt is None:
+        lo, hi = min(degerler + [0]), max(degerler + [0])
+        xt = tick_dizi(lo, hi, adim_sec(hi - lo, 4))
+    ax.set_xlim(xt[0], xt[-1])
+    x_eksen(ax, xt, baslik=baslik)
+    ax.set_ylim(len(E4_SIRA) - 0.5, -0.5)
+    ax.set_yticks([])
+    sade(ax, sol=False)
+
+
+def yiyememek_yememek():
+    d = oku("kesif_E1.csv")
+    ana = d[d.analiz == "E1_ana"]
+    es = pd.read_csv(st.VERI / "kesif_E1_esdegerlik.csv")
+    es = es[(es.analiz == "E1_ana") & (es.birincil)].iloc[0]
+    e4 = oku("kesif_E4.csv")
+    e1 = ET["e1"]
+    hc = {(a, b): olcu(ana, f"p{a}{b}") for a in (0, 1) for b in (0, 1)}
+    W = st.TAM_CM
+    alt, eks_h = 1.01, 5.2
+    H = alt + eks_h + 0.55 + 0.32 + 0.2
+    fig = plt.figure(figsize=(W * st.CM, H * st.CM))
+    a_x, a_w = 1.2, 2.8
+    ax = eksen_cm(fig, W, H, a_x, alt, a_w, eks_h)
+    ymax = yuk_ust()[-1]
+    hucre_paneli(ax, [0, 1], hc, xetiket=[iki_satir(e1["B0_kisa"]), iki_satir(e1["B1_kisa"])], ymax=ymax, ybaslik=ET["eksen"]["yuzde_yuk"],
+                 seri_etiket=False)
+    karsit = ["K3", "K1", "K2", "K4", "Etkilesim"]
+    b_et = {k: e1[k].replace(", ", ",\n") for k in karsit}
+    b_lab = max(metin_gen(x) for v in b_et.values() for x in v.split("\n")) + 0.25
+    b_harf = a_x + a_w + 0.45
+    bx0 = b_harf + b_lab
+    b_w = 3.35
+    bx = eksen_cm(fig, W, H, bx0, alt, b_w, eks_h)
+    marj = float(es.marj)
+    bx.axvline(0, color=st.IKINCIL, lw=st.EKSEN, zorder=1)
+    degerler = {k: olcu(ana, k) for k in karsit}
+    for j, k in enumerate(karsit):
+        t, lo, hi = degerler[k]
+        renk = st.A1 if k in ("K1", "K3") else st.MUREKKEP
+        if k == "K2":
+            for m in (-marj, marj):
+                bx.plot([m, m], [j - 0.42, j + 0.42], color=st.REFERANS, lw=st.CIZGI, ls=st.KESIK, zorder=1)
+            bx.text(-marj, j - 0.47, ET["isaret"]["marj"].format(m=st.sayi(marj, 0) if float(marj).is_integer() else st.sayi(marj, 1)), ha="center", va="bottom",
+                    fontsize=st.S_KUCUK, color=st.IKINCIL)
+        yatay_ga(bx, j, t, lo, hi, renk)
+        bx.text(-0.03, j, b_et[k], transform=bx.get_yaxis_transform(), ha="right", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP, linespacing=1.05)
+    bx.set_ylim(len(karsit) - 0.45, -0.75)
+    bx.set_yticks([])
+    sade(bx, sol=False)
+    alt_s = min([v[1] for v in degerler.values()] + [-marj])
+    ust_s = max([v[2] for v in degerler.values()] + [marj])
+    for adim in (1, 2, 2.5, 5, 10, 20, 25, 50):
+        xt = tick_dizi(alt_s, ust_s, adim)
+        if adim * b_w / (xt[-1] - xt[0]) >= 0.8:
+            break
+    bx.set_xlim(xt[0], xt[-1])
+    x_eksen(bx, xt, baslik=ET["eksen"]["fark"])
+    c_et = {gv: e4_etiket(gv) for gv in E4_SIRA}
+    c_lab = max(metin_gen(x) for v in c_et.values() for x in v.split("\n")) + 0.25
+    c_harf = bx0 + b_w + 0.45
+    cx0 = c_harf + c_lab
+    if W - cx0 - 0.35 < 2.5:
+        raise SystemExit("yiyememek_yememek (c) paneli çok dar: %.2f cm" % (W - cx0 - 0.35))
+    cx = eksen_cm(fig, W, H, cx0, alt, W - cx0 - 0.35, eks_h)
+    ozgulluk_paneli(cx, e4, "Y_saglik_yuk", satir_etiketi=lambda gv: c_et[gv], baslik=ET["eksen"]["fark"])
+    cx.set_ylim(len(E4_SIRA) - 0.45, -0.75)
+    harf_baslik(fig, W, H, 0.15, H - UST, "a")
+    harf_baslik(fig, W, H, b_harf, H - UST, "b")
+    harf_baslik(fig, W, H, c_harf, H - UST, "c")
+    for k, a in enumerate((1, 0)):
+        xx = isaret_anahtar(fig, W, H, 0.15 + harf_gen() + 0.1, H - UST - 0.32 * k, [(st.A_RENK[a], st.A_AD[a], st.A_DOLU[a])])
+        if xx > b_harf - 0.2:
+            raise SystemExit("yiyememek_yememek (a) anahtarı (b) alanına taşıyor")
+    if model_anahtar(fig, W, H, c_harf + harf_gen() + 0.1, H - UST) > W - 0.2:
+        raise SystemExit("yiyememek_yememek (c) anahtarı figür dışına taşıyor")
+    return st.kaydet(fig, "yiyememek_yememek")
+
+
+def ozgulluk():
+    d = oku("kesif_E4.csv")
+    W = st.TAM_CM
+    satir_h = 0.74
+    et = {gv: e4_etiket(gv) for gv in E4_SIRA}
+    sol = max(metin_gen(x) for v in et.values() for x in v.split("\n")) + 0.4
+    ara = 0.85
+    n = len(E4_TUKETIM)
+    xts = [tick_dizi(*ozgulluk_aralik(d, yv), 5) for yv in E4_TUKETIM]
+    kul = W - sol - 0.35 - ara * (n - 1)
+    birim = kul / sum(x[-1] - x[0] for x in xts)
+    genler = [(x[-1] - x[0]) * birim for x in xts]
+    if min(genler) < 1.6:
+        print("uyarı: ozgulluk panelleri ortak ölçekte çok dar; eşit genişlik kullanıldı")
+        genler = [kul / n] * n
+    H = 1.1 + len(E4_SIRA) * satir_h + UST + 0.62 + 0.32
+    fig = plt.figure(figsize=(W * st.CM, H * st.CM))
+    x0 = sol
+    for i, yv in enumerate(E4_TUKETIM):
+        ax = eksen_cm(fig, W, H, x0, 1.1, genler[i], len(E4_SIRA) * satir_h)
+        ozgulluk_paneli(ax, d, yv, satir_etiketi=(lambda gv: et[gv]) if i == 0 else None, xt=xts[i])
+        harf_baslik(fig, W, H, 0.15 if i == 0 else x0, H - UST, "abc"[i], ad=ET["gida"][dict((v, g) for g, v in GIDA_SONUC)[yv]])
+        x0 += genler[i] + ara
+    fig.text((sol + (W - 0.35 - sol) / 2) / W, 0.15 / H, ET["eksen"]["fark"], ha="center", va="bottom", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+    if model_anahtar(fig, W, H, 0.15 + harf_gen() + 0.1, H - UST - 0.32) > sol + genler[0]:
+        raise SystemExit("ozgulluk anahtarı (b) alanına taşıyor")
+    return st.kaydet(fig, "ozgulluk")
+
+
+def akis_ortusme():
+    d = oku("fig1_akis.csv").set_index("adim")["n"]
+    k = oku("kesif_ek2_akis.csv").set_index("adim")["n"]
+    e = ET["akis"]
+    eo = ET["akis_ortusme"]
+    if d["k2025_kisi"] - d["dis_0_14"] - d["dis_15plus_kayitsiz"] != d["k2025_fkayit"] or d["k2025_fkayit"] - d["dis_15_17"] != d["analitik_yetiskin"]:
+        raise SystemExit("akış sayıları tutmuyor (kişi)")
+    if d["k2025_hane"] - d["dis_hane_yetiskinsiz"] != d["analitik_hane"]:
+        raise SystemExit("akış sayıları tutmuyor (hane)")
+    if k["analitik_hane"] != d["analitik_hane"] or k["analitik_yetiskin"] != d["analitik_yetiskin"]:
+        raise SystemExit("kronik akışı ana akışla tutmuyor")
+    if k["kronik_hane"] + k["kronik_disi_hane"] != k["analitik_hane"] or k["kronik_hane_A0"] + k["kronik_hane_A1"] != k["kronik_hane"]:
+        raise SystemExit("kronik hane sayıları tutmuyor")
+    if k["kronik_yetiskin"] + k["kronik_disi_yetiskin"] != k["analitik_yetiskin"] or k["kronik_yetiskin_A0"] + k["kronik_yetiskin_A1"] != k["kronik_yetiskin"]:
+        raise SystemExit("kronik yetişkin sayıları tutmuyor")
+    et_n = sayilar()["H2"]["et_haftada_az"]["n"]
+    if et_n != d["analitik_yetiskin"] - d["et_vejetaryen_dislandi"]:
+        raise SystemExit("et sonucu örneklemi akışla tutmuyor")
+    W = st.TAM_CM
+    kg = 4.4
+    xh, xk = 0.2 + kg / 2, 8.15 + kg / 2
+    dh0, dk0 = xh + 1.2, 8.15 + kg + 0.4
+    dh_w, dk_w = 8.15 - 0.4 - dh0, W - 0.2 - dk0
+    pad, sp = 0.2, 0.33
+    T = st.tam_sayi
+    dolgu = st.karistir(st.GRUP_RENK["kronik"], 0.16)
+
+    def satirlar(ust, sayi=None, birim="", gen=kg, agir="normal"):
+        out = [(x, agir) for x in dengeli_sar(ust, gen - 2 * pad)]
+        if sayi is not None:
+            out.append((f"{T(sayi)} {birim}".strip(), st.AGIR))
+        return out
+
+    def yuks(sat):
+        return 2 * pad + len(sat) * sp
+
+    def dar(sat, gen):
+        return min(gen, max(metin_gen(t, agir=a) for t, a in sat) + 2 * pad + 0.05)
+
+    s1h = satirlar(e["hane_kaynak"], d["k2025_hane"], e["hane_birim"])
+    s1k = satirlar(e["kisi_kaynak"], d["k2025_kisi"], e["kisi_birim"])
+    s2k = satirlar(e["fkayit"], d["k2025_fkayit"], e["kisi_birim"])
+    s3h = satirlar(e["hane_analitik"], d["analitik_hane"], e["hane_birim"])
+    s3k = satirlar(e["yetiskin_analitik"], d["analitik_yetiskin"], e["yetiskin_birim"])
+    a_sat = lambda a, n: (f"{st.A_AD[a]}: {T(n)}", "normal")
+    s4h = satirlar(eo["kronik_hane"], k["kronik_hane"], e["hane_birim"]) + [a_sat(1, k["kronik_hane_A1"]), a_sat(0, k["kronik_hane_A0"])]
+    s4k = satirlar(eo["kronik_yetiskin"], k["kronik_yetiskin"], e["yetiskin_birim"]) + [a_sat(1, k["kronik_yetiskin_A1"]), a_sat(0, k["kronik_yetiskin_A0"])]
+    baslik = [(e["dislandi"], st.AGIR)]
+    dis_h = baslik + satirlar(f"{e['dis_hane']}: {T(d['dis_hane_yetiskinsiz'])}", gen=dh_w)
+    dis_k1 = baslik + satirlar(f"{e['dis_0_14']}: {T(d['dis_0_14'])}", gen=dk_w) + satirlar(f"{e['dis_15plus']}: {T(d['dis_15plus_kayitsiz'])}", gen=dk_w)
+    dis_k2 = baslik + satirlar(f"{e['dis_15_17']}: {T(d['dis_15_17'])}", gen=dk_w)
+    dis_et = satirlar(e["et_dis_baslik"], gen=dk_w, agir=st.AGIR) + satirlar(f"{e['et_dis_neden']}: {T(d['et_vejetaryen_dislandi'])}", gen=dk_w)
+    yan_h = satirlar(f"{eo['kronik_dis_hane']}: {T(k['kronik_disi_hane'])}", gen=dh_w) + satirlar(f"{eo['bilinmeyen']}: {T(k['kronik_bilinmeyen_hane'])}", gen=dh_w)
+    yan_k = satirlar(f"{eo['kronik_dis_yetiskin']}: {T(k['kronik_disi_yetiskin'])}", gen=dk_w)
+    h1 = max(yuks(s1h), yuks(s1k))
+    h2 = yuks(s2k)
+    h3 = max(yuks(s3h), yuks(s3k))
+    h4 = max(yuks(s4h), yuks(s4k))
+    ara = max(1.35, 0.3 + (yuks(dis_k1) + yuks(dis_k2)) / 2 - h2, 2 * (0.3 + (yuks(dis_k2) + yuks(dis_et)) / 2) - h3)
+    ara4 = max(1.25, yuks(yan_h) + 0.35)
+    w_sag = max(dar(x, dk_w) for x in (dis_k1, dis_k2, dis_et, yan_k))
+    kay = max(0.0, (W - (dk0 + w_sag) - 0.4 + 0.21) / 2)
+    xh, xk, dh0, dk0 = xh + kay, xk + kay, dh0 + kay, dk0 + kay
+    H = 0.2 + h1 + ara + h2 + ara + h3 + ara4 + h4 + 0.2
+    fig = plt.figure(figsize=(W * st.CM, H * st.CM))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+
+    def kutu(x0, yu, gen, sat, h=None, kenar=st.MUREKKEP, ls="-", hiza="center", yuz="white", isaret=None):
+        h = h or yuks(sat)
+        ax.add_patch(Rectangle((x0, yu - h), gen, h, facecolor=yuz, edgecolor=kenar, lw=st.CIZGI, ls=ls, zorder=2))
+        y0 = yu - (h - len(sat) * sp) / 2
+        xt = x0 + gen / 2 if hiza == "center" else x0 + pad
+        for i, (t, agir) in enumerate(sat):
+            yi = y0 - (i + 0.5) * sp
+            if isaret and i in isaret:
+                a = isaret[i]
+                tg = metin_gen(t)
+                xs = x0 + gen / 2 - (tg + 0.3) / 2
+                ax.plot([xs + 0.09], [yi], marker="o", ms=st.ISARET + 0.6, mfc=st.A_RENK[a] if st.A_DOLU[a] else "white", mec=st.A_RENK[a],
+                        mew=st.ISARET_KENAR, ls="none", zorder=3)
+                ax.text(xs + 0.3, yi, t, ha="left", va="center", fontsize=st.S_KUCUK, fontweight=agir, color=st.MUREKKEP, zorder=3)
+            else:
+                ax.text(xt, yi, t, ha=hiza, va="center", fontsize=st.S_KUCUK, fontweight=agir, color=st.MUREKKEP, zorder=3)
+        return yu - h
+
+    def ok(x0, y0, x1, y1, ls="-", stil="-|>"):
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle=stil, color=st.MUREKKEP, lw=st.CIZGI, mutation_scale=6, shrinkA=0, shrinkB=0, ls=ls),
+                    zorder=1)
+
+    def dis(xm, yc, x0, gen, sat, ls="-"):
+        h = yuks(sat)
+        kutu(x0, yc + h / 2, gen, sat, hiza="left", ls=ls)
+        ok(xm, yc, x0, yc)
+
+    y1 = H - 0.2
+    b1h = kutu(xh - kg / 2, y1, kg, s1h, h1)
+    b1k = kutu(xk - kg / 2, y1, kg, s1k, h1)
+    y2 = b1k - ara
+    b2k = kutu(xk - kg / 2, y2, kg, s2k, h2)
+    y3 = b2k - ara
+    b3h = kutu(xh - kg / 2, y3, kg, s3h, h3)
+    b3k = kutu(xk - kg / 2, y3, kg, s3k, h3)
+    ok(xh, b1h, xh, y3)
+    ok(xk, b1k, xk, y2)
+    ok(xk, b2k, xk, y3)
+    dis(xh, (b1h + y3) / 2, dh0, dar(dis_h, dh_w), dis_h)
+    dis(xk, (b1k + y2) / 2, dk0, w_sag, dis_k1)
+    dis(xk, (b2k + y3) / 2, dk0, w_sag, dis_k2)
+    dis(xk + kg / 2, y3 - h3 / 2, dk0, w_sag, dis_et, ls=st.KESIK)
+    y4 = b3h - ara4
+    n_bas = len(s4h) - 2
+    b4h = kutu(xh - kg / 2, y4, kg, s4h, h4, kenar=st.GRUP_RENK["kronik"], yuz=dolgu, isaret={n_bas: 1, n_bas + 1: 0})
+    kutu(xk - kg / 2, y4, kg, s4k, h4, kenar=st.GRUP_RENK["kronik"], yuz=dolgu, isaret={len(s4k) - 2: 1, len(s4k) - 1: 0})
+    ok(xh, b3h, xh, y4)
+    ok(xk, b3k, xk, y4)
+    dis(xh, (b3h + y4) / 2, dh0, dar(yan_h, dh_w), yan_h, ls=st.KESIK)
+    dis(xk, (b3k + y4) / 2, dk0, w_sag, yan_k, ls=st.KESIK)
+    yb = y4 - h4 / 2
+    ok(xk - kg / 2, yb, xh + kg / 2, yb, ls=st.KESIK)
+    ax.text((xh + kg / 2 + xk - kg / 2) / 2, yb + 0.12, eo["ayni_hane"], ha="center", va="bottom", fontsize=st.S_KUCUK, color=st.IKINCIL, zorder=3)
+    return st.kaydet(fig, "akis_ortusme")
+
+
+def merdiven():
+    fo = oku("fig4d_duyarlilik_orman.csv")
+    m = ET["merdiven"]
+    satir, ust_bas, alt_bas, y, onceki = [], [], [], 0.0, None
+    for ust, alt, kodlar in m["gruplar"]:
+        if ust != onceki:
+            if onceki is not None:
+                y += 0.6
+            ust_bas.append((ust, y))
+            y += 1.5
+            onceki = ust
+        alt_bas.append((alt, y))
+        y += 1.0
+        for kod in kodlar:
+            an, _, ol = kod.partition("|")
+            x = fo[(fo.analiz == an) & ((fo.olcu == ol) if ol else True)]
+            if len(x) != 1:
+                raise SystemExit("merdiven satırı yok ya da birden çok: %s" % kod)
+            r = x.iloc[0]
+            satir.append((kod, float(r.tahmin), float(r.alt), float(r.ust), y, ust))
+            y += 1.0
+        y += 0.3
+    ymax = y - 1.3
+    W = st.SUTUN_CM
+    girinti = 0.5
+    sol = 0.25 + girinti + max(metin_gen(m["ad"][k]) for k, *_ in satir) + 0.4
+    birim = 0.3
+    alt = 1.05
+    H = alt + (ymax + 1.2) * birim + 0.2
+    fig = plt.figure(figsize=(W * st.CM, H * st.CM))
+    ax = eksen_cm(fig, W, H, sol, alt, W - sol - 0.35, (ymax + 1.2) * birim)
+    ax.set_ylim(ymax + 0.7, -0.5)
+    lo = min(v[2] for v in satir)
+    hi = max(v[3] for v in satir)
+    xt = tick_dizi(min(lo, 0), hi, adim_sec(hi - min(lo, 0), 6))
+    ax.plot([0, 0], [satir[0][4] - 0.5, ymax + 0.7], color=st.IKINCIL, lw=st.EKSEN, zorder=1)
+    for ust, _ in ust_bas:
+        blok = [v for v in satir if v[5] == ust]
+        ana = [v for v in blok if v[0] in m["ana"]]
+        if len(ana) != 1:
+            raise SystemExit("merdiven: %s bloğunda ana model bir değil" % ust)
+        ax.plot([ana[0][1]] * 2, [blok[0][4] - 0.5, blok[-1][4] + 0.5], color=st.REFERANS, lw=st.INCE, ls=st.KESIK, zorder=1)
+    koyu = st.oklch(0.30, 0.06, 205)
+    for kod, t, a, u, yy, _ in satir:
+        ana = kod in m["ana"]
+        renk = koyu if ana else (st.GRUP_RENK["gali"] if kod.startswith("04c") or kod.startswith("04d") else st.GRUP_RENK["kronik"])
+        yatay_ga(ax, yy, t, a, u, renk, boyut=st.ISARET * (1.15 if ana else 1.0), isaret="D" if ana else "o")
+        fig.text((0.25 + girinti) / W, ax.transData.transform((0, yy))[1] / fig.bbox.height, m["ad"][kod], ha="left", va="center", fontsize=st.S_KUCUK,
+                 color=st.MUREKKEP)
+    for metin, yy, boy in [(b, v, st.S_ORTA) for b, v in ust_bas] + [(b, v, st.S_KUCUK) for b, v in alt_bas]:
+        fig.text(0.25 / W, ax.transData.transform((0, yy))[1] / fig.bbox.height, metin, ha="left", va="center", fontsize=boy, fontweight=st.AGIR,
+                 color=st.MUREKKEP)
+    ax.set_xlim(xt[0], xt[-1])
+    ax.set_yticks([])
+    sade(ax, sol=False)
+    x_eksen(ax, xt, baslik=ET["eksen"]["delta"])
+    return st.kaydet(fig, "merdiven")
+
+
+def simulasyon():
+    oz = pd.read_csv(st.VERI / "simulasyon_ozet.csv")
+    sm = ET["simulasyon"]
+    h = oz[(oz.duzey == "hane") & (oz.yanlilik_turu == "yok")]
+    hb = oz[(oz.duzey == "hane") & (oz.tahminci == "lojistik_ana_etki")]
+    W, H = st.TAM_CM, 6.12
+    alt = 1.02
+    eh = H - alt - (UST + 0.3)
+    konum = [(1.2, 4.4), (6.5, 4.4), (12.2, W - 0.35 - 12.2)]
+    fig = plt.figure(figsize=(W * st.CM, H * st.CM))
+    axs = [eksen_cm(fig, W, H, x, alt, w, eh) for x, w in konum]
+    xt = sorted(h.Delta_nominal.unique())
+    petrol = [st.oklch(0.32, 0.07, 205), st.oklch(0.52, 0.09, 205), st.oklch(0.71, 0.08, 205)]
+    seriler_a = [("lojistik_ana_etki", petrol[0], "o"), ("lojistik_esnek", petrol[1], "s"), ("dogrusal_olasilik", petrol[2], "^")]
+    seriler_b = seriler_a[:2]
+    seriler_c = [("yok", "-"), ("toplamsal", (0, (0.9, 1.5))), ("carpimsal", (0, (3, 1.6)))]
+    lw = st.CIZGI * 1.3
+    boy = {"o": st.ISARET * 0.85, "s": st.ISARET * 0.8, "^": st.ISARET * 0.95}
+
+    def ciz(ax, d, x, y, renk, ls="-", isaret="o"):
+        d = d.sort_values(x)
+        ax.plot(d[x], d[y], color=renk, lw=lw, ls=ls, zorder=3, solid_joinstyle="round")
+        ax.plot(d[x], d[y], ls="none", marker=isaret, ms=boy[isaret], mfc=renk, mec=renk, zorder=4)
+
+    def anahtar(ax, w_cm, ogeler, ust=0.985):
+        gl = 0.45
+        for i, (renk, ad, ls, isaret) in enumerate(ogeler):
+            yy = ust - i * 0.33 / eh
+            ax.plot([0.04, 0.04 + gl / w_cm], [yy, yy], transform=ax.transAxes, color=renk, lw=lw, ls=ls, clip_on=False)
+            ax.plot([0.04 + gl / 2 / w_cm], [yy], transform=ax.transAxes, marker=isaret, ms=boy[isaret], mfc=renk, mec=renk, ls="none", clip_on=False)
+            ax.text(0.04 + (gl + 0.12) / w_cm, yy, ad, transform=ax.transAxes, ha="left", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+
+    for t, renk, isaret in seriler_a:
+        ciz(axs[0], h[h.tahminci == t], "gercek_Delta", "red_iki_yonlu", renk, isaret=isaret)
+    for t, renk, isaret in seriler_b:
+        ciz(axs[1], h[h.tahminci == t], "gercek_Delta", "red_carpim", renk, isaret=isaret)
+    for k, ls in seriler_c:
+        ciz(axs[2], hb[hb.yanlilik_turu == k], "gercek_Delta", "yanlilik", petrol[0], ls)
+    for ax in axs[:2]:
+        for r in (0.05, 0.8):
+            ax.axhline(r, color=st.REFERANS, lw=st.INCE, ls=st.KESIK, zorder=1)
+        ax.set_ylim(0, 1.0)
+        y_eksen(ax, [0, 0.2, 0.4, 0.6, 0.8, 1.0], etiket=["0", "20", "40", "60", "80", "100"])
+    axs[0].set_ylabel(sm["y_red"])
+    axs[2].axhline(0, color=st.IKINCIL, lw=st.EKSEN, zorder=1)
+    yv = hb.yanlilik
+    yt = tick_dizi(min(yv.min(), 0), max(yv.max(), 0), adim_sec(max(yv.max(), 0) - min(yv.min(), 0), 5))
+    axs[2].set_ylim(yt[0], yt[-1])
+    y_eksen(axs[2], yt, baslik=sm["y_yanlilik"], ondalik=0 if float(yt[1] - yt[0]).is_integer() else 1)
+    for i, ax in enumerate(axs):
+        ax.set_xlim(xt[0] - 0.2, xt[-1] + 0.2)
+        x_eksen(ax, xt)
+        ax.spines["bottom"].set_bounds(xt[0] - 0.2, xt[-1] + 0.2)
+    fig.text((konum[0][0] + (konum[2][0] + konum[2][1] - konum[0][0]) / 2) / W, 0.19 / H, sm["x"], ha="center", va="bottom", fontsize=st.S_KUCUK,
+             color=st.MUREKKEP)
+    harf_baslik(fig, W, H, 0.15, H - UST, "a")
+    harf_baslik(fig, W, H, konum[1][0], H - UST, "b")
+    harf_baslik(fig, W, H, konum[2][0] - 1.05, H - UST, "c")
+    anahtar(axs[1], konum[1][1], [(renk, sm["tahminci"][t], "-", isaret) for t, renk, isaret in seriler_a], ust=0.74)
+    anahtar(axs[2], konum[2][1], [(petrol[0], sm["yanlilik"][k], ls, "o") for k, ls in seriler_c])
+    return st.kaydet(fig, "simulasyon")
+
+def lca_profil():
+    a = oku("fig3a_lca_profil.csv")
+    a = a[a.model == "ortak"]
+    c = oku("fig4c_lca_yuk.csv")
+    c = c[(c.model == "ortak") & (c.sonuc == "Y_saglik_yuk") & (c.olcu == "prevalence") & c.ayar.isin(["adjusted", "adjusted + A"])]
+    L = ET["lca"]
     siniflar = a[["sinif", "sinif_ad", "sinif_payi"]].drop_duplicates().sort_values("sinif")
     K = len(siniflar)
-    fig = plt.figure(figsize=(TAM, 16.0 * CM))
-    paneller = [("he090", "Household food affordability"), ("et", "Meat, chicken or fish"), ("meyve", "Fruit"), ("sebze", "Vegetables or salad")]
-    sol0, gen, bos = 0.175, 0.193, 0.012
-    ramp4 = ["#E4EAF1", "#9CB0C8", "#486D97", "#244A7C"]
-    ramp3 = ["#E4EAF1", "#9B7EC8", "#244A7C"]
-    for pi, (g, ad) in enumerate(paneller):
-        ax = fig.add_axes([sol0 + pi * (gen + bos), 0.57, gen, 0.345])
-        d = a[a.gosterge == g]
-        kodlar = sorted(d.kategori_kod.unique())
-        if g == "he090":
-            renkler = {0: RENK_A[0], 1: RENK_A[1]}
-        elif len(kodlar) == 3:
-            renkler = dict(zip(kodlar, ramp3))
-        else:
-            renkler = dict(zip(kodlar, ramp4))
-        for yi, sn in enumerate(siniflar.sinif):
+    W = st.TAM_CM
+    lab, kol, ara, ara2 = 3.45, 1.95, 0.8, 0.65
+    eks_h = K * 1.0
+    alt = 1.27
+    gidalar = {"et": "et_tavuk_balik_siklik", "meyve": "meyve_siklik", "sebze": "sebze_siklik"}
+    renk_kat = {"he090": {0: st.A_RENK[0], 1: st.A_RENK[1]}}
+    for gv, gida in gidalar.items():
+        r3 = st.GIDA_RAMPA[gida]
+        renk_kat[gv] = {0: r3[0], 1: r3[1], 2: r3[2]} if gv == "et" else {0: r3[0], 1: st.GIDA_ARA[gida], 2: r3[1], 3: r3[2]}
+    kk = L["kategori_kisa"]
+    an_satir = max(len(kk[gv]) for gv, _ in L["gostergeler"])
+    basliklar = {gv: dengeli_sar(gad, kol) for gv, gad in L["gostergeler"]}
+    n_bas = max(len(v) for v in basliklar.values())
+    kt = SATIR * 1.12
+    cip = 0.16
+    an_ust = alt + eks_h + 0.2 + an_satir * kt
+    baslik_y = an_ust + 0.12
+    H = baslik_y + n_bas * SATIR + 0.25
+    fig = plt.figure(figsize=(W * st.CM, H * st.CM))
+    for i, (gv, gad) in enumerate(L["gostergeler"]):
+        x0 = lab + i * (kol + ara)
+        ax = eksen_cm(fig, W, H, x0, alt, kol, eks_h)
+        for j, r in enumerate(siniflar.itertuples()):
+            d = a[(a.sinif == r.sinif) & (a.gosterge == gv)].sort_values("kategori_kod", ascending=gv != "he090")
+            if d.empty:
+                raise SystemExit("LCA profili yok: %s %s" % (gv, r.sinif))
             sol = 0.0
-            for kk in kodlar:
-                v = float(d[(d.sinif == sn) & (d.kategori_kod == kk)].olasilik.iloc[0])
-                ax.barh(yi, v, left=sol, height=0.62, color=renkler[kk], edgecolor="white", linewidth=0.8)
-                if v >= 0.12:
-                    koyu = renkler[kk] in ("#486D97", "#244A7C", RENK_A[0], RENK_A[1])
-                    ax.text(sol + v / 2, yi, f"{v:.2f}".lstrip("0"), ha="center", va="center", fontsize=5.6, color="white" if koyu else MUREKKEP)
-                sol += v
-        ax.set_xlim(0, 1)
+            for q in d.itertuples():
+                ax.add_patch(Rectangle((sol, j - 0.15), 100 * q.olasilik, 0.3, facecolor=renk_kat[gv][int(q.kategori_kod)], edgecolor="none"))
+                sol += 100 * q.olasilik
+        ax.set_xlim(0, 100)
         ax.set_ylim(K - 0.5, -0.5)
-        ax.set_yticks(range(K))
-        ax.set_yticklabels([sinif_etiketi(r.sinif_ad, r.sinif_payi, 24) for r in siniflar.itertuples()] if pi == 0 else [], fontsize=6.3)
-        if pi == 0:
-            for t, sn in zip(ax.get_yticklabels(), siniflar.sinif):
-                t.set_color(RENK_SINIF[(int(sn) - 1) % len(RENK_SINIF)])
-        ax.set_xticks([0, 0.5, 1])
-        etk = ax.set_xticklabels(["0", "0.5", "1"])
-        etk[0].set_ha("left")
-        etk[-1].set_ha("right")
-        ax.tick_params(axis="y", length=0)
-        ax.grid(False)
-        ax.spines["left"].set_visible(False)
-        ax.set_title(ad, fontsize=6.8, fontweight="bold", loc="left", pad=3)
-        if g == "he090":
-            tut = [plt.Rectangle((0, 0), 1, 1, color=renkler[kk]) for kk in kodlar]
-            ax.legend(tut, ["Can afford", "Cannot afford"], fontsize=5.7, loc="upper left", bbox_to_anchor=(-0.02, -0.10), ncol=2, handlelength=0.8, handleheight=0.8, columnspacing=0.8, handletextpad=0.3, borderaxespad=0)
-        if pi == 0:
-            panel_etiketi_fig(fig, "a", 0.005, 0.985)
-    ortak = [(ramp4[0], "<1/week or never"), (ramp4[1], "1\u20133/week"), (ramp4[2], "4\u20136/week"), (ramp3[1], "Weekly, not daily (meat)"), (ramp4[3], "Daily")]
-    fig.legend([plt.Rectangle((0, 0), 1, 1, color=r_) for r_, _ in ortak], [e for _, e in ortak], loc="upper left", bbox_to_anchor=(sol0 + gen + bos - 0.004, 0.535), ncol=5, fontsize=5.7,
-               handlelength=0.8, handleheight=0.8, columnspacing=1.0, handletextpad=0.3, borderaxespad=0, frameon=False)
-
-    axb = fig.add_axes([0.075, 0.10, 0.36, 0.25])
-    gruplar = ["Total", "Q1 (lowest)", "Q2", "Q3", "Q4", "Q5 (highest)"]
-    for gi, gr in enumerate(gruplar):
-        alt_ = 0.0
-        for sn in siniflar.sinif:
-            r = b[(b.grup == gr) & (b.sinif == sn)]
-            v = float(r.yuzde.iloc[0]) if len(r) else 0.0
-            axb.bar(gi, v, bottom=alt_, width=0.68, color=RENK_SINIF[(int(sn) - 1) % len(RENK_SINIF)], edgecolor="white", linewidth=0.8)
-            if v >= 7:
-                axb.text(gi, alt_ + v / 2, f"{v:.0f}", ha="center", va="center", fontsize=5.8, color=MUREKKEP)
-            alt_ += v
-    axb.set_xticks(range(len(gruplar)))
-    axb.set_xticklabels(["All", "Q1\n(lowest)", "Q2", "Q3", "Q4", "Q5\n(highest)"], fontsize=6.6)
-    axb.set_ylim(0, 100)
-    axb.set_ylabel("Adults (%)")
-    axb.set_xlabel("Equivalized income quintile")
-    axb.grid(axis="x", visible=False)
-    panel_etiketi_fig(fig, "b", 0.005, 0.385)
-
-    axc = fig.add_axes([0.62, 0.10, 0.365, 0.25])
-    bolgeler = list(c.grup.drop_duplicates())
-    for yi, gr in enumerate(bolgeler):
-        sol = 0.0
-        for sn in siniflar.sinif:
-            r = c[(c.grup == gr) & (c.sinif == sn)]
-            v = float(r.yuzde.iloc[0]) if len(r) else 0.0
-            axc.barh(yi, v, left=sol, height=0.7, color=RENK_SINIF[(int(sn) - 1) % len(RENK_SINIF)], edgecolor="white", linewidth=0.6)
-            sol += v
-    axc.set_yticks(range(len(bolgeler)))
-    axc.set_yticklabels(bolgeler, fontsize=6.2)
-    axc.set_ylim(len(bolgeler) - 0.5, -0.5)
-    axc.set_xlim(0, 100)
-    axc.set_xlabel("Adults (%)")
-    axc.grid(axis="y", visible=False)
-    axc.tick_params(axis="y", length=0)
-    panel_etiketi_fig(fig, "c", 0.475, 0.385)
-    tut = [plt.Rectangle((0, 0), 1, 1, color=RENK_SINIF[(int(sn) - 1) % len(RENK_SINIF)]) for sn in siniflar.sinif]
-    fig.legend(tut, [sinif_etiketi(f"{int(r.sinif)} {r.sinif_ad}", None, 24) for r in siniflar.itertuples()], loc="center", bbox_to_anchor=(0.55, 0.42), ncol=4, fontsize=6.0, handlelength=1.0, columnspacing=1.0)
-    return kaydet(fig, "Figure3")
+        ax.set_yticks([])
+        sade(ax, sol=False)
+        x_eksen(ax, [0, 100])
+        fig.text(x0 / W, baslik_y / H, "\n".join(basliklar[gv]), ha="left", va="bottom", fontsize=st.S_KUCUK, color=st.MUREKKEP, fontweight=st.AGIR, linespacing=1.05)
+        for q, (k_, ad) in enumerate(sorted(kk[gv].items(), key=lambda t: int(t[0]))):
+            yy = an_ust - (q + 0.5) * kt
+            fig.patches.append(Rectangle((x0 / W, (yy - 0.11) / H), cip / W, 0.22 / H, transform=fig.transFigure, facecolor=renk_kat[gv][int(k_)], edgecolor="none"))
+            fig.text((x0 + cip + 0.12) / W, yy / H, ad, ha="left", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+    son_x = lab + 3 * (kol + ara) + cip + 0.12 + max(metin_gen(ad) for ad in kk[L["gostergeler"][-1][0]].values())
+    eksen_y = alt - 0.5
+    fig.text((lab + 2 * kol + 1.5 * ara) / W, eksen_y / H, L["eksen_profil"], ha="center", va="top", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+    ax0 = fig.axes[0]
+    for j, r in enumerate(siniflar.itertuples()):
+        yf = ax0.transData.transform((0, j))[1] / fig.bbox.height
+        satirlar = dengeli_sar(r.sinif_ad, lab - 0.35) + [f"{st.sayi(r.sinif_payi, 1)}% {L['pay']}"]
+        for q, sat in enumerate(satirlar):
+            fig.text(0.15 / W, yf + ((len(satirlar) - 1) / 2 - q) * SATIR / H, sat, ha="left", va="center", fontsize=st.S_KUCUK,
+                     color=st.MUREKKEP if q < len(satirlar) - 1 else st.IKINCIL)
+    dx0 = lab + 4 * kol + 3 * ara + ara2
+    if son_x > dx0 - 0.15:
+        raise SystemExit("LCA sıklık anahtarı (b) alanına taşıyor")
+    b_w = W - dx0 - 0.4
+    bx = eksen_cm(fig, W, H, dx0, alt, b_w, eks_h)
+    stiller = [("adjusted", st.karistir(st.MUREKKEP, 0.45), -0.14), ("adjusted + A", st.MUREKKEP, 0.14)]
+    for ay, renk, dy in stiller:
+        x = c[c.ayar == ay]
+        for j, r in enumerate(siniflar.itertuples()):
+            q = x[x.sinif == r.sinif]
+            if len(q) != 1:
+                raise SystemExit("LCA yük satırı yok: %s %s" % (ay, r.sinif))
+            q = q.iloc[0]
+            yatay_ga(bx, j + dy, q.tahmin, q.alt, q.ust, renk)
+    xt = yuk_ust()
+    bx.set_xlim(0, xt[-1])
+    bx.set_ylim(K - 0.5, -0.5)
+    bx.set_yticks([])
+    sade(bx, sol=False)
+    x_eksen(bx, xt)
+    fig.text((dx0 + b_w / 2) / W, eksen_y / H, "\n".join(dengeli_sar(L["eksen_yuk"], b_w + 0.1)), ha="center", va="top",
+             fontsize=st.S_KUCUK, color=st.MUREKKEP, linespacing=1.05)
+    yy = H - 0.2 - 1.5 * kt
+    for ay, renk, _ in stiller:
+        satirlar = sar(L["ayar"][ay], b_w - 0.5)
+        isaret_cizgi(fig, W, H, dx0, yy, renk)
+        for q, sat in enumerate(satirlar):
+            fig.text((dx0 + 0.5) / W, (yy - q * kt) / H, sat, ha="left", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+        yy -= len(satirlar) * kt
+    if yy + 0.5 * kt < alt + eks_h + 0.1:
+        raise SystemExit("LCA (b) anahtarı eksene iniyor")
+    harf_baslik(fig, W, H, 0.15, H - UST, "a")
+    harf_baslik(fig, W, H, dx0, H - UST, "b")
+    return st.kaydet(fig, "lca_profil")
 
 
-def figure4():
-    ha = pd.read_csv(VERI / "fig4a_hucre_hane.csv")
-    hy = pd.read_csv(VERI / "fig4b_hucre_yetiskin.csv")
-    lc = pd.read_csv(VERI / "fig4c_lca_yuk.csv")
-    fo = pd.read_csv(VERI / "fig4d_duyarlilik_orman.csv")
-    fig = plt.figure(figsize=(TAM, 19.5 * CM))
-    ax_a = fig.add_axes([0.095, 0.713, 0.33, 0.205])
-    ax_b = fig.add_axes([0.095, 0.405, 0.33, 0.205])
-    ax_c = fig.add_axes([0.235, 0.062, 0.19, 0.24])
-    ax_d = fig.add_axes([0.715, 0.062, 0.27, 0.856])
-    hucre_paneli(ax_a, ha, "Households", ["No adult with\nchronic illness", "Adult with\nchronic illness"])
-    hucre_paneli(ax_b, hy, "Adults aged ≥18 years", ["No chronic\nillness", "Chronic\nillness"])
-    tut = [Line2D([0], [0], color=RENK_A[k], marker="o", lw=1.4, ms=5, mec="white") for k in (0, 1)] + [Line2D([0], [0], color="none", marker="D", mfc="white", mec=MUREKKEP, ms=5)]
-    fig.legend(tut, [ETIKET_A[0], ETIKET_A[1], r"Expected under additivity, $p_{10} + p_{01} - p_{00}$"], loc="upper left", bbox_to_anchor=(0.04, 0.995), ncol=3, fontsize=6.4, columnspacing=1.0, handlelength=1.4)
-    panel_etiketi_fig(fig, "a", 0.005, 0.941)
-    panel_etiketi_fig(fig, "b", 0.005, 0.633)
-    panel_etiketi_fig(fig, "c", 0.005, 0.326)
-    panel_etiketi_fig(fig, "d", 0.455, 0.941)
-    sec = lc[(lc.sonuc == "Y_saglik_yuk") & (lc.olcu == "prevalence")]
-    stil = [("adjusted", "o", "Covariate-adjusted"), ("adjusted + A", "D", "Also adjusted for affordability")]
-    siniflar = sec[["sinif", "sinif_ad"]].drop_duplicates().sort_values("sinif")
-    for (ay, mk, ad), of in zip(stil, (-0.14, 0.14)):
-        x = sec[sec.ayar == ay].sort_values("sinif")
-        for i, r in enumerate(x.itertuples()):
-            renk = RENK_SINIF[(int(r.sinif) - 1) % len(RENK_SINIF)]
-            ax_c.plot([r.alt, r.ust], [i + of, i + of], color=renk, lw=1.3)
-            ax_c.plot(r.tahmin, i + of, mk, color=renk if mk == "o" else "white", mec=renk, mew=1.0, ms=4.6 if mk == "o" else 4.2)
-    ax_c.set_yticks(range(len(siniflar)))
-    ax_c.set_yticklabels([sinif_etiketi(f"{int(r.sinif)} {r.sinif_ad}", None, 22) for r in siniflar.itertuples()], fontsize=6.0)
-    ax_c.set_ylim(len(siniflar) - 0.5, -0.5)
-    ax_c.grid(axis="y", visible=False)
-    ax_c.set_xlim(0, 16)
-    ax_c.set_xlabel("Adults in a high-burden household (%)")
-    ax_c.set_title("Latent class profiles", loc="left", fontsize=7.4, fontweight="bold", pad=3)
-    tc = [Line2D([0], [0], color=SOLUK, marker="o", lw=1.2, ms=4.4), Line2D([0], [0], color=SOLUK, marker="D", lw=1.2, ms=4, mfc="white", mec=SOLUK)]
-    ax_c.legend(tc, ["Adjusted", "+ affordability"], fontsize=5.4, loc="lower left", handlelength=1.2, borderaxespad=0.15, handletextpad=0.4)
-    fo = fo[fo.olcu != "Delta_2v0"].copy()
-    fo.loc[fo.olcu == "Delta_1v0", "analiz"] = "04a_1v0"
-    ad = dict(KISA_DUY, **{"04a_1v0": "Modifier: 1 vs 0 chronic adults"})
-    y = 0
-    yt, ylab, yb = [], [], []
-    for baslik, kodlar in ORMAN_GRUP:
-        yb.append((y, baslik))
-        y += 1
-        for k in kodlar:
-            r = fo[fo.analiz == k]
-            if not len(r):
-                continue
-            r = r.iloc[0]
-            ana = k in ("00_ana", "10a_yetiskin_ana")
-            renk = MUREKKEP if ana else ("#553596" if k.startswith("10") else IKINCIL)
-            ax_d.plot([r.alt, r.ust], [y, y], color=renk, lw=1.6 if ana else 1.0)
-            ax_d.plot(r.tahmin, y, "D" if ana else "o", color=renk, ms=4.8 if ana else 3.4, mec="white", mew=0.5)
-            yt.append(y)
-            ylab.append(ad[k])
-            y += 1
-        y += 0.4
-    ax_d.axvline(0, color=IKINCIL, lw=0.6)
-    ax_d.axvline(fo.loc[fo.analiz == "00_ana", "tahmin"].iloc[0], color=SOLUK, lw=0.6, ls=(0, (2, 2)))
-    ax_d.set_yticks(yt)
-    ax_d.set_yticklabels(ylab, fontsize=6.0)
-    for t in ax_d.get_yticklabels():
-        if t.get_text() == "Core + need (main)":
-            t.set_fontweight("bold")
-    for yy, baslik in yb:
-        ax_d.text(-0.02, yy, baslik, transform=ax_d.get_yaxis_transform(), ha="right", va="center", fontsize=6.2, fontweight="bold", color=MUREKKEP)
-    ax_d.set_ylim(y - 0.4, -0.8)
-    ax_d.grid(axis="y", visible=False)
-    ax_d.set_xlabel("Additive interaction \u0394 (pp, 95% CI)")
-    return kaydet(fig, "Figure4")
+def duzey_bantlari(ax, xs, renkler, alt, ust, gen=0.86, oran=0.28):
+    for x, r in zip(xs, renkler):
+        ax.add_patch(Rectangle((x - gen / 2, alt), gen, ust - alt, facecolor=st.karistir(r, oran), edgecolor="none", zorder=0))
 
 
-def figureS2():
-    u = pd.read_csv(VERI / "figS2_lca_uyum.csv")
-    fig, axs = plt.subplots(1, 3, figsize=(TAM, 6.6 * CM))
-    fig.subplots_adjust(left=0.08, right=0.99, top=0.9, bottom=0.27, wspace=0.38)
-    modeller = [("ortak", "Main model (joint affordability × meat item)", MUREKKEP, "-"), ("dort", "Four separate indicators (sensitivity)", SOLUK, (0, (3, 1.5)))]
-    for m, ad, renk, ls in modeller:
-        d = u[u.model == m].sort_values("K")
-        axs[0].plot(d.K, d.BIC / 1000, color=renk, ls=ls, marker="o", ms=3.4, lw=1.3, label=ad)
-        d2 = d[d.K > 1]
-        axs[1].plot(d2.K, d2.rel_entropi, color=renk, ls=ls, marker="o", ms=3.4, lw=1.3)
-        axs[2].plot(d2.K, d2.en_kucuk_sinif_yuzde, color=renk, ls=ls, marker="o", ms=3.4, lw=1.3)
-    axs[0].set_ylabel("BIC (thousands)")
-    axs[1].set_ylabel("Relative entropy")
-    axs[1].axhline(0.6, color=SOLUK, lw=0.6, ls=(0, (2, 2)))
-    axs[1].set_ylim(0.5, 0.9)
-    axs[2].set_ylabel("Smallest class (%)")
-    axs[2].axhline(5, color=SOLUK, lw=0.6, ls=(0, (2, 2)))
-    for i, ax in enumerate(axs):
-        ax.set_xlabel("Number of classes")
-        ax.set_xticks(range(1, 7) if i == 0 else range(2, 7))
-        panel_etiketi(ax, "abc"[i], x=-0.2, y=1.04)
-    fig.legend(loc="lower center", ncol=2, fontsize=6.4, bbox_to_anchor=(0.5, 0.0))
-    return kaydet(fig, "FigureS2", ek=True)
+def siddet():
+    e6 = oku("kesif_E6.csv")
+    hc = oku("kesif_E6_hucre.csv")
+    hc = hc[hc.analiz == "E6"]
+    if (hc[["n", "olay"]].min(axis=1) < 20).any():
+        raise SystemExit("siddet: n < 20 hücre var; figür çizilmedi")
+    S = ET["siddet"]
+    xs = [0, 1, 2]
+    W = st.TAM_CM
+    alt, eks_h = 1.55, 4.6
+    H = alt + eks_h + 0.68
+    sol_a, w_a = 1.25, 6.6
+    sol_b = sol_a + w_a + 1.55
+    w_b = W - sol_b - 0.2
+    fig = plt.figure(figsize=(W * st.CM, H * st.CM))
+    ax = eksen_cm(fig, W, H, sol_a, alt, w_a, eks_h)
+    bx = eksen_cm(fig, W, H, sol_b, alt, w_b, eks_h)
+    p = {(a, s): olcu(e6, f"temel.p{a}_S{s}") for a in (0, 1) for s in xs}
+    ymax = max(v[2] for v in p.values())
+    yt = tick_dizi(0, ymax, adim_sec(ymax, 5))
+    duzey_bantlari(ax, xs, st.SIDDET, 0, yt[-1])
+    for a in (0, 1):
+        dx = 0.11 if a else -0.11
+        ax.plot([x + dx for x in xs], [p[(a, s)][0] for s in xs], color=st.karistir(st.A_RENK[a], 0.45), lw=st.BAGLANTI, zorder=2)
+        for s in xs:
+            dikey_ga(ax, s + dx, *p[(a, s)], st.A_RENK[a], dolu=st.A_DOLU[a], boyut=st.ISARET + 0.6)
+    ax.set_ylim(0, yt[-1])
+    ax.set_xlim(-0.5, 2.5)
+    y_eksen(ax, yt, baslik=S["eksen_y"])
+    d = {(m, s): olcu(e6, f"{m}.D{s}") for m in ("temel", "ihtiyac") for s in xs}
+    lo = min(0, min(v[1] for v in d.values()))
+    hi = max(v[2] for v in d.values())
+    dt = tick_dizi(lo, hi, adim_sec(hi - lo, 5))
+    duzey_bantlari(bx, xs, st.SIDDET, dt[0], dt[-1])
+    bx.axhline(0, color=st.IKINCIL, lw=st.EKSEN, zorder=1)
+    for m, dx, dolu, isaret in (("temel", -0.12, True, "o"), ("ihtiyac", 0.12, False, "D")):
+        for s in xs:
+            dikey_ga(bx, s + dx, *d[(m, s)], st.MUREKKEP, dolu=dolu, boyut=st.ISARET + (0.6 if isaret == "o" else 0.2), isaret=isaret)
+    bx.set_ylim(dt[0], dt[-1])
+    bx.set_xlim(-0.5, 2.5)
+    y_eksen(bx, dt, baslik=S["eksen_fark"])
+    for a_ in (ax, bx):
+        a_.set_xticks(xs)
+        a_.set_xticklabels(["\n".join(dengeli_sar(t, 1.9)) for t in S["duzey"]])
+        a_.tick_params(axis="x", length=0, labelcolor=st.MUREKKEP)
+        a_.spines["bottom"].set_bounds(-0.5, 2.5)
+    fig.text((sol_a + (sol_b + w_b - sol_a) / 2) / W, 0.18 / H, S["eksen_x"], ha="center", va="bottom", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+    harf_baslik(fig, W, H, 0.15, H - UST, "a")
+    harf_baslik(fig, W, H, sol_b - 1.2, H - UST, "b")
+    yb = H - UST
+    isaret_anahtar(fig, W, H, 0.15 + harf_gen(), yb, [(st.A_RENK[1], st.A_AD[1], st.A_DOLU[1]), (st.A_RENK[0], st.A_AD[0], st.A_DOLU[0])])
+    isaret_anahtar(fig, W, H, sol_b - 1.2 + harf_gen(), yb, [(st.MUREKKEP, S["model"]["temel"], True), (st.MUREKKEP, S["model"]["ihtiyac"], False, "D")])
+    return st.kaydet(fig, "siddet")
 
 
-def figure5():
-    oz = pd.read_csv(SIM / "simulasyon_ozet.csv")
-    fig, axs = plt.subplots(2, 2, figsize=(TAM, 15.5 * CM))
-    fig.subplots_adjust(left=0.085, right=0.985, top=0.965, bottom=0.17, hspace=0.75, wspace=0.28)
-    h = oz[(oz.duzey == "hane") & (oz.yanlilik_turu == "yok")].sort_values("Delta_nominal")
-    ax = axs[0, 0]
-    stiller = {"lojistik_ana_etki": ("#1A1A1A", r"Δ test, main effects ($\mathrm{H}_1$ main)", "-", "o"), "lojistik_esnek": ("#6F6F6F", "Δ test, flexible", "-", "o"),
-               "dogrusal_olasilik": ("#009E73", "LPM product term", "-", "o")}
-    for t, (renk, ad, ls, mk) in stiller.items():
-        d = h[h.tahminci == t]
-        ax.plot(d.gercek_Delta, d.red_iki_yonlu, color=renk, lw=1.4, marker=mk, ms=3.5, mec="white", mew=0.5, ls=ls, label=ad)
-    for t, renk, ad in [("lojistik_ana_etki", "#D55E00", "Logistic product term, main effects"), ("lojistik_esnek", "#E69F00", "Logistic product term, flexible")]:
-        d = h[h.tahminci == t]
-        ax.plot(d.gercek_Delta, d.red_carpim, color=renk, lw=1.2, marker="s", ms=3.2, mec="white", mew=0.5, ls=(0, (3, 1.5)), label=ad)
-    ax.axhline(0.05, color=SOLUK, lw=0.7, ls=(0, (2, 2)))
-    ax.axhline(0.80, color=SOLUK, lw=0.7, ls=(0, (2, 2)))
-    ax.set_ylim(0, 1.02)
-    ax.set_xlabel("True Δ (percentage points)")
-    ax.set_ylabel("Rejection rate (two-sided 5%)")
-    ax.legend(fontsize=5.7, loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, handlelength=2.0, columnspacing=1.0)
-    panel_etiketi(ax, "a", x=-0.13)
-    ax = axs[0, 1]
-    hb = oz[(oz.duzey == "hane") & (oz.tahminci == "lojistik_ana_etki")]
-    yr = {"yok": ("#1A1A1A", "No response bias"), "toplamsal": ("#0072B2", "Additive false positives, δ = 0.02"), "carpimsal": ("#D55E00", "Multiplicative, γ = 0.3")}
-    for k, (renk, ad) in yr.items():
-        d = hb[hb.yanlilik_turu == k].sort_values("Delta_nominal")
-        ax.plot(d.gercek_Delta, d.yanlilik, color=renk, lw=1.4, marker="o", ms=3.5, mec="white", mew=0.5, label=ad)
-    ax.axhline(0, color=IKINCIL, lw=0.6)
-    ax.set_xlabel("True Δ (percentage points)")
-    ax.set_ylabel("Bias of Δ estimate (pp)")
-    ax.legend(fontsize=5.7, loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, columnspacing=1.0)
-    panel_etiketi(ax, "b", x=-0.13)
-    ax = axs[1, 0]
-    for k, (renk, ad) in yr.items():
-        d = hb[hb.yanlilik_turu == k].sort_values("Delta_nominal")
-        ax.errorbar(d.gercek_Delta, d.kapsama, yerr=1.96 * d.kapsama_mcse, color=renk, lw=1.2, marker="o", ms=3.5, mec="white", mew=0.5, capsize=0, label=ad)
-    bs = oz[(oz.duzey == "hane_bootstrap") & (oz.tahminci.str.contains("bootstrap"))]
-    ax.errorbar(bs.gercek_Delta + 0.08, bs.kapsama, yerr=1.96 * bs.kapsama_mcse, fmt="s", color="#553596", ms=3.6, mec="white", mew=0.5, capsize=0, label="Percentile bootstrap (no bias)")
-    ax.axhline(0.95, color=SOLUK, lw=0.7, ls=(0, (2, 2)))
-    ax.set_ylim(0.3, 1.0)
-    ax.set_xlabel("True Δ (percentage points)")
-    ax.set_ylabel("Coverage of 95% CI")
-    ax.legend(fontsize=5.7, loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, columnspacing=1.0)
-    panel_etiketi(ax, "c", x=-0.13)
-    ax = axs[1, 1]
-    y = oz[oz.duzey == "yetiskin"].copy()
-    gruplar = [(0.3, 0), (0.3, 2), (0.6, 0), (0.6, 2)]
-    ax.axhline(1, color=IKINCIL, lw=0.7, zorder=1)
-    seriler = [("kumeli_se", "#0072B2", "o", "Household-clustered SE"), ("kumesiz_se", "#D55E00", "s", "SE ignoring clustering")]
-    noktalar = {}
-    for ti, (t, renk, mk, ad) in enumerate(seriler):
-        for gi, (rho, D) in enumerate(gruplar):
-            r = y[(y.rho == rho) & (y.Delta_nominal == D) & (y.tahminci == t)]
-            if len(r):
-                noktalar[(t, gi)] = (gi + (ti - 0.5) * 0.42, r.se_orani.iloc[0], r.kapsama.iloc[0])
-    for gi in range(len(gruplar)):
-        if ("kumeli_se", gi) in noktalar and ("kumesiz_se", gi) in noktalar:
-            a_, b_ = noktalar[("kumeli_se", gi)], noktalar[("kumesiz_se", gi)]
-            ax.plot([a_[0], b_[0]], [a_[1], b_[1]], color=SOLUK, lw=0.8, zorder=2)
-    for t, renk, mk, ad in seriler:
-        p = [v for (tt, _), v in noktalar.items() if tt == t]
-        ax.plot([v[0] for v in p], [v[1] for v in p], ls="none", marker=mk, ms=5.4, color=renk, mec="white", mew=0.7, label=ad, zorder=3)
-        for x_, _, k_ in p:
-            ax.text(x_, 1.043, f"{k_:.3f}", ha="center", va="bottom", fontsize=5.2, color=IKINCIL)
-    ax.text(-0.46, 1.063, "95% CI coverage", ha="left", va="bottom", fontsize=5.6, style="italic", color=IKINCIL)
-    ax.set_xticks(range(4))
-    ax.set_xticklabels([f"ICC {r_}\nΔ = {D}" for r_, D in gruplar], fontsize=6.4)
-    ax.set_xlim(-0.5, 3.5)
-    ax.set_ylim(0.92, 1.08)
-    ax.set_yticks([0.95, 1.00])
-    ax.set_ylabel("Mean model SE / empirical SE")
-    ax.grid(axis="x", visible=False)
-    ax.legend(fontsize=5.7, loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, columnspacing=1.0)
-    panel_etiketi(ax, "d", x=-0.13)
-    return kaydet(fig, "Figure5")
+def yuk_kronik():
+    s = sayilar()
+    h1 = pd.read_csv(st.VERI / "H1_hane_gcomp_sonuclari.csv")
+    h1 = h1[h1.model == s["H1_hane"]["model"]]
+    hc = {(a, c): olcu(h1, f"p{a}{c}") for a in (0, 1) for c in (0, 1)}
+    ymax = max(v[2] for v in hc.values())
+    W = 9.0
+    alt, eks_h = 0.95, 4.6
+    H = alt + eks_h + 0.35
+    fig = plt.figure(figsize=(W * st.CM, H * st.CM))
+    ax = eksen_cm(fig, W, H, 1.35, alt, W - 1.35 - 0.15, eks_h)
+    renk_c = [st.IKINCIL, st.GRUP_RENK["kronik"]]
+    duzey_bantlari(ax, [0, 1], renk_c, 0, tick_dizi(0, ymax, adim_sec(ymax, 5))[-1], gen=0.8, oran=0.16)
+    hucre_paneli(ax, [0, 1], hc, bek=[(1, olcu(h1, "beklenti11")[0])], xetiket=[iki_satir(t) for t in ET["hucre_x"]["kronik"]],
+                 ymax=ymax, ybaslik=ET["eksen"]["yuzde_yuk"], seri_etiket=True, bek_etiket=True)
+    return st.kaydet(fig, "yuk_kronik")
 
 
-def figureS1():
-    d = pd.read_csv(VERI / "figS1_karsilanmamis_neden.csv")
-    kat = ["Cost", "System (distance, waiting time)", "Personal (time, fear, wait-and-see, other)"]
-    fig, axs = plt.subplots(1, 3, figsize=(TAM, 7.2 * CM), sharey=False)
-    fig.subplots_adjust(left=0.07, right=0.99, top=0.78, bottom=0.16, wspace=0.32)
-    for i, k in enumerate(kat):
-        ax = axs[i]
-        for a_ in (0, 1):
-            x = d[(d.kategori == k) & (d.A == a_)].sort_values("yil")
-            ax.fill_between(x.yil, x.alt, x.ust, color=RENK_A[a_], alpha=0.15, lw=0)
-            ax.plot(x.yil, x.yuzde, color=RENK_A[a_], lw=1.4, marker="o", ms=3.5, mec="white", mew=0.5, label=ETIKET_A[a_])
-        ax.set_xticks([2023, 2024, 2025])
-        ax.set_ylim(0, None)
-        ax.grid(axis="x", visible=False)
-        ax.set_title(k.split(" (")[0] + ("" if "(" not in k else "\n(" + k.split(" (")[1]), loc="left", fontsize=7.0, fontweight="bold")
+def kisitlilik_baglam():
+    eu = oku("kesif_ek2_eurostat.csv")
+    e1 = oku("kesif_E1_bilesenler.csv")
+    e1 = e1[e1.analiz == "E1_bilesen_G"]
+    B = ET["baglam"]
+    D3 = ET["siddet"]["duzey"]
+    W = st.TAM_CM
+    sol, sag, ara = 1.25, 0.2, 0.6
+    pw = (W - sol - sag - 2 * ara) / 3
+    alt_d, eks_d = 1.0, 2.9
+    ust_d = alt_d + eks_d
+    cap_y = ust_d + 1.25
+    alt, eks_h = cap_y + 1.05, 4.2
+    H = alt + eks_h + 0.85 + 0.42
+    yb = H - UST - 0.42
+    eu_kenar = [st.oklch(0.72, 0.09, 290), st.SIDDET[1], st.SIDDET[2]]
+    fig = plt.figure(figsize=(W * st.CM, H * st.CM))
+    gos = ["meal", "medical", "medicines"]
+    ymax = max(eu[["ust", "eurostat_TR_2025", "eurostat_EU27_2025"]].max())
+    yt = tick_dizi(0, ymax, adim_sec(ymax, 5))
+    for i, g in enumerate(gos):
+        x_sol = sol + i * (pw + ara)
+        ax = eksen_cm(fig, W, H, x_sol, alt, pw, eks_h)
+        d = eu[eu.gosterge == g].sort_values("duzey")
+        for _, r in d.iterrows():
+            x = int(r.duzey)
+            renk = st.SIDDET[x]
+            ax.bar(x - 0.19, r.eurostat_TR_2025, 0.36, color=renk, edgecolor="none", zorder=2)
+            ax.bar(x + 0.19, r.eurostat_EU27_2025, 0.36, facecolor="white", edgecolor=eu_kenar[x], lw=0.8, hatch="//////", zorder=2)
+            dikey_ga(ax, x - 0.19, r.yuzde, r.alt, r.ust, st.MUREKKEP, dolu=False, boyut=st.ISARET - 0.4, z=5)
+        ax.set_ylim(0, yt[-1])
+        ax.set_xlim(-0.55, 2.55)
+        ax.set_xticks([0, 1, 2])
+        ax.set_xticklabels(["\n".join(dengeli_sar(t, 1.5)) for t in D3])
+        ax.tick_params(axis="x", length=0, labelcolor=st.MUREKKEP)
         if i == 0:
-            ax.set_ylabel("Adults with a medical care need (%)")
-            ax.legend(fontsize=6.4, loc="upper right")
-        panel_etiketi(ax, "abc"[i], x=-0.12, y=1.18)
-    return kaydet(fig, "FigureS1", ek=True)
+            y_eksen(ax, yt, baslik=B["eksen_y"])
+        else:
+            y_eksen(ax, yt)
+            ax.set_yticklabels([])
+        harf_baslik(fig, W, H, x_sol - (0.85 if i == 0 else 0.3), H - UST, "abc"[i], ad=B["panel"][g])
+    fig.text((sol + (3 * pw + 2 * ara) / 2) / W, cap_y / H, B["eksen_x"], ha="center", va="baseline", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+    x = 0.15 + harf_gen()
+    for ad, tur in ((B["seri"]["TR"], "dolu"), (B["seri"]["EU"], "tarali")):
+        for j in range(3):
+            kenar = st.SIDDET[j] if tur == "dolu" else eu_kenar[j]
+            fig.patches.append(Rectangle(((x + 0.22 * j) / W, (yb - 0.02) / H), 0.2 / W, 0.2 / H, transform=fig.transFigure,
+                                         facecolor=st.SIDDET[j] if tur == "dolu" else "white", edgecolor=kenar, lw=0.6, hatch="//////" if tur == "tarali" else None))
+        fig.text((x + 0.78) / W, yb / H, ad, ha="left", va="baseline", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+        x += 0.78 + metin_gen(ad) + 0.45
+    fig.lines.append(Line2D([(x + 0.15) / W], [(yb + 0.07) / H], transform=fig.transFigure, marker="o", ms=st.ISARET - 0.4, mfc="white", mec=st.MUREKKEP, mew=st.ISARET_KENAR, ls="none"))
+    fig.text((x + 0.4) / W, yb / H, B["seri"]["yerel"], ha="left", va="baseline", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+    etiket_gen = max(metin_gen(B["e1_sonuc"][o], agir=st.AGIR) for o in ("N", "Y"))
+    duzey_gen = max(metin_gen(t) for t in B["e1_duzey"].values())
+    x_bas = sol - 0.85
+    xd = x_bas + etiket_gen + 0.5 + duzey_gen + 0.25
+    wd = W - xd - sag - 0.3
+    dx = eksen_cm(fig, W, H, xd, alt_d, wd, eks_d)
+    ytr = dx.get_yaxis_transform()
+    satir = [("N", 0), ("N", 1), ("Y", 0), ("Y", 1)]
+    vals = {(o, g): olcu(e1, f"{o}.D_G{g}") for o, g in satir}
+    lo = min(0, min(v[1] for v in vals.values()))
+    hi = max(v[2] for v in vals.values())
+    xt = tick_dizi(lo, hi, adim_sec(hi - lo, 4))
+    ypos = {("N", 0): 0, ("N", 1): 0.75, ("Y", 0): 2.0, ("Y", 1): 2.75}
+    for k, yy in ypos.items():
+        renk = st.GRUP_RENK["gali"] if k[1] == 1 else st.IKINCIL
+        yatay_ga(dx, yy, *vals[k], renk, dolu=True, boyut=st.ISARET + 0.4)
+        dx.text(-0.25 / wd, yy, B["e1_duzey"][str(k[1])], transform=ytr, ha="right", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+    for o, yy in (("N", 0.375), ("Y", 2.375)):
+        dx.text((x_bas - xd) / wd, yy, B["e1_sonuc"][o], transform=ytr, ha="left", va="center", fontsize=st.S_KUCUK, fontweight=st.AGIR, color=st.MUREKKEP)
+    dx.axvline(0, color=st.IKINCIL, lw=st.EKSEN, zorder=1)
+    dx.set_ylim(3.2, -0.45)
+    dx.set_yticks([])
+    sade(dx, sol=False)
+    dx.set_xlim(xt[0], xt[-1])
+    x_eksen(dx, xt, baslik=B["e1_eksen"])
+    harf_baslik(fig, W, H, sol - 0.85, ust_d + 0.45, "d", ad=B["panel"]["e1"])
+    return st.kaydet(fig, "kisitlilik_baglam")
 
 
-def figureS3():
-    a = pd.read_csv(VERI / "figS3a_eski_hipotez_hucre.csv").set_index("olcu")
-    b = pd.read_csv(VERI / "figS3b_diyet_skor_egrisi.csv")
-    fig, axs = plt.subplots(1, 2, figsize=(TAM, 7.0 * CM), gridspec_kw={"width_ratios": [0.9, 1.1]})
-    fig.subplots_adjust(left=0.095, right=0.99, top=0.88, bottom=0.2, wspace=0.3)
-    ax = axs[0]
-    xs = {"p00": -0.13, "p10": 0.13, "p01": 0.87, "p11": 1.13}
-    for k, x in xs.items():
-        a_ = int(k[1])
-        r = a.loc[k]
-        if r.olay < 20:
-            ax.text(x, 0.08, "<20\nevents", ha="center", va="bottom", fontsize=5.6, color=RENK_A[a_])
-            continue
-        ax.plot([x, x], [r.alt, r.ust], color=RENK_A[a_], lw=1.4)
-        dolu = r.olay > 50
-        ax.plot(x, r.tahmin, "o", color=RENK_A[a_], ms=5, mec="white" if dolu else RENK_A[a_], mew=0.6 if dolu else 1.1, mfc=RENK_A[a_] if dolu else "white", zorder=3)
-    ax.set_xticks([0, 1])
-    ax.set_xticklabels(["Daily fruit and\nvegetables", "Not both daily"])
-    ax.set_xlim(-0.5, 1.5)
-    ax.set_ylim(0, None)
-    ax.set_ylabel("Unmet medical need\nbecause of cost (%)", linespacing=1.1)
-    ax.grid(axis="x", visible=False)
-    tut = [Line2D([0], [0], color=RENK_A[k], marker="o", lw=1.4, ms=5, mec="white") for k in (0, 1)] + [Line2D([0], [0], color=SOLUK, marker="o", lw=0, ms=5, mfc="white", mec=SOLUK, mew=1.1)]
-    ax.legend(tut, [ETIKET_A[0], ETIKET_A[1], "20\u201350 events"], fontsize=6.2, loc="upper left")
-    panel_etiketi(ax, "a", x=-0.13, y=1.04)
-    ax = axs[1]
-    for a_ in (0, 1):
-        x = b[b.A == a_].sort_values("diyet_skor")
-        ax.fill_between(x.diyet_skor, x.alt, x.ust, color=RENK_A[a_], alpha=0.15, lw=0)
-        ax.plot(x.diyet_skor, x.tahmin, color=RENK_A[a_], lw=1.5, label=ETIKET_A[a_])
-    ax.set_xlabel("Fruit + vegetable frequency score (0–10)")
-    ax.set_ylabel("Unmet medical need\nbecause of cost (%)", linespacing=1.1)
-    ax.set_xticks(range(0, 11, 2))
-    ax.set_ylim(0, None)
-    ax.legend(fontsize=6.4, loc="upper right")
-    panel_etiketi(ax, "b", x=-0.14, y=1.04)
-    return kaydet(fig, "FigureS3", ek=True)
+
+ICERIK = {
+    "akis_ortusme": akis_ortusme,
+    "kirilganlik_ortusme": kirilganlik_ortusme,
+    "diyet_kirilgan": diyet_kirilgan,
+    "yuk_kronik": yuk_kronik,
+    "siddet": siddet,
+    "yiyememek_yememek": yiyememek_yememek,
+    "ozgulluk": ozgulluk,
+    "gelir_yuk": gelir_yuk,
+    "merdiven": merdiven,
+    "lca_profil": lca_profil,
+    "simulasyon": simulasyon,
+    "kisitlilik_baglam": kisitlilik_baglam,
+}
 
 
-def figureS4():
-    m = pd.read_csv(VERI / "figS4_modul_bosluk.csv")
-    ad = {"MODUL1_F_1": "Dentist (MODUL1_F_1)", "MODUL1_F_2": "General practitioner (MODUL1_F_2)", "MODUL1_F_3": "Specialist (MODUL1_F_3)"}
-    ih = {1: "Need, unmet\nat least once", 2: "Need, always\nmet", 3: "No need"}
-    durum = ["One or more visits", "Never (code 6)", "Blank"]
-    renk = {"One or more visits": "#486D97", "Never (code 6)": "#9CB0C8", "Blank": "#D55E00"}
-    fig, axs = plt.subplots(1, 3, figsize=(TAM, 6.6 * CM), sharex=True)
-    fig.subplots_adjust(left=0.155, right=0.985, top=0.86, bottom=0.27, wspace=0.16)
-    for i, (v, baslik) in enumerate(ad.items()):
-        ax = axs[i]
-        x = m[m.degisken == v]
-        for yi, kod in enumerate([1, 2, 3]):
-            sol = 0
-            toplam = x[x.ihtiyac == kod].n.sum()
-            for dd in durum:
-                n = x[(x.ihtiyac == kod) & (x.durum == dd)].n.sum()
-                ax.barh(yi, 100 * n / toplam, left=sol, color=renk[dd], height=0.6, edgecolor="white", linewidth=0.7, label=dd if (i == 0 and yi == 0) else None)
-                sol += 100 * n / toplam
-            ax.text(101, yi, f"n = {toplam:,}", va="center", fontsize=5.6, color=IKINCIL)
-        ax.set_yticks(range(3))
-        ax.set_yticklabels([ih[k] for k in [1, 2, 3]] if i == 0 else [], fontsize=6.4)
-        ax.set_ylim(2.5, -0.5)
-        ax.set_xlim(0, 128)
-        ax.set_xticks([0, 25, 50, 75, 100])
-        ax.grid(axis="y", visible=False)
-        ax.set_title(baslik, loc="left", fontsize=6.8, fontweight="bold")
-        ax.set_xlabel("Adults aged \u226515 (%)")
-        panel_etiketi(ax, "abc"[i], x=-0.03, y=1.06)
-    fig.legend(loc="lower center", ncol=3, fontsize=6.4, bbox_to_anchor=(0.57, 0.0))
-    return kaydet(fig, "FigureS4", ek=True)
-
-
-def figureS5():
-    k = pd.read_csv(VERI / "figS5_kalibrasyon.csv")
-    sec = {"kalibrasyon_h1_hane.csv": "Burden, households", "kalibrasyon_h1_yetiskin.csv": "Burden, adults",
-           "kalibrasyon_h2_et_haftada_az_nihai_esnek.csv": "Meat < weekly", "kalibrasyon_h2_meyve_gunluk_degil_nihai_esnek.csv": "Fruit < daily",
-           "kalibrasyon_h2_sebze_gunluk_degil_nihai_esnek.csv": "Vegetables < daily"}
-    fig, axs = plt.subplots(1, 5, figsize=(TAM, 4.6 * CM))
-    fig.subplots_adjust(left=0.06, right=0.99, top=0.82, bottom=0.24, wspace=0.42)
-    for i, (f, ad) in enumerate(sec.items()):
-        ax = axs[i]
-        d = k[k.dosya == f]
-        ust = max(d.gozlenen.max(), d.tahmin.max()) * 1.08
-        ax.plot([0, ust], [0, ust], color=SOLUK, lw=0.7, ls=(0, (2, 2)))
-        ax.plot(100 * d.tahmin, 100 * d.gozlenen, "o", color="#0072B2", ms=3.2, mec="white", mew=0.4)
-        ax.set_xlim(0, 100 * ust)
-        ax.set_ylim(0, 100 * ust)
-        ax.set_title(ad, fontsize=6.4, loc="left")
-        ax.tick_params(labelsize=5.8)
-        ax.set_xlabel("Predicted (%)", fontsize=6.2)
-        if i == 0:
-            ax.set_ylabel("Observed (%)", fontsize=6.2)
-        panel_etiketi(ax, "abcde"[i], x=-0.1, y=1.12)
-    return kaydet(fig, "FigureS5", ek=True)
+def main():
+    st.stil_kur()
+    istenen = sys.argv[1:] or list(ICERIK)
+    for ad in istenen:
+        if ad not in ICERIK:
+            raise SystemExit("bilinmeyen figür: %s" % ad)
+        for yol in ICERIK[ad]():
+            print(yol.relative_to(st.KOK))
 
 
 if __name__ == "__main__":
-    istek = sys.argv[1:] or ["1", "2", "3", "4", "5", "S1", "S2", "S3", "S4", "S5"]
-    for k in istek:
-        out = globals()[f"figure{k}"]()
-        print("yazildi:", [str(p.name) for p in out])
+    main()

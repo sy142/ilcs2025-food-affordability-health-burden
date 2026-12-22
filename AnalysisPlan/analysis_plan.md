@@ -2,14 +2,14 @@
 
 **Study:** Food affordability and the household burden of health spending in Türkiye (Income and Living Conditions Survey, 2023–2025 cross-sections)
 **Authors:** Salim Yılmaz, Ahmet Murat Günal
-**Status of this document:** This plan was written in October 2026, before any model was fitted to the 2025 data, as the working protocol of the study. It was not registered. For deposit it was translated from Turkish into English and reformatted; the hypotheses, estimands, variable definitions, covariate rules, model-building protocol, analysis stages, sensitivity list and simulation design are reproduced as written. Operational details that concern only the computing environment (file paths, hardware, run order) were removed. Departures from the plan that were decided after the first results had been inspected are listed in Section 10; they are also stated in the manuscript.
+**Status of this document:** This plan was written in October 2026, before any model was fitted to the 2025 data, as the working protocol of the study. It was not registered. For deposit it was translated from Turkish into English and reformatted; the hypotheses, estimands, variable definitions, covariate rules, model-building protocol, analysis stages, sensitivity list and simulation design are reproduced as written. Operational details that concern only the computing environment (file paths, hardware, run order) or the intended outlet were removed. Departures from the plan that were decided after the first results had been inspected are listed in Section 10; the article refers to that list.
 
 ## 1. Data and scope
 
 - Source: Turkish Statistical Institute (TurkStat), Income and Living Conditions Survey (ILCS), cross-sectional microdata sets for 2023, 2024 and 2025 (239,985 person rows in total). Identifiers are reassigned every year, so the three cross-sections are repeated cross-sections and are not linked.
 - The 2025 cross-section carries the health module (financial burden of medical care, medicines and dental care; fruit and vegetable frequency; physician visits; body mass index) and a TurkStat item on meat, chicken or fish frequency. The food affordability item (HE090) and the unmet-need items exist in all three years.
 - Main analyses use 2025 only. The 2023 and 2024 cross-sections are used only for descriptive context, each year analyzed separately with its own weights; no pooling across years.
-- Target journal: Foods (MDPI). Language of tables and figures: English.
+- Language of tables and figures: English.
 
 ## 2. Research question and hypotheses
 
@@ -138,8 +138,193 @@ All outputs of the protocol are collected in one table: check, criterion, result
 1. **Model-form rule (protocol step 4).** The original rule chose the main model by the difference between the logistic, linear probability and flexible logistic estimates (threshold 0.5 points). After the first results had been inspected, the rule was refined: the flexible specification is the main model only where the effect-modification screen (step 6) indicates heterogeneity at p < 0.01; otherwise the main-effects model is the main model and the flexible and linear probability models are reported as sensitivity analyses. Under this rule the flexible model is the main model for the three dietary outcomes and the main-effects model for Hypothesis 1. Under the original rule the flexible model with the core plus need covariates would have been the main model for Hypothesis 1 as well; both estimates are reported.
 2. **Main covariate set for Hypothesis 1.** The protocol would have made the model with the candidates selected by the change-in-estimate rule (numbers of adults with disability and with bad self-rated health; at the adult level own self-rated health) the main model. Because these variables may lie on the pathway from chronic illness to spending burden, the core plus need model was designated the main model after the results had been seen, and the model with the selected variables is reported as the fully adjusted step of the adjustment ladder.
 3. **Activity-limitation modifier, second column.** A model with the presence of an adult with activity limitation as modifier and additional adjustment for the number of adults with chronic illness was added after the first activity-limitation estimate had been inspected.
-4. **Core model without the need indicator.** A model with all core sociodemographic covariates and no need indicator was added to the adjustment ladder during manuscript revision, as an intermediate step between the minimal and the core plus need model.
+4. **Core model without the need indicator.** A model with all core sociodemographic covariates and no need indicator was added to the adjustment ladder after the first results, as an intermediate step between the minimal and the core plus need model.
 5. **Bootstrap replicates.** The main estimates use 4,000 replicates (protocol step 12 allowed an increase when limits moved by more than 0.1 points; the fruit difference moved by 0.14 points between 1,000 and 2,000 replicates); other analyses use 2,000.
 6. **Overlap (protocol step 3).** The main estimates were standardized to the whole analytic sample; the estimate restricted to overlapping fine strata was reported as a sensitivity analysis, together with two coarse overlap checks (income × region; income × education) that were added during the analysis.
 7. **Latent class indicators (protocol step 10).** Because of local dependence between the affordability item and meat frequency, the main model used a joint six-category affordability-by-meat indicator; the model with four separate indicators was kept as a sensitivity model. The protocol foresaw local dependence between fruit and vegetables; the observed dependence concerned a different pair, and the merging option of step 10 was applied to that pair.
 8. **Multiple imputation** was not needed (complete-case loss 0% for adults and 0.05% for households). **Weight trimming** was not needed (ratio of maximum to median 3.6). **Partial proportional odds** was not fitted; where the proportional odds assumption failed (vegetables), the cut-point-specific odds ratios were reported as planned.
+
+
+## Addendum, December 2026
+
+**Date written:** 6 December 2026, before any of the exploratory analyses in Part 1 was run. **Status:** every analysis in Part 1 was specified after the results of Hypotheses 1 and 2, the latent class analysis, the sensitivity analyses and the simulation had been seen; all of them are exploratory, carry no hypothesis number and no correction for multiplicity, and their results are reported whatever their direction. Part 2 narrows what is reported; it changes no estimate. Part 3 states the relation of this study to an article already published from the same data. Sections 1–10 above are not changed by this addendum.
+
+### Part 1. Exploratory analyses added after the main results were known
+
+#### 1.1 Common rules
+
+- Data: the 2025 cross-section only. Household analytic sample (25,835 households, weight HB040) and adult analytic sample (57,899 adults aged 18 years or older with an individual questionnaire, weight FB030, household clusters), as in Section 3.
+- Estimator: survey-weighted logistic regression followed by g-computation (standardized prevalences averaged over the stated target population with the analysis weight), as in Stages 3 and 5.
+- Intervals: household bootstrap with Rao–Wu–Yue–Beaumont rescaling, 2,000 replicates; the replicate multipliers are the first 2,000 columns of the existing household multiplier matrix (seed 20251025), so every exploratory estimate uses the same replicates as the existing estimates. Percentile intervals. Every difference between two estimates (between groups, between models or between contrasts) is computed within each replicate and summarized over replicates (paired bootstrap).
+- Cells: unweighted counts and events are reported for every cell; estimates from cells with fewer than 20 unweighted observations or events are not shown, and cells with 20–50 are flagged.
+- Wording: "consumption frequency", not intake or diet quality; no causal language. A difference whose interval includes zero is reported as no evidence of a difference, with its interval.
+
+#### 1.2 Vulnerable groups (adult level; fixed here and not changed after the results)
+
+- Age: 65 years or older, compared with 18–39 and 40–64 years (FK070, age on 31 December of the income reference year).
+- Chronic illness: the adult's own chronic illness (FS020 = 1).
+- Activity limitation: FS030 = 1 or 2 (severely limited or limited).
+- Vulnerability count: number of the three conditions above present (0, 1, 2, 3).
+- Low income: lowest equivalized income quintile (descriptive analysis E0 only).
+
+#### 1.3 E0. Population represented and overlap (descriptive)
+
+1. Weight check: the sum of the person weights (FK050) is compared with the national population figure and the sum of the household weights (HB040) with the number of households, both from TurkStat. If they do not correspond, population sizes are not reported and only percentages are given.
+2. Represented sizes: persons and households represented by the analytic samples and by each group of 1.2 (millions, one decimal) and their weighted shares with 95% design-based intervals (household clusters): all persons, adults, adults aged 65 years or older, adults with chronic illness, adults with activity limitation, and each level of the vulnerability count.
+3. Overlap: in each group, the weighted share living in households that cannot afford the meal and the number of persons this represents; the same share by vulnerability count and by income quintile.
+4. Unadjusted consumption frequency: in each group and in all adults, by affordability, the weighted prevalence of the three binary consumption outcomes and the full distribution of the frequency categories.
+5. Survey design facts (sampling design, sample size, fieldwork period, response rate, weight calibration, coverage of the institutional population, the 2025 health and consumption modules) are taken from the TurkStat documentation with page references; information not found there is recorded as absent.
+6. Reconciliation: quantities shared with the published study of Part 3 are recomputed from these data and listed next to the published values (interviewed households, adults and individual questionnaires; vegetarian or vegan adults excluded from the meat outcome; unadjusted meat frequency and health-cost burden among adults and households above the income poverty line; share of persons in households unable to afford the meal). Differences explained by definitions are stated; unexplained differences are reported and the number is not used.
+7. Comparison with the EU: the share of persons aged 16 years or older with an individual questionnaire who live in households unable to afford the meal, separately for persons with activity limitation (FS030 = 1 or 2) and without, weighted by FB030, with 95% intervals, as in the Eurostat table on the financial situation of persons with disability (hlth_dm030). If FS030 is not available for persons aged 16–17 years or the definition does not match, the value is not computed and the reason is stated.
+
+#### 1.4 E1. Not able to afford versus not consuming
+
+- Question: does the household spending burden follow the consumption profile or the budget constraint?
+- Unit and outcome: adult analytic sample; outcome "lives in a household that reported medical or medicine spending as a heavy burden", as in the adult-level repetition of Hypothesis 1.
+- Model: the covariates and weight of the main adult-level model (age as a natural spline with 4 degrees of freedom, sex, education, income quintile, region, household size, members aged under 18, own activity limitation) with own chronic illness as a covariate and the product of A and B, where B = 1 if the adult does not eat both fruit and vegetables daily. Household clusters.
+- Estimands: standardized prevalences p00, p01, p10, p11 for (A, B) = (0, 0), (0, 1), (1, 0), (1, 1), standardized to the whole adult analytic sample, and the differences in percentage points K1 = p11 − p01, K2 = p01 − p00, K3 = p10 − p00, K4 = p11 − p10, and the additive interaction p11 − p10 − p01 + p00. Unweighted n and events of the four cells.
+- Equivalence for K2 (affording adults: infrequent minus regular consumers). Margins declared here, before the result is seen: δ = 1.0, 1.5, 2.0, 2.5 and 3.0 percentage points; primary margin δ = 2.0. Rationale class C (no external criterion). Anchors within the data: the standardized difference by affordability in the burden outcome is about 5–6 points, and the smallest interaction detectable with 80% power in the simulation is about 3 points; 2.0 points is about one third of the affordability difference. For each margin it is reported whether the 90% bootstrap interval of K2 lies within ±δ, together with the smallest margin for which it does; the 95% interval is also given. No single equivalence verdict is drawn.
+- Secondary analysis (household level): B_hane = 1 if none of the household's adults with an individual questionnaire eats both fruit and vegetables daily; main household model (core plus need covariates) with chronic illness as a covariate and the product of A and B_hane; households without an interviewed adult are excluded and counted. Same estimands and margins.
+- The planned exploratory analysis of unmet medical need because of cost by A and B (Section 2) is not re-run; its four cells, event counts and Δ are reported as a separate block next to E1.
+- Not done: a version of B based on meat frequency (the affordability item asks about the same foods) and a new bootstrap of latent class contrasts (burden by latent class is already reported).
+
+#### 1.5 E2. Chronic illness and activity limitation in the same framework
+
+- Question: the chronic-illness and activity-limitation modifiers gave different interactions (Δ = 2.65 in the core model and Δ = 3.60). Do the two really differ when compared with the same covariates?
+- Unit: household analytic sample, outcome Y, weight HB040. Covariates throughout: the core household covariates without a need indicator (reference person age and sex, income quintile, number of adults, members aged under 18, members aged 65 or older, highest education, region).
+- Analysis 1: Model C = A × chronic-illness household indicator; Model G = A × activity-limitation household indicator; same covariates, same replicates. Estimand D = Δ_G − Δ_C, paired.
+- Analysis 2: a single three-level modifier M: 0 = no adult with chronic illness or activity limitation; 1 = an adult with chronic illness and none with activity limitation; 2 = at least one adult with activity limitation (households with activity limitation but no reported chronic illness belong here; their number is reported). Model A × M with the existing categorical-modifier set-up. Estimands: six standardized cell prevalences; the affordability difference within each level (PD_0, PD_1, PD_2); PD_1 − PD_0, PD_2 − PD_0 and PD_2 − PD_1, paired.
+- Analysis 3 (descriptive): modifier = at least one member aged 65 or older; same covariates without the count of members aged 65 or older. Four standardized cells, the affordability difference at each level and their difference. Repeated for the medicine component of the burden.
+- Five modifier definitions have been examined before; the results of all definitions are reported together.
+
+#### 1.6 E3. Burden by income quintile
+
+- Unit: household; outcome Y; main household covariates (core plus need) with chronic illness as a covariate and the product of A and income quintile; standardization within each quintile, by the same method as the income-quintile analysis of the dietary outcomes.
+- Estimands: p0, p1, difference and ratio in each quintile; homogeneity of the differences by a Wald test with the bootstrap covariance (4 degrees of freedom); linear trend as the least-squares slope of the differences on the quintile number (points per quintile).
+- Cell rule declared here: if the (A = 1, Y = 1) cell of any quintile has fewer than 20 unweighted households, quintiles 4 and 5 are merged (decided on the cell count only, before estimates are computed).
+- Repeated for the medicine component. The homogeneity test has low power; differences by quintile with their intervals are the result, not a single p value.
+
+#### 1.7 E4. Specificity of the food item relative to other deprivation indicators
+
+- Question: is the food item one more marker of general material hardship, or is it specifically linked with consumption?
+- Indicators (household, binary): A (HE090); cannot keep the home adequately warm; cannot face an unexpected expense; cannot afford a week's holiday; arrears on rent, mortgage, utility bills or instalments; making ends meet with difficulty or great difficulty (HE040 codes 1–2 versus 3–6); housing cost overburden (housing costs of at least 40% of disposable income; unknown kept as a separate category).
+- Outcomes: household burden Y; the meat, fruit and vegetable outcomes of Hypothesis 2.
+- Models: for burden, the main household covariates with chronic illness as a covariate; for consumption, the final dietary covariate set in main-effects form (the same form for single and mutually adjusted models). (1) Each indicator alone: standardized difference and ratio. (2) All indicators together: standardized difference and ratio of each. (3) In the mutually adjusted model, the difference of A minus the difference of each other indicator, paired. (4) Design-based Wald test of the A term in the mutually adjusted model. (5) Weighted prevalence of each indicator and its cross-tabulation with A.
+- Expectation written before the analysis: the food item is expected to show its strongest association with meat frequency, by construction of the item; for fruit and vegetable frequency it is also expected to show a larger difference than the other indicators. No ordering is expected for the burden outcome.
+- Not done: cross-validated AUC or Brier comparisons; no prediction model is built.
+
+#### 1.8 E5. Affordability and consumption frequency in vulnerable groups
+
+- Question: how does the household-level affordability item map onto the consumption frequency of the adults with the highest nutritional needs?
+- Analysis 1: the final dietary model in main-effects form with the product of A and the group variable, fitted separately for age group (three levels), chronic illness and activity limitation. For each outcome, group-specific standardized prevalences under A = 0 and A = 1 (standardized to the covariate distribution of the group), their difference and ratio; between-group differences of the affordability difference (≥65 minus 18–39, ≥65 minus 40–64, chronic minus no chronic illness, limited minus not limited), paired. Age adjustment in the chronic-illness and activity-limitation models stays as in the dietary model; no age interaction is added.
+- Analysis 2: the same model with the product of A and the vulnerability count (0, 1, 2, 3); if a cell at level 3 has fewer than 20 unweighted adults, levels 2 and 3 are merged (decided on the cell count only). Standardized prevalences and differences at each level, and a linear trend (least-squares slope of the differences on the level number).
+- Not done: analyses by sex and any comparison of women and men within households. Sex remains a covariate.
+- Consumption frequency is not quantity; portion size and nutrient intake were not measured.
+
+#### 1.9 Not done in this round
+
+Trend tests of 2023–2025 inequality (rotating panel, unknown between-year covariance, region TR63 missing in 2023); cross-validated prediction measures; a single equivalence verdict; analyses by sex; any change to the existing estimates.
+
+### Part 2. Scope of reporting
+
+The estimates in Sections 1–10 do not change. What changes is which of them are reported with the article and in which form. The code of every analysis stays in the pipeline and still runs; outputs of analyses that are no longer reported are kept as aggregated files in `Results/kapsam_disi/` (no table or figure is produced from them), and their entries in the numbers file are kept. Each line below covers one analysis of the plan.
+
+**Not reported with the article (outputs kept in the repository)**
+
+| Item | Place in the plan | Reason | Output file |
+|---|---|---|---|
+| Course of the affordability item 2023–2025 by income quintile, region and household type, with the EU comparison | Section 2 (context analysis); Stage 2; Stage 8 (Figure 2) | The national series and its income gradient have been published (Part 3); region and household type are not questions of this study | `Results/kapsam_disi/baglam_he090_2023_2025.csv` |
+| Main reason for unmet medical need, 2023–2025 comparison | Stage 2; Stage 8 (supplementary figure) | Comparison across years is not a question of this study; the 2025 distribution is reported with the secondary outcomes | `Results/kapsam_disi/karsilanmamis_ihtiyac_nedenleri_2023_2025.csv` |
+| Comparison of the food groups (paired differences of prevalence ratios) | Stage 3 ("if made, exploratory") | The affordability item asks about meat itself, so the comparison mixes measurement overlap with association | `Results/kapsam_disi/H2_gida_gruplari_karsilastirma.csv` |
+| Latent class shares by income quintile and region; multinomial model of class membership; item probabilities of the four-indicator sensitivity model | Stage 4 | The supporting analysis is reported as one table and one figure; these outputs do not address the vulnerable-group question | `Results/kapsam_disi/lca_sinif_paylari_gelir_bolge.csv`, `Results/kapsam_disi/lca_multinomial.csv`, `Results/kapsam_disi/lca_dort_gosterge_madde_olasiliklari.csv` |
+| Ordinal version of the earlier hypothesis (affordability × diet score, predicted curves) | Stage 5 | With about 340 events the curves are too imprecise to inform the question; the four-cell version is reported | `Results/kapsam_disi/eski_hipotez_diyet_skoru.csv` |
+| Figures of module routing blanks, model calibration and latent class fit | Section 7 (protocol steps 1, 5, 10); Stage 8 | Protocol checks, not publication items; their results stay in the protocol table, the routing-blank sensitivity row and the fit statistics | `Results/model_protokolu.csv` |
+| Latent class figure and simulation figure in the main text | Stage 8 | Moved to the supplement (see below) | – |
+| Analytic framework part of the study design figure | Stage 8 (Figure 1) | The hypotheses are stated as a table in the Methods of the article; the sample flow part is reported as the supplementary flow figure | – |
+| Figure of the four cells of the earlier hypothesis | Stage 8 (supplementary figures) | The four cells, events and Δ are reported as a block of the E1 supplementary table; a figure would repeat them | `Results/ikincil_kesifsel_sonuclar.csv` |
+
+**Reported in condensed form**
+
+| Item | Place in the plan | Form | Output file |
+|---|---|---|---|
+| Consumption frequency distributions by affordability and income quintile | Stage 2 | Replaced by the distributions by vulnerable group (E0, item 4); the all-adults distribution by affordability is the reference row of the consumption figure; the income-quintile breakdown is not reported | `Results/tuketim_sikligi_dagilim.csv` |
+| Hypothesis 2 in all adults | Stage 3 | Reported as planned; the all-adults row is the reference row of the consumption table and figure | `Results/H2_gcomp_sonuclari.csv` |
+| Dietary differences within income quintiles and regions; effect-modification screen | Stage 3; Section 7 (step 6) | One supplementary table with two blocks | `Results/H2_gelir_dilimine_gore.csv`, `Results/H2_bolgeye_gore.csv` |
+| Ordinal models and proportional odds check | Stage 3; Section 7 (step 9) | One block of the dietary sensitivity table | `Results/H2_sirali_model.csv`, `Results/H2_orantili_odds_kontrol.csv` |
+| Adjustment ladder of Hypothesis 1 (households and adults), the eleven pre-specified sensitivity analyses, decomposition of the model difference, overlap checks | Stages 5 and 6; Section 7 (step 3); Section 10 | One supplementary table in blocks and one supplementary figure; no sensitivity forest in the main text. Sensitivity analyses (6) vegetarians and (10) without household clustering concern the dietary outcomes and are rows of the dietary sensitivity table; (7) routing blanks concerns specialist visits and is a row of the secondary-outcome table | `Results/H1_hane_gcomp_sonuclari.csv`, `Results/H1_yetiskin_gcomp_sonuclari.csv`, `Results/duyarlilik_H1.csv`, `Results/H1_model_farki_ayristirma.csv`, `Results/ortusme_kaba_kontroller.csv` |
+| Activity-limitation modifier | Stage 6 (sensitivity 4); Section 10 (item 3) | Two rows of the adjustment-ladder table and figure, both estimated without the need indicator; the same two models, with their four cells, are blocks of the supplementary table of E2 | `Results/duyarlilik_H1.csv` |
+| Neighbouring latent class solutions (one class fewer and one more than the selected model) | Stage 4 | Fit statistics of the one- to six-class solutions are in the latent class supplementary table; item-response probabilities of the three- and five-class solutions are kept in the repository file and not tabulated | `Results/lca_uyum.csv`, `Results/lca_madde_olasiliklari.csv` |
+| Earlier hypothesis: unmet medical need because of cost by A and B | Section 2; Stage 5 | Four cells, events and Δ as one block of the E1 supplementary table | `Results/ikincil_kesifsel_sonuclar.csv` |
+| Secondary outcomes (unmet medical and dental need because of cost, 2025 reasons, specialist visits, dental burden) and the household-respondent check | Section 2; Stage 5 | One supplementary table, 2025 only | `Results/ikincil_kesifsel_sonuclar.csv`, `Results/ikincil_hucre_sayilari.csv` |
+| Latent class analysis, including burden by latent class (the specificity check of Stage 5) | Stages 4 and 5; Section 10 (item 7) | One supplementary table (fit, item probabilities and class shares of the main model, burden by class) and one supplementary figure | `Results/lca_uyum.csv`, `Results/lca_madde_olasiliklari.csv`, `Results/lca_bch_uzak_sonuclar.csv` |
+| Simulation | Stage 7 | One supplementary table and one supplementary figure | `R_Data ve Python Data/simulasyon/simulasyon_ozet.csv` (aggregated) |
+| Characteristics of adults and households by affordability | Stage 2 | One supplementary table; the first main table describes the vulnerable groups (E0) | `Results/table1_veri_uzun.csv`, `Results/tableS1_veri_uzun.csv` |
+| Components of the burden (medical care, medicines) | Stage 6 | One block of the E3 supplementary table and one panel of the income figure | `Results/duyarlilik_H1.csv`, `Results/kesif_E3_gelir_yuk.csv` |
+
+**Reported unchanged**
+
+| Item | Place in the plan | Output file |
+|---|---|---|
+| Hypothesis 1: four cells, Δ, RERI, AP, prevalence ratios and product term (households); adult-level repetition | Stage 5 | `Results/H1_hane_gcomp_sonuclari.csv`, `Results/H1_yetiskin_gcomp_sonuclari.csv` |
+| Hypothesis 2: standardized prevalence, difference and ratio for the three binary outcomes | Stage 3 | `Results/H2_gcomp_sonuclari.csv` |
+| Covariate selection, variable definitions, software | Section 5.2; Stage 1 | `Results/kovaryat_secimi_H1_hane.csv`, `Results/kovaryat_secimi_H1_yetiskin.csv`, `Results/kovaryat_secimi_H2.csv`, `Results/degisken_tanimlari.csv`, `Results/paket_atiflari.txt` |
+| Validation against published TurkStat and Eurostat figures; protocol table (missing data, functional form, overlap, fit, weights, clustering design effect, bootstrap convergence, unweighted latent class cross-check); minimum detectable Δ | Stage 1; Stage 2; Section 7 | `Results/dogrulama_kontrolleri.csv`, `Results/model_protokolu.csv`, `Results/log/polca_capraz_kontrol.csv`, `Results/sayilar.json` |
+| Exploratory analyses E0–E5 (Part 1) | This addendum | `Results/kesif_E0_*.csv` to `Results/kesif_E5_*.csv` |
+
+**Considered in an earlier draft of this addendum, not in the plan, not run**
+
+| Item | Reason |
+|---|---|
+| Comparison of women and men in the same household; affordability × sex model; within-household figure | Outside the vulnerable-group question; sex stays a covariate |
+| Version of E1 built with meat frequency instead of fruit and vegetables; new bootstrap for contrasts between latent classes | The meat item overlaps with the affordability item; burden by latent class is already reported |
+
+*Amendment, 7 December 2026 (after the results).* The last two rows under "Not reported", the locations added to the sensitivity row, the activity-limitation and neighbouring-solution rows and the table above were added. No estimate, definition or threshold changed.
+
+### Part 3. Relation to a published article
+
+The same authors analyzed the 2025 cross-section in an article on income poverty and meal-affordability deprivation: Yılmaz S, Günal AM. Income Poverty Misses Most Households Reporting Meal-Affordability Deprivation in Türkiye: Targeting Rules and Food Consumption Frequency, 2023–2025. 2026. doi:10.3390/nu18223884.
+
+- Shared data and variables: the 2025 cross-section (25,836 interviewed households; 57,899 adults aged 18 years or older with an individual questionnaire); the affordability item (HE090); the three consumption-frequency items (meat, chicken or fish; fruit; vegetables or salad) with the same binary cut-points and the same exclusion of vegetarian or vegan adults from the meat outcome; the household heavy-burden outcome for medical or medicine costs; the sociodemographic covariates.
+- Comparisons reported there: the 2023–2025 course of meal-affordability deprivation and income poverty and the share of meal-deprived households outside the poverty line; targeting rules; among adults above the poverty line, adjusted differences in the three consumption outcomes between meal-deprived and other adults, by education and by income band among the meal-deprived; and the health-cost burden of meal-deprived households above the poverty line.
+- Comparisons in this study that are not in the published article: the additive interaction of affordability with chronic illness on the burden (Hypothesis 1); consumption frequency by affordability among adults aged 65 years or older, adults with chronic illness and adults with activity limitation; and the exploratory analyses of Part 1. The all-adults dietary difference and the roughly twofold burden are reported here because they were specified in this plan; they agree with the published findings and are not presented as new.
+- No table or figure of this study uses the income-poverty grouping of the published article or the 2023–2025 series. Quantities shared by both studies are recomputed and reconciled in E0 (item 6).
+
+## Addendum 2, December 2026
+
+**Date written:** 13 December 2026, before any of the analyses below was run with the analysis pipeline. **Status:** these analyses were designed after the exploratory results of the first addendum had been seen, in particular the three-level household modifier (affordability difference in the burden 4.36 percentage points in households with an adult with chronic illness and none with activity limitation, 8.29 in households with an adult with activity limitation), and after an independent preliminary computation outside the pipeline (differences of 3.98, 6.76 and 9.53 points across the three levels of activity limitation defined below, joint test p ≈ 0.007; 4.52, 6.61 and 7.49 points with health-need indicators added, joint test p ≈ 0.15). They are exploratory and carry no hypothesis number. The Holm adjustments below control multiplicity within the stated families only; they do not remove the fact that related results had been seen before the analyses were specified. Hypotheses 1 and 2 and every estimate of Sections 1–10 and of the first addendum are unchanged.
+
+### Part 1. E6. Severity of activity limitation in households with an adult with chronic illness
+
+- Question: is the difference in the heavy medical or medicine burden between households unable and able to afford the meal the same at three levels of activity limitation? H₀: D₀ = D₁ = D₂.
+- Unit: households of the household analytic sample with at least one adult aged 18 years or older with an individual questionnaire who reports a chronic illness (FS020 = 1); expected 16,362 households. Chronic illness is present in every household of this sample; the analysis does not compare chronic illness with activity limitation. Weight HB040; each household is one row.
+- Severity S: from the FS030 answers of the adults with chronic illness only (FS030: 1 severely limited, 2 limited but not severely, 3 not limited; the per-adult score is 3 − FS030), the most severe level in the household: 0 = no activity limitation (all answers 3); 1 = limited but not severely (most severe answer 2); 2 = severely limited (at least one answer 1). Activity limitation of members without reported chronic illness does not enter S. It is not assumed that the limitation results from the reported chronic illness.
+- Outcome: Y, medical care or medicine expenditure in the past 12 months was a heavy burden (code 1 in either item); codes 2–4 = 0.
+- Base model: survey-weighted logistic regression of Y on A × factor(S) with the reference person's age (linear, as in Hypothesis 1) and sex, the highest education among adults with an individual questionnaire (five groups), equivalized income quintile, region (12 NUTS-1 regions), number of adults (1–4, ≥5), members aged under 18 (0–3, ≥4), members aged 65 or older (0, 1, ≥2) and number of adults with chronic illness (1, 2, ≥3). The number of adults with activity limitation does not enter (it defines S).
+- Health-need model: the base model plus the number of adults meeting the Washington Group Short Set cut-off (0, 1, ≥2) and the number of adults reporting bad or very bad health (0, 1, ≥2), coded as in the covariate pool of Hypothesis 1. These indicators overlap conceptually with S, so this model answers a different question (the affordability difference by severity among households with the same counts of functional difficulty and poor health); it is not a test of a separate effect of activity limitation.
+- Estimands, each model: six standardized prevalences p_as (A = a, S = s, standardized over all households of the sample with weight HB040), D_s = p_1s − p_0s in percentage points and the prevalence ratio p_1s/p_0s (reported in a separate column); joint Wald test of D₁ − D₀ = 0 and D₂ − D₀ = 0 with the bootstrap covariance of the two contrasts (χ², 2 df); three pairwise contrasts D₁ − D₀, D₂ − D₀ and D₂ − D₁ with SE, 95% CI, unadjusted p and Holm-adjusted p. Holm family: the three pairwise contrasts within each model. Change between the models: base minus health-need value of D₀, D₁, D₂ and of the three contrasts, paired within replicates.
+- Cells: unweighted n, events and weighted crude prevalence of the six A × S cells.
+- Uncertainty: the household bootstrap of the article, 4000 replicates: the first 2000 columns of the household multiplier matrix (seed 20251025) and the 2000 columns of the additional matrix (seed 20251027), drawn over the frame of 25,836 interviewed households (n − 1 households with replacement, Rao–Wu–Yue–Beaumont rescaling); households of the sample keep the multipliers of their position in the frame. The model is refitted and the standardization repeated in each replicate. SE = standard deviation of the replicates; 95% CI = 2.5th and 97.5th percentiles; p = two-sided Wald test with the bootstrap SE. A replicate fails if the fit does not converge within 30 iterations, an estimate is not finite, or a model column has zero weight in the replicate (an empty category); failed replicates are counted with their reasons and excluded from the summaries. Limits from the first 1000, 2000 and 4000 replicates are compared. Sensitivity of the uncertainty method only: replicates drawn within the 16,362 households (n − 1 with replacement, same rescaling, seed 20261213, 4000 replicates), written to a separate file and never mixed with the main columns.
+- Sensitivity analyses (base model; one supplementary table in blocks): (1) the medicine item and the medical care item as separate outcomes, with the difference of their D's and contrasts paired within replicates; (2) households in which every adult has an individual questionnaire (expected 16,303); (3) households with exactly one adult with chronic illness (expected 9,478; the count of adults with chronic illness is dropped from the model); (4) common support: unweighted counts of the six A × S cells in each income quintile × region stratum, re-estimation after removing strata with at least one empty cell, and the weighted share removed (no stratum interactions are added); (5) the burden outcome excluding households that reported no such expenditure for both items; (6) marital status of the reference person: the stage at which the variable is used is recorded and the covariate screening of Hypothesis 1 is repeated without the 13 households with a missing value.
+- Decision rule, fixed now: E6 is reported in the main text, with the two models side by side, if the joint test of the base model with the main bootstrap has p < 0.05 and the common-support restriction leaves the signs of D₁ − D₀ and D₂ − D₀ unchanged; otherwise E6 is reported in the supplement only.
+- Not done: subdivisions of A × S by any further variable; cut-points, covariates or subsamples chosen from the results.
+
+### Part 2. E1, new reporting form
+
+- Unit: adults with chronic illness (FS020 = 1) in the adult analytic sample (expected 24,315), each linked to the burden answer of the household; weight FB030, household clusters, the same 4000 bootstrap replicates (multipliers of the adult's household).
+- Modifier G: the adult's own activity limitation (FS030 = 1 or 2).
+- Outcomes, analyzed separately: N, the adult eats fruit or vegetables less than daily (at least one of the two); Y, the household reports a heavy medical or medicine burden.
+- Model for each outcome: logistic regression with A × G, age (natural spline, 4 df), sex, education (five groups), equivalized income quintile, region, household size (1–6, ≥7) and members aged under 18 (0–3, ≥4). Estimands: four standardized prevalences (G, A) over the 24,315 adults; the affordability difference within each level of G; their difference ΔG = D_G1 − D_G0; SE, 95% CI, unadjusted p, and Holm-adjusted p over the family of the two ΔG tests (N and Y).
+- Joint measure J = N × Y: supplement only, with an independence reference. In each replicate the N, Y and J models are fitted; for each adult and scenario the product of the N and Y probabilities is averaged with the weights and compared with the J value; the contrast ΔG of the residual (J minus product) is reported with its interval. When both components become more frequent, joint occurrence rises without any dependence between them.
+- Sensitivity: the same analysis with the Washington Group Short Set indicator in place of G. A component estimate with an interval that includes zero is reported as uncertain.
+- The E1 outputs of the first addendum (A × B, equivalence margins) stay in the supplement unchanged.
+
+### Part 3. Context and the published article
+
+- Eurostat: if rows for Türkiye exist in the tables on the inability to afford the meal by activity limitation, they are downloaded with source, date and version and shown next to the local estimates for persons aged 16 years or older (no limitation, limited but not severely, severely limited); published and local values stay in separate columns. Rates from different tables are not multiplied to produce joint events.
+- A supplementary table compares this study with the published article (same data, Part 3 of the first addendum) on six rows: sample, exposure, outcome, modifier, target comparison and degree of overlap. No figure of the published article is reproduced.
+
+### Part 4. Reporting form of the result tables
+
+Every result row shows the unit (household or adult), unweighted n, events, weighted or standardized percentage, difference in percentage points, SE, 95% CI, unadjusted p and, where a family is defined, Holm-adjusted p; joint tests show χ² and degrees of freedom; prevalence ratios are in a separate column. Existing tables keep their estimates; SE and p columns are added. p is shown with three significant digits and as <0.001 below 0.001. Where the decision rule studied in the simulation (interval-based) differs from the tabulated rule (Wald p with the bootstrap SE, percentile interval), both are named in the table notes.
+
+*Amendment, 22 December 2026 (after the results).* Two planned items are not reported: the reconciliation of shared quantities with the published article (E0, item 6) and the supplementary table comparing the two studies. No estimate, definition or threshold changed.

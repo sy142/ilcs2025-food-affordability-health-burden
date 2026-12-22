@@ -1,0 +1,79 @@
+﻿Model,Parameters,"Δ, pp",SE,95% CI,p,RERI (95% CI),AP (95% CI),PR (95% CI),Product-term OR (95% CI)
+"Adjustment ladder, households (n = 25,835)","","","","","","","","",""
+Minimal,10,2.77,0.914,1.04–4.60,0.00241,0.73 (0.29–1.20),0.19 (0.08–0.30),2.02 (1.80–2.27),0.95 (0.74–1.23)
+Core,35,2.65,0.913,0.89–4.46,0.00374,0.71 (0.24–1.19),0.18 (0.07–0.29),2.05 (1.82–2.31),0.94 (0.73–1.21)
+Core + need (main),38,0.76,0.974,−1.09 to 2.62,0.433,0.17 (−0.25 to 0.59),0.06 (−0.09 to 0.20),2.01 (1.78–2.27),0.88 (0.69–1.14)
+Fully adjusted,42,0.34,0.976,−1.51 to 2.20,0.730,0.08 (−0.36 to 0.49),0.03 (−0.13 to 0.17),1.96 (1.74–2.21),0.83 (0.65–1.08)
+"Flexible, fully adjusted",80,−0.72,1.336,−3.32 to 1.89,0.592,−0.17 (−0.86 to 0.43),−0.06 (−0.30 to 0.15),1.92 (1.67–2.20),0.72 (0.51–1.05)
+"Flexible, core + need",72,−0.67,1.353,−3.34 to 1.95,0.620,−0.16 (−0.86 to 0.45),−0.06 (−0.30 to 0.16),1.97 (1.71–2.27),0.73 (0.51–1.05)
+"Adjustment ladder, adults (n = 57,899)","","","","","","","","",""
+Minimal,13,1.88,0.779,0.42–3.43,0.0156,0.40 (0.09–0.74),0.12 (0.03–0.21),2.15 (1.89–2.47),0.92 (0.78–1.08)
+Core,38,1.92,0.768,0.47–3.48,0.0124,0.41 (0.10–0.75),0.12 (0.03–0.21),2.16 (1.88–2.47),0.92 (0.78–1.10)
+Core + need (main),40,0.16,0.768,−1.39 to 1.68,0.839,0.03 (−0.27 to 0.33),0.01 (−0.11 to 0.12),2.13 (1.85–2.45),0.87 (0.74–1.02)
+Fully adjusted,44,−1.47,0.774,−3.06 to 0.08,0.0578,−0.25 (−0.52 to 0.01),−0.13 (−0.28 to 0.01),2.10 (1.82–2.40),0.87 (0.74–1.04)
+"Flexible, fully adjusted",84,−2.29,1.261,−4.73 to 0.14,0.0699,−0.40 (−0.88 to 0.02),−0.21 (−0.47 to 0.01),2.05 (1.77–2.39),0.78 (0.56–1.08)
+"Flexible, core + need",76,−0.69,1.099,−2.80 to 1.44,0.532,−0.14 (−0.58 to 0.28),−0.05 (−0.24 to 0.10),2.08 (1.79–2.43),0.78 (0.61–1.02)
+Sensitivity analyses,"","","","","","","","",""
+Analysis,"","","",n,Events,"Δ, pp",SE,95% CI,p
+"Households: Main estimate: main-effects logistic, core + need covariates","","","","25,835",2030,0.76,0.974,−1.09 to 2.62,0.433
+"Households: Minimal covariates (reference person age and sex, income)","","","","25,835",2030,2.77,0.914,1.04–4.60,0.00241
+Households: Core covariates without need indicator,"","","","25,835",2030,2.65,0.913,0.89–4.46,0.00374
+Households: Fully adjusted (adds counts of adults with functional difficulty and with bad self-rated health),"","","","25,835",2030,0.34,0.976,−1.51 to 2.20,0.730
+"Households: Flexible logistic, fully adjusted","","","","25,835",2030,−0.72,1.336,−3.32 to 1.89,0.592
+"Households: Flexible logistic, core + need","","","","25,835",2030,−0.67,1.353,−3.34 to 1.95,0.620
+"Households: Linear probability model, core + need (design-based CI)","","","","25,835",2030,0.97,0.893,−0.78 to 2.72,0.277
+Households: Adding ability to make ends meet (HE040),"","","","25,835",2030,0.16,0.867,−1.57 to 1.84,0.854
+Households: Outcome: heavy or some burden,"","","","25,835","16,259",1.15,1.603,−2.26 to 4.30,0.473
+Households: Excluding households with no medical expenditure (MODUL1_H_1 = 4),"","","","25,182",1998,0.41,1.030,−1.62 to 2.40,0.689
+Households: Modifier: number of adults with chronic illness (1 vs. 0),"","","","25,835",2030,0.65,1.076,−1.55 to 2.68,0.545
+Households: Modifier: number of adults with chronic illness (≥2 vs. 0),"","","","25,835",2030,1.30,1.269,−1.06 to 3.94,0.304
+Households: Modifier: proportion of adults with chronic illness (1 vs. 0),"","","","25,835",2030,1.28,1.257,−1.04 to 3.87,0.309
+Households: Modifier: adult with activity limitation (GALI) in household,"","","","25,835",2030,3.60,0.969,1.80–5.57,<0.001
+"Households: Modifier: adult with activity limitation (GALI), adjusted for number of adults with chronic illness","","","","25,835",2030,2.52,0.941,0.75–4.39,0.00733
+Households: Chronic illness defined among adults aged FK070 ≥ 17,"","","","25,835",2030,0.82,0.983,−1.05 to 2.69,0.407
+Households: NUTS-2 regions as pseudo-strata in variance estimation,"","","","25,835",2030,0.76,1.015,−1.27 to 2.66,0.452
+Households: Log equivalized income (spline) instead of quintiles,"","","","25,835",2030,0.81,0.975,−1.01 to 2.64,0.408
+Households: Without region,"","","","25,835",2030,1.10,1.000,−0.81 to 3.04,0.272
+Households: NUTS-2 instead of NUTS-1 region indicators,"","","","25,835",2030,0.47,0.975,−1.39 to 2.35,0.626
+Households: Excluding 30 households with unknown chronic status,"","","","25,805",2029,0.73,0.985,−1.12 to 2.59,0.460
+"Households: Adding HE100, household deprivation count and housing cost overburden","","","","25,835",2030,0.13,0.848,−1.48 to 1.82,0.876
+Households: Standardization restricted to overlapping fine strata (income × region × education),"","","",7798,563,−0.47,1.549,−3.76 to 2.47,0.759
+Households: Outcome component: medical care heavy burden,"","","","25,835",1573,−0.08,0.914,−1.85 to 1.68,0.927
+Households: Outcome component: medicine heavy burden,"","","","25,835",1377,1.32,0.834,−0.33 to 2.90,0.113
+"Adults: Adult level, minimal covariates","","","","57,899",4477,1.88,0.779,0.42–3.43,0.0156
+"Adults: Adult level, core covariates without need indicator","","","","57,899",4477,1.92,0.768,0.47–3.48,0.0124
+"Adults: Adult level, main model (core + need, household clusters)","","","","57,899",4477,0.16,0.768,−1.39 to 1.68,0.839
+"Adults: Adult level, fully adjusted (adds self-rated health)","","","","57,899",4477,−1.47,0.774,−3.06 to 0.08,0.0578
+"Adults: Adult level, flexible, fully adjusted","","","","57,899",4477,−2.29,1.261,−4.73 to 0.14,0.0699
+Decomposition of the difference in Δ between the minimal and fully adjusted models,"","","","","","","","",""
+Direction,"","","","","",Covariate,"Δ, pp",SE,"Change in Δ, pp"
+Added one at a time to the minimal model,"","","","","",Equivalized income quintile,2.77,0.927,0.00
+"","","","","","",Number of adults,2.74,0.937,−0.03
+"","","","","","",Members aged <18 years,2.75,0.936,−0.03
+"","","","","","",Members aged ≥65 years,2.80,0.929,0.02
+"","","","","","",Sex of reference person,2.77,0.927,0.00
+"","","","","","",Highest education of adults,3.02,0.941,0.24
+"","","","","","",Region (NUTS-1),2.47,0.908,−0.30
+"","","","","","",Number of adults with activity limitation,1.15,1.012,−1.63
+"","","","","","",Number of adults with functional difficulty (WG-SS),1.64,0.945,−1.14
+"","","","","","",Number of adults with bad self-rated health,1.73,0.958,−1.04
+Removed one at a time from the fully adjusted model,"","","","","",Equivalized income quintile,0.52,0.986,0.18
+"","","","","","",Number of adults,0.52,1.021,0.18
+"","","","","","",Members aged <18 years,0.28,1.002,−0.05
+"","","","","","",Members aged ≥65 years,0.35,1.002,0.02
+"","","","","","",Sex of reference person,0.40,1.005,0.06
+"","","","","","",Highest education of adults,0.11,0.997,−0.22
+"","","","","","",Region (NUTS-1),0.61,1.018,0.28
+"","","","","","",Number of adults with activity limitation,1.07,0.954,0.73
+"","","","","","",Number of adults with functional difficulty (WG-SS),0.49,1.011,0.15
+"","","","","","",Number of adults with bad self-rated health,0.50,1.000,0.16
+Covariate overlap,"","","","","","","","",""
+Outcome,"","","","","",Stratification,Strata,Sparse strata,"Weighted share in sparse strata, %"
+Households: four affordability × chronic illness cells,"","","","","",Income quintile × region,60,21,29.6
+"","","","","","",Income quintile × education (3 groups),15,1,1.8
+"","","","","","",Income quintile × region × education (3 groups),180,147,69.4
+"","","","","","",Income quintile × region × education (5 groups),299,275,81.7
+"Δ = p11 − p10 − p01 + p00 (first subscript affordability, second chronic illness); RERI = Δ/p00; AP = Δ/p11; PR, prevalence ratio of affordability over all households or adults; the product-term odds ratio is shown for comparison only. Minimal: affordability × chronic illness, age and sex and income quintile; core adds the remaining sociodemographic covariates; core + need adds activity limitation; fully adjusted adds functional difficulty (WG-SS) and bad self-rated health; flexible interacts affordability with every covariate."
+"SE, standard deviation of household-level bootstrap replicates (main model 4000, other rows 2000); 95% CI, percentile interval; p, two-sided Wald test with that SE; rows without household clustering use linearization SEs. Decomposition: Δ after adding (or removing) one covariate, with linearization SE. Covariate overlap: strata in which the smallest of the four cells has fewer than 20 households are counted as sparse; the share is weighted (HB040)."
+"Strata and primary sampling units are not released with the data; intervals account for household clustering only and may be too narrow."
+"Abbreviations: AP, attributable proportion; GALI, Global Activity Limitation Indicator; NUTS, Nomenclature of Territorial Units for Statistics; OR, odds ratio; pp, percentage points; RERI, relative excess risk due to interaction; SE, standard error; WG-SS, Washington Group Short Set on Functioning."

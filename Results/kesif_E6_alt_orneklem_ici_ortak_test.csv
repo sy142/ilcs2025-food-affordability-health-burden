@@ -1,0 +1,3 @@
+analiz,tekrar,test,chi2,df,p,B_gecerli
+E6_ic_temel,alt_orneklem_ici,temel.D1_D0 = temel.D2_D0,10.3106558980848,2,0.00576858796195758,4000
+E6_ic_ihtiyac,alt_orneklem_ici,ihtiyac.D1_D0 = ihtiyac.D2_D0,3.83568287245546,2,0.146923764403513,4000

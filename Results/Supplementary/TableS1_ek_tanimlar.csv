@@ -1,0 +1,44 @@
+﻿Description,Code name,Source variables,Coding,Universe,Missing data rule
+Household food affordability,A,HE090,"1 = household unable to afford a meal with meat, chicken or fish (or vegetarian equivalent) every second day (HE090 = 2); 0 = able to afford (HE090 = 1)",All households; written to every member,No missing
+Adult with chronic illness in the household,C_hane,"FS020, FK070, f_kayit",1 = at least one adult (FK070 ≥ 18) with individual record reports a chronic illness (FS020 = 1),Households,Adults without individual record counted as not chronic; 30 households with unknown status flagged (kronik_bilinmeyen)
+Adult's own chronic illness,C_fert,FS020,1 = adult reports a chronic illness,Adults ≥18 with individual record,No missing
+Heavy medical or medicine burden,Y_saglik_yuk,"MODUL1_H_1, MODUL1_H_3","1 = medical or medicine expenditure was a heavy burden (code 1 in either); 0 = codes 2, 3, 4",2025 households,No missing
+Heavy medical care burden,Y_tibbi_yuk,MODUL1_H_1,1 = code 1 (heavy burden),2025 households,No missing
+Heavy medicine burden,Y_ilac_yuk,MODUL1_H_3,1 = code 1 (heavy burden),2025 households,No missing
+Heavy or some medical or medicine burden,Y_saglik_yuk_genis,"MODUL1_H_1, MODUL1_H_3",1 = heavy or some burden (code 1 or 2 in either),2025 households,No missing
+Heavy dental expenditure burden,Y_dis_yuk,MODUL1_H_2,1 = dental expenditure was a heavy burden; code 4 (no dental expenditure) analyzed separately,2025 households,No missing
+Fruit and vegetable consumption frequency,"meyve_siklik, sebze_siklik","MODUL1_F_8, MODUL1_F_9","Ordinal 0–5: never, <1/week, 1–3/week, 4–6/week, once a day, ≥2 a day",2025 adults,No missing
+"Meat, chicken or fish consumption frequency",et_tavuk_balik_siklik,MODUL2_F_5,"Ordinal 0–3: never (vegetarian/vegan), <1/week, weekly not daily, daily",2025 adults,No missing
+Fruit or vegetables less than daily,"meyve_gunluk_degil, sebze_gunluk_degil","gunluk_meyve, gunluk_sebze",1 = less than once a day,2025 adults,No missing
+"Meat, chicken or fish less than weekly",et_haftada_az,et_tavuk_balik_siklik,1 = less than once a week (code 1); 0 = weekly or daily (codes 2–3),2025 adults; vegetarians (code 0) excluded in main analysis,Code 0 set to missing (sensitivity: counted as 1)
+Not eating fruit and vegetables both daily,B,"gunluk_meyve, gunluk_sebze",1 = not both fruit and vegetables daily,2025 adults,No missing
+Medical care need,ihtiyac_var,FS050,1 = needed medical examination or treatment in past 12 months (FS050 = 1 or 2),Adults,Universe of unmet-need analyses
+Unmet medical need because of cost,odeme_tibbi,"FS050, FS060",1 = unmet medical need because of cost (FS050 = 1 and FS060 = 1),ihtiyac_var = 1,Missing outside universe
+Unmet dental need because of cost,odeme_dis,"FS070, FS080",1 = unmet dental need because of cost (FS070 = 1 and FS080 = 1),Dental need (FS070 = 1 or 2),Missing outside universe
+Unmet medical or dental need because of cost,odeme_herhangi,"odeme_tibbi, odeme_dis",1 = unmet medical or dental need because of cost,Medical or dental need,Missing outside universe
+Main reason for unmet medical need,neden_grubu,FS060,"1 = cost (code 1); 2 = system (3 distance/transport, 5 late appointment); 3 = personal (2, 4, 6, 7, 8)",FS050 = 1,Missing outside universe
+No specialist visit,uzman_hic,MODUL1_F_3,1 = no specialist visit in past 12 months (code 6); 0 = codes 7–10,Adults; analyzed among C_fert = 1,Blanks (only FS050 = 3) missing; sensitivity: blanks = never
+Unmet medical need (Eurostat definition),karsilanamayan_tibbi_ihtiyac,"FS050, FS060",Eurostat-compatible: cost or distance (FS060 = 1 or 3),Adults,Provided in data
+Equivalized income quintile,gelir_dilim5,esdeger_gelir,"Equivalized disposable income quintile, FK050-weighted within year (income reference year 2024)",All,No missing
+Education (adult; highest among adults),egitim5 / egitim_max,FE030,"1 = no diploma (0–1), 2 = primary (2–3), 3 = lower secondary (4), 4 = upper secondary (5–6), 5 = tertiary (7–10); household: highest among adults",Adults with individual record,Household without adult record: missing (1 household)
+Current activity status,calisma7,FI010,"1 = employed (1–4), 2 = seeking work (5), 3 = student (6), 4 = retired (7), 5 = unable to work (8), 6 = domestic tasks/care (9), 7 = other (10)",Adults,No missing
+Household counts of adults,"n_yetiskin, n_kronik, n_gali, n_calisan, n_gorusmesiz","FK070, FS020, FS030, FI010, f_kayit","Counts of adults (FK070 ≥18) in household: all, chronic, GALI-limited (FS030 = 1–2), employed (FI010 = 1–4), without individual record",Households,Computed from all 2025 rows
+Age and sex of the reference person,"reis_yas, reis_cinsiyet","FK070, FK090",Age and sex of household reference person (hane_reisi = 1),Households,No missing
+Variables of the exploratory analyses,"","","","",""
+No interviewed adult eats fruit and vegetables both daily (household),B_hane,B of each interviewed adult,1 if no interviewed adult eats both fruit and vegetables every day,Households with ≥1 interviewed adult,Households without an interviewed adult excluded
+Three-level modifier,M3,"n_kronik, n_gali",0 no adult with chronic illness or activity limitation; 1 adult with chronic illness and none with activity limitation; 2 adult with activity limitation,Households,No missing
+Member aged ≥65 years,E65,FK070 (all household members),1 if at least one member aged ≥65 years,Households,No missing
+Age group,yas3,FK070,"18–39, 40–64, ≥65 years",Adults,No missing
+Vulnerability markers,kir_E5,"FK070, chronic illness, FS030","Count of: aged ≥65 years, chronic illness, activity limitation (0–3)",Adults,No missing
+Deprivation indicators,"g_isinma, g_beklenmedik, g_tatil, g_borc","HE110, HE100, HE080, HE010–HE030","1 if unable to keep the home adequately warm (HE110 = 2), unable to face unexpected expenses (HE100 = 2), unable to afford a one-week annual holiday (HE080 = 2), or arrears in the past 12 months (any of HE010–HE030 = 1 or 2)",Households (linked to adults for consumption outcomes),No missing
+Making ends meet with difficulty,g_gecinme,HE040,1 if HE040 = 1 or 2 (with great difficulty or with difficulty),Households,No missing
+Housing cost overburden,g_konut,Housing cost and disposable income,1 if housing costs are ≥40% of disposable income; unknown kept as a separate category,Households,Unknown as category
+"Activity limitation, persons aged ≥16 years",kisitli,"FS030, FK070",1 if FS030 = 1 or 2,Persons aged ≥16 years with an individual questionnaire,Persons without FS030 excluded
+Severity of activity limitation (household),S,FS030 of each adult with chronic illness,"Most severe level among adults with chronic illness: 0 not limited (FS030 = 3), 1 limited but not severely (FS030 = 2), 2 severely limited (FS030 = 1)",Households with ≥1 adult with chronic illness,No missing
+Fruit or vegetables less than daily (component analysis),N,"MODUL1_F_8, MODUL1_F_9",1 if fruit or vegetables less than once a day (identical to B),Adults with chronic illness,No missing
+Own activity limitation (component analysis),G,FS030,1 if FS030 = 1 or 2 (identical to gali),Adults with chronic illness,No missing
+Functional difficulty (component analysis),W,wg_engellilik,1 if disability by the Washington Group Short Set as released in the data,Adults with chronic illness,No missing
+Joint occurrence (component analysis),J,"N, MODUL1_H_1, MODUL1_H_3",1 if N = 1 and the household outcome Y = 1,Adults with chronic illness,No missing
+"Item wording (ILCS 2025 data documentation, translated): HE090, whether the household is able to afford a meal with meat, chicken or fish (or vegetarian equivalent) every second day; MODUL1_F_8, how often the person eats fruit in a usual week, including canned or dried fruit and excluding juice; MODUL1_F_9, how often the person eats vegetables or salad, excluding potatoes, soup and vegetable juice; MODUL2_F_5, how often the person ate meat, chicken or fish in the past 12 months, with four response categories (every day; every week but not every day; less than once a week; never, vegetarian or vegan). Fruit and vegetable categories: twice a day or more, once a day, 4–6 times a week, 1–3 times a week, less than once a week, never; daily = twice a day or more or once a day (European Health Interview Survey indicator). The meat item has no category corresponding to every second day. Whether individual answers were given by proxy is not identified in the data."
+"Code names are those of the analysis code. Auxiliary names: f_kayit, adult with an individual questionnaire; gunluk_meyve and gunluk_sebze, fruit and vegetables at least once a day; hane_reisi, household reference person; kronik_bilinmeyen, chronic-illness status unknown; esdeger_gelir, equivalized disposable income."
+"Abbreviations: GALI, Global Activity Limitation Indicator."

@@ -1,0 +1,41 @@
+{
+  "aciklama": "İçerik adı -> makaledeki numara. Figür ve tablo kodu numarayı yalnız buradan alır; sıra değişirse yalnız bu dosya değişir.",
+  "figurler": {
+    "akis_ortusme": "Figure 1",
+    "kirilganlik_ortusme": "Figure 2",
+    "diyet_kirilgan": "Figure 3",
+    "yuk_kronik": "Figure 4",
+    "siddet": "Figure 5",
+    "merdiven": "Figure S1",
+    "gelir_yuk": "Figure S2",
+    "kisitlilik_baglam": "Figure S3",
+    "yiyememek_yememek": "Figure S4",
+    "ozgulluk": "Figure S5",
+    "lca_profil": "Figure S6",
+    "simulasyon": "Figure S7"
+  },
+  "tablolar": {
+    "tablo_ornek": "Table 1",
+    "tablo_hipotezler": "Table 2",
+    "tablo_tuketim_gruplar": "Table 3",
+    "tablo_siddet": "Table 4",
+    "ek_tanimlar": "Table S1",
+    "ek_ozellikler": "Table S2",
+    "ek_kovaryat_secimi": "Table S3",
+    "ek_katsayilar": "Table S4",
+    "ek_tuketim_duyarlilik": "Table S5",
+    "ek_tuketim_gelir_bolge": "Table S6",
+    "ek_yuk_merdiven_duyarlilik": "Table S7",
+    "ek_E2": "Table S8",
+    "ek_E3": "Table S9",
+    "ek_siddet_duyarlilik": "Table S10",
+    "ek_E1": "Table S11",
+    "ek_baglam": "Table S12",
+    "ek_E4": "Table S13",
+    "ek_ikincil": "Table S14",
+    "ek_lca": "Table S15",
+    "ek_simulasyon": "Table S16",
+    "ek_bootstrap_eksik": "Table S17",
+    "ek_yazilim": "Table S18"
+  }
+}

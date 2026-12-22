@@ -1,0 +1,35 @@
+﻿Group,n,Events,Crude %,Standardized %,"Difference, pp",SE,95% CI,p,Holm p,PR (95% CI)
+"Hypothesis 1, households (n = 25,835): heavy medical or medicine burden","","","","","","","","","",""
+"Able to afford, no adult with chronic illness",6593,283,4.5,4.5,"",0.36,3.8–5.2,"","",""
+"Able to afford, adult with chronic illness",9178,589,7.0,6.6,"",0.34,6.0–7.3,"","",""
+"Unable to afford, no adult with chronic illness",2880,249,8.5,9.9,"",0.81,8.4–11.6,"","",""
+"Unable to afford, adult with chronic illness",7184,909,12.6,12.8,"",0.62,11.7–14.1,"","",""
+"Unable minus able to afford, no adult with chronic illness","","","","",5.4,0.83,3.9–7.1,<0.001,"",""
+"Unable minus able to afford, adult with chronic illness","","","","",6.2,0.68,4.9–7.6,<0.001,"",""
+Expected p11 under additivity,"","","",12.1,"",0.85,10.4–13.7,"","",""
+Additive interaction Δ,"","","","",0.8,0.97,−1.1 to 2.6,0.433,"",""
+"Unable minus able to afford, all households","","","","",5.9,0.57,4.8–7.1,<0.001,"",2.01 (1.78–2.27)
+"Hypothesis 1, adults (n = 57,899): heavy medical or medicine burden of the household","","","","","","","","","",""
+"Able to afford, no chronic illness","23,156",1131,5.2,5.1,"",0.28,4.6–5.6,"","",""
+"Able to afford, chronic illness","13,609",902,7.3,6.9,"",0.41,6.1–7.7,"","",""
+"Unable to afford, no chronic illness","10,428",1064,10.4,11.6,"",0.72,10.3–13.1,"","",""
+"Unable to afford, chronic illness","10,706",1380,13.1,13.6,"",0.79,12.1–15.2,"","",""
+"Unable minus able to afford, no chronic illness","","","","",6.5,0.77,5.0–8.1,<0.001,"",""
+"Unable minus able to afford, chronic illness","","","","",6.7,0.82,5.2–8.4,<0.001,"",""
+Expected p11 under additivity,"","","",13.4,"",0.76,12.0–15.0,"","",""
+Additive interaction Δ,"","","","",0.2,0.77,−1.4 to 1.7,0.839,"",""
+"Unable minus able to afford, all adults","","","","",6.6,0.70,5.3–8.0,<0.001,"",2.13 (1.85–2.45)
+"Hypothesis 2, adults: low-frequency consumption","","","","","","","","","",""
+Group,n able / unable,Events able / unable,"Able to afford, %","Unable to afford, %","Difference, pp",SE,95% CI,p,Holm p,PR (95% CI)
+"Meat, chicken or fish less than once a week","36,680 / 21,024","8301 / 11,263",25.2,51.7,26.5,1.30,23.9–29.0,<0.001,<0.001,2.05 (1.93–2.17)
+Fruit less than once a day,"36,765 / 21,134","21,169 / 15,556",59.0,72.1,13.1,1.06,11.0–15.1,<0.001,<0.001,1.22 (1.18–1.26)
+Vegetables or salad less than once a day,"36,765 / 21,134","18,405 / 13,921",51.0,62.8,11.8,1.22,9.3–14.1,<0.001,<0.001,1.23 (1.18–1.28)
+"Hypothesis 1 outcome: medical care or medicine expenditure in the past 12 months was a heavy burden for the household; in the adult block the household outcome is linked to each adult and the modifier is the adult's own chronic illness. n and events unweighted; crude % weighted."
+"Hypothesis 1 (prespecified): standardized prevalences from survey-weighted logistic regression with g-computation (households: weight HB040; adults: weight FB030, household clusters), core covariates plus the need indicator (number of adults with activity limitation; adults: own activity limitation). Δ = p11 − p10 − p01 + p00 (first subscript affordability, second chronic illness); expected p11 under additivity = p10 + p01 − p00. Adjustment ladder, RERI and AP in Supplementary Table S7."
+"Hypothesis 2 (prespecified): survey-weighted logistic regression with affordability interacted with every covariate and g-computation over the adult population (weight FB030, household clusters); covariates: age (natural spline), sex, education, equivalized income quintile, region (NUTS-1), household size and number of members aged <18 years."
+"SE and 95% CI refer to the percentage in cell rows and to the difference in contrast rows. SE, standard deviation of 4000 household-level bootstrap replicates; 95% CI, percentile interval; p, two-sided Wald test with the bootstrap SE. Holm p: adjustment over the three consumption outcomes."
+"Consumption frequency, not amount. Meat outcome excludes vegetarian or vegan adults."
+"Fruit includes canned or dried fruit and excludes juice; vegetables or salad exclude potatoes, soup and juice. Meat, chicken or fish does not cover other protein sources such as legumes, eggs or dairy."
+"Daily denotes at least once a day; consumption twice a day or more was reported by at most 4.3% of adults in any group (fruit or vegetables, by affordability); results for other frequency thresholds in Table S5."
+"Strata and primary sampling units are not released with the data; intervals account for household clustering only and may be too narrow."
+"Abbreviations: AP, attributable proportion; NUTS, Nomenclature of Territorial Units for Statistics; pp, percentage points; PR, prevalence ratio; RERI, relative excess risk due to interaction; SE, standard error."
