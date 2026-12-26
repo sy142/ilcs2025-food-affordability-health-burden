@@ -51,8 +51,8 @@ kucuk_denetim <- function(kok = ".") {
   yuru(fromJSON(yol("Results/sayilar.json")), "")
   # genel tarama: Results/ altındaki bütün CSV'lerde (tablolar hariç; onlar aşağıda) sütun adından
   # bağımsız olarak tamsayı yazılmış her hücrede 1–19 değeri aranır; metin ya da ondalık içeren karma sütunlar da taranır. Beyaz liste: kod, anahtar, sınıf ve
-  # parametre sütunları (her dosyada); dosyaya özgü kod sütunları ve bilinçli akış ve eksik veri sayıları (K85). Results/eurostat/ taranmaz: Eurostat'ın
-  # yayımladığı yüzdelerdir, sayım değildir (ek 2, K92).
+  # parametre sütunları (her dosyada); dosyaya özgü kod sütunları ve bilinçli akış ve eksik veri sayıları. Results/eurostat/ taranmaz: Eurostat'ın
+  # yayımladığı yüzdelerdir, sayım değildir.
   kod_sutun <- c("A", "B", "B_hane", "C_fert", "C_hane", "C_hane_gali", "M3", "E65", "gelir_E3", "yas3", "gali", "kir_E5", "k", "K", "sira", "sinif", "kategori",
                  "kategori_kod", "kesme", "npar", "df", "df1", "df2", "homojenlik_df", "dec", "gelir_dilim5", "tr63_haric", "kisitli", "birincil", "aralik90_icinde", "turetilmis",
                  "baslangic", "yakinsayan", "yakinsadi", "en_iyi_tekrar_yuzde", "stepmix_sinif", "polca_sinif", "MODUL1_H_1", "tabaka", "seyrek_tabaka", "hucre_z_gt3",

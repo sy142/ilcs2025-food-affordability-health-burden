@@ -233,7 +233,7 @@ def kirilganlik_ortusme():
     y = 0.0
 
     def baslik_ekle(metin, y):
-        sat = dengeli_sar(metin, sol + 1.0)
+        sat = dengeli_sar(metin, sol - 0.35)
         y += 0.45
         basliklar.append(("\n".join(sat), y + 0.36 * (len(sat) - 1)))
         return y + 1.0 + 0.72 * (len(sat) - 1)
@@ -261,9 +261,12 @@ def kirilganlik_ortusme():
     gen_a = 6.6
     x_b = sol + gen_a + 0.85
     ax = eksen_cm(fig, W, H, sol, alt, gen_a, eks_h)
-    bx = eksen_cm(fig, W, H, x_b, alt, W - x_b - 0.15, eks_h)
+    b_son = satirlar[-1][2] + 0.6
+    b_h = eks_h * (b_son + 0.6) / (ymax + 1.2)
+    bx = eksen_cm(fig, W, H, x_b, alt + eks_h - b_h, W - x_b - 0.15, b_h)
+    ax.set_ylim(ymax + 0.6, -0.6)
+    bx.set_ylim(b_son, -0.6)
     for a_ in (ax, bx):
-        a_.set_ylim(ymax + 0.6, -0.6)
         a_.set_yticks([])
     sade(ax, sol=False)
     sade(bx, sol=False, alt=False)
@@ -285,13 +288,11 @@ def kirilganlik_ortusme():
     x_eksen(ax, tick_dizi(0, xmax, adim_sec(xmax, 6)), baslik=ET["eksen"]["pay_karsilayamayan"])
     if eu_satir:
         ab_ad = ET["isaret"]["ab27"]
-        kx = sol + gen_a - 0.45 - metin_gen(ab_ad)
-        if kx < 0.15 + metin_gen(E["eu_baslik"], st.S_KUCUK, st.AGIR) + 0.4:
-            raise SystemExit("kirilganlik_ortusme: AB anahtarı başlığa çarpıyor")
-        ky = ax.transData.transform((0, basliklar[-1][1]))[1] / fig.bbox.height
+        kx = sol
+        ky = (H - UST + 0.08) / H
         fig.lines.append(Line2D([(kx + 0.15) / W], [ky], transform=fig.transFigure, marker="D", ms=st.ISARET * 0.9, mfc="white", mec=st.IKINCIL,
                                 mew=st.ISARET_KENAR, ls="none"))
-        fig.text((kx + 0.45) / W, ky, ab_ad, ha="left", va="center", fontsize=st.S_KUCUK, color=st.MUREKKEP)
+        fig.text((kx + 0.45) / W, (H - UST) / H, ab_ad, ha="left", va="baseline", fontsize=st.S_KUCUK, color=st.MUREKKEP)
     gri = st.karistir(st.REFERANS, 0.5)
     m_max = max(float(s[1].temsil_milyon) for s in satirlar)
     etiketler = []
@@ -365,7 +366,8 @@ def hucre_paneli(ax, xs, hucreler, bek=None, xetiket=None, ymax=None, ybaslik=No
     ax.set_xticks(xs)
     ax.set_xticklabels(xetiket)
     ax.tick_params(axis="x", length=0, labelcolor=st.MUREKKEP)
-    ax.spines["bottom"].set_bounds(sol_x, sag_x)
+    if seri_etiket:
+        ax.cerceve_x = (sol_x, sag_x)
     yt = tick_dizi(0, ymax, adim_sec(ymax, 5))
     ax.set_ylim(0, yt[-1])
     y_eksen(ax, yt, baslik=ybaslik)
@@ -403,7 +405,7 @@ def diyet_kirilgan():
     adim = next(a for a in (1, 2, 5, 10, 15, 20, 25, 50) if math.ceil(pd_ust / a) - math.floor(pd_alt / a) <= 2)
     pd_t = tick_dizi(pd_alt, pd_ust, adim)
     W = st.TAM_CM
-    lab, s_w, ara1, d_w, ara2 = 3.1, 2.0, 0.75, 1.5, 0.6
+    lab, s_w, ara1, d_w, ara2 = 3.82, 1.85, 0.62, 1.5, 0.6
     birim = 0.36
     alt = 1.3
     eks_h = (ymax + 1.15) * birim
@@ -437,9 +439,9 @@ def diyet_kirilgan():
             a_.set_yticks([])
             sade(a_, sol=False)
         ax.set_xlim(0, 100)
-        x_eksen(ax, [0, 50, 100], baslik=ET["eksen"]["yuzde_yetiskin"] if i == 0 else None)
+        x_eksen(ax, [0, 50, 100], baslik=ET["eksen"]["yuzde_yetiskin"])
         dx.set_xlim(pd_t[0], pd_t[-1])
-        x_eksen(dx, pd_t, baslik="\n".join(dengeli_sar(ET["eksen"]["fark"], d_w + 0.6)) if i == 0 else None)
+        x_eksen(dx, pd_t, baslik="\n".join(dengeli_sar(ET["eksen"]["fark"], d_w + 0.6)))
         harf_baslik(fig, W, H, 0.15 if i == 0 else x0, H - UST, "abc"[i], ad=ET["gida"][gida])
     ax0 = fig.axes[0]
     for g, yb, y0, y1 in duzen:
@@ -515,11 +517,11 @@ def gelir_yuk():
     alt = 1.02
     eks_h = (ymax + 1.0) * birim
     H = alt + eks_h + 0.3
-    sol = max(xl + metin_gen(ad) for ad, _, _, _, xl in satirlar) + 0.4
+    sol = max([xl + metin_gen(ad) for ad, _, _, _, xl in satirlar] + [0.15 + metin_gen(b, agir=st.AGIR) for b, _ in basliklar]) + 0.35
     fig = plt.figure(figsize=(W * st.CM, H * st.CM))
     ax_w = W - sol - 0.35
     ax = eksen_cm(fig, W, H, sol, alt, ax_w, eks_h)
-    ax.set_ylim(ymax + 0.5, -0.5)
+    ax.set_ylim(ymax + 0.6, -0.6)
     for ad, p0, p1, yy, xl in satirlar:
         yatay_ga(ax, yy - 0.16, *p0, st.A0, dolu=st.A_DOLU[0])
         yatay_ga(ax, yy + 0.16, *p1, st.A1, dolu=st.A_DOLU[1])
@@ -607,7 +609,7 @@ def yiyememek_yememek():
     b_lab = max(metin_gen(x) for v in b_et.values() for x in v.split("\n")) + 0.25
     b_harf = a_x + a_w + 0.45
     bx0 = b_harf + b_lab
-    b_w = 3.35
+    b_w = 3.25
     bx = eksen_cm(fig, W, H, bx0, alt, b_w, eks_h)
     marj = float(es.marj)
     bx.axvline(0, color=st.IKINCIL, lw=st.EKSEN, zorder=1)
@@ -892,7 +894,7 @@ def simulasyon():
         ax.plot(d[x], d[y], color=renk, lw=lw, ls=ls, zorder=3, solid_joinstyle="round")
         ax.plot(d[x], d[y], ls="none", marker=isaret, ms=boy[isaret], mfc=renk, mec=renk, zorder=4)
 
-    def anahtar(ax, w_cm, ogeler, ust=0.985):
+    def anahtar(ax, w_cm, ogeler, ust=0.945):
         gl = 0.45
         for i, (renk, ad, ls, isaret) in enumerate(ogeler):
             yy = ust - i * 0.33 / eh

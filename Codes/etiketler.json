@@ -144,10 +144,10 @@
     "B1": "Not both daily",
     "B0_kisa": "Both daily",
     "B1_kisa": "Not both daily",
-    "K1": "Unable vs. able, not both daily",
-    "K2": "Not both vs. both daily, able to afford",
-    "K3": "Unable vs. able, both daily",
-    "K4": "Not both vs. both daily, unable to afford",
+    "K1": "Unable minus able, not both daily",
+    "K2": "Not both minus both daily, able to afford",
+    "K3": "Unable minus able, both daily",
+    "K4": "Not both minus both daily, unable to afford",
     "Etkilesim": "Additive interaction"
   },
   "e4": {
@@ -290,7 +290,7 @@
       "04d_gali_kronik": "Activity limitation, adjusted for chronic illness",
       "05_yas17": "Chronic illness among members aged ≥17 years",
       "12_kronik_bilinmeyen_dislandi": "Excluding unknown chronic illness status",
-      "14_ortusen_tabakalar": "Overlapping fine strata only",
+      "14_ortusen_tabakalar": "Overlapping income-region-education strata",
       "10m_yetiskin_minimal": "Minimal",
       "10n_yetiskin_cekirdek": "Core, without need indicator",
       "10a_yetiskin_ana": "Core + need (main)",
@@ -309,9 +309,9 @@
       "lojistik_esnek": "Flexible logistic"
     },
     "yanlilik": {
-      "yok": "No bias",
-      "toplamsal": "Additive bias",
-      "carpimsal": "Multiplicative bias"
+      "yok": "No over-reporting",
+      "toplamsal": "Fixed share of false positives",
+      "carpimsal": "Proportional excess"
     },
     "x": "True additive interaction, pp",
     "y_red": "Rejection rate, %",
@@ -419,7 +419,7 @@
   },
   "e0": {
     "grup_baslik": "Population group",
-    "eu_baslik": "Persons aged ≥16 years (EU-27 definition)",
+    "eu_baslik": "Persons aged ≥16 years (Eurostat definition)",
     "eu_satir": {
       "1": "With activity limitation",
       "0": "Without activity limitation"

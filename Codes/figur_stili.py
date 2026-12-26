@@ -68,7 +68,7 @@ def karistir(renk, oran):
     return "#" + "".join(f"{round(255 - (255 - c) * oran):02X}" for c in r)
 
 
-SISTEM = "Ek 2 (K93): Public Sans (tablo rakamlı) ve 'Canlı' palet: kobalt ve mandalina karşılanabilirlik çifti, menekşe şiddet rampası, macenta, kehribar ve yeşim besin tonları, nötr griler"
+SISTEM = "Public Sans (tablo rakamlı) ve 'Canlı' palet: kobalt ve mandalina karşılanabilirlik çifti, menekşe şiddet rampası, macenta, kehribar ve yeşim besin tonları, nötr griler"
 AILE = "Public Sans Tab"
 DIZIN = "publicsans"
 AGIR = "semibold"
@@ -134,7 +134,7 @@ def stil_kur():
         "xtick.color": IKINCIL, "ytick.color": IKINCIL, "xtick.labelcolor": IKINCIL, "ytick.labelcolor": IKINCIL,
         "xtick.major.width": EKSEN, "ytick.major.width": EKSEN, "xtick.major.size": 2.0, "ytick.major.size": 2.0,
         "xtick.major.pad": 2.0, "ytick.major.pad": 2.0, "axes.labelpad": 3.0, "text.color": MUREKKEP,
-        "axes.spines.top": False, "axes.spines.right": False, "axes.grid": False, "legend.frameon": False,
+        "axes.spines.top": True, "axes.spines.right": True, "axes.grid": False, "legend.frameon": False,
         "axes.facecolor": "white", "figure.facecolor": "white", "savefig.facecolor": "white",
         "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none", "axes.unicode_minus": True,
         "figure.dpi": 100, "savefig.dpi": 600, "lines.solid_capstyle": "butt", "mathtext.default": "regular",
@@ -157,8 +157,22 @@ def dosya_adi(icerik):
     return numara(icerik).replace(" ", "") + "_" + icerik
 
 
+def cercevele(fig):
+    for ax in fig.axes:
+        if not ax.axison:
+            continue
+        xr = getattr(ax, "cerceve_x", ax.get_xlim())
+        for yan in ("left", "right", "bottom", "top"):
+            ax.spines[yan].set_visible(True)
+            if yan == "right" and hasattr(ax, "cerceve_x"):
+                ax.spines[yan].set_position(("data", xr[1]))
+            ax.spines[yan].set_bounds(*(ax.get_ylim() if yan in ("left", "right") else xr))
+            ax.spines[yan].set_zorder(6)
+
+
 def kaydet(fig, icerik):
     no = numara(icerik)
+    cercevele(fig)
     klasor = FIG_EK if no.startswith("Figure S") else FIG
     klasor.mkdir(parents=True, exist_ok=True)
     for eski in klasor.glob("Figure*_" + icerik + ".*"):
